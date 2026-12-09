@@ -35,9 +35,8 @@ cargo run -p idx-cli -- set getops.org title "GetOps Education"
 cargo run -p idx-cli -- export
 cargo run -p idx-cli -- export exported.json
 
-# Generate deterministic pages and CNAME files
-cargo run -p idx-cli -- build              # non-live (parked) sites -> dist/
-cargo run -p idx-cli -- build --all        # include live sites
+# Generate deterministic network pages and CNAME files
+cargo run -p idx-cli -- build              # every domain except livive.net -> dist/
 cargo run -p idx-cli -- build --out public
 
 # Validate the manifest and print its canonical SHA-256
@@ -53,6 +52,11 @@ All commands accept `-f, --manifest <path>` (default: `sites.json`).
 dist/<domain>/index.html
 dist/<domain>/CNAME
 ```
+
+Each `index.html` is the unified SeekDepth Network "Coming Soon" page. It names
+the current domain, lists all five properties with their roles and live links,
+and intentionally omits per-site diagnostics. The mature `livive.net` site is
+never overwritten by the generator, so `build` produces 10 domains.
 
 Output is byte-for-byte deterministic: no timestamps, randomness, or
 environment-specific data are included. The SHA-256 fingerprint is computed

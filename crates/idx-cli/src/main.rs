@@ -7,6 +7,9 @@ use idx_core::{Manifest, SiteStatus};
 
 const DEFAULT_MANIFEST: &str = "sites.json";
 
+/// The one live property that is already mature and must keep its own site.
+const MATURE_DOMAIN: &str = "livive.net";
+
 fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
@@ -128,11 +131,10 @@ fn build(mut args: Vec<String>) -> Result<(), String> {
     let manifest_path = take_manifest(&mut args)?;
     let output_dir =
         take_option(&mut args, &["--out", "-o"])?.unwrap_or_else(|| "dist".to_string());
-    let include_live = take_flag(&mut args, &["--all"]);
     expect_no_arguments(&args)?;
 
     let manifest = load_manifest(&manifest_path)?;
-    let count = build_into(&manifest, Path::new(&output_dir), include_live)?;
+    let count = build_into(&manifest, Path::new(&output_dir))?;
     println!("built {count} site(s) into {output_dir}");
     Ok(())
 }
@@ -206,10 +208,10 @@ fn apply_set(
     Ok(())
 }
 
-fn build_into(manifest: &Manifest, output_dir: &Path, include_live: bool) -> Result<usize, String> {
+fn build_into(manifest: &Manifest, output_dir: &Path) -> Result<usize, String> {
     let mut sites: Vec<_> = manifest
         .sites()
-        .filter(|site| include_live || site.status.is_parked())
+        .filter(|site| site.domain != MATURE_DOMAIN)
         .collect();
     sites.sort_by(|left, right| left.domain.cmp(&right.domain));
 
@@ -230,7 +232,7 @@ fn build_into(manifest: &Manifest, output_dir: &Path, include_live: bool) -> Res
         })?;
         fs::write(
             site_dir.join("index.html"),
-            idx_core::render_site_page(site, &manifest.network),
+            idx_core::render_network_page(manifest, &site.domain),
         )
         .map_err(|error| format!("failed to write {}/index.html: {error}", site_dir.display()))?;
         fs::write(
@@ -329,7 +331,7 @@ fn usage_text() -> &'static str {
        list    [--json]\n\
        set     <domain> <field> <value>   (status, title, summary, final-url)\n\
        export  [output.json|-]\n\
-       build   [--out <dir>] [--all]      (--all includes live sites)\n\
+       build   [--out <dir>]              (all domains except livive.net)\n\
        verify  [--sha256 <hex>]\n"
 }
 
@@ -353,26 +355,34 @@ mod tests {
     }
 
     #[test]
-    fn builds_parked_sites_deterministically() {
+    fn builds_network_pages_for_all_but_mature_site() {
         let manifest = Manifest::from_json(SEED).unwrap();
         let dir = temp_dir("build");
 
-        let count = build_into(&manifest, &dir, false).unwrap();
-        assert_eq!(count, 8);
+        let count = build_into(&manifest, &dir).unwrap();
+        assert_eq!(count, 10);
         assert!(dir.join("getops.net/index.html").is_file());
         assert_eq!(
             fs::read_to_string(dir.join("getops.net/CNAME")).unwrap(),
             "getops.net\n"
         );
+
+        // The mature Livive site keeps its own established content.
         assert!(!dir.join("livive.net").exists());
+        assert!(dir.join("livive.org/index.html").is_file());
+        assert!(dir.join("seekdepth.net/index.html").is_file());
+        assert!(dir.join("seekdepth.org/index.html").is_file());
 
         let first = fs::read_to_string(dir.join("getops.net/index.html")).unwrap();
-        build_into(&manifest, &dir, false).unwrap();
+        assert!(first.contains("SeekDepth Network"));
+        assert!(first.contains("getops.net"));
+        assert!(first.contains("https://www.livive.net/"));
+        assert!(first.contains("https://seekdepth.net/"));
+        assert!(first.contains("https://seekdepth.org/"));
+
+        build_into(&manifest, &dir).unwrap();
         let second = fs::read_to_string(dir.join("getops.net/index.html")).unwrap();
         assert_eq!(first, second);
-
-        assert_eq!(build_into(&manifest, &dir, true).unwrap(), 11);
-        assert!(dir.join("livive.net/index.html").is_file());
 
         fs::remove_dir_all(&dir).unwrap();
     }

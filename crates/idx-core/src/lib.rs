@@ -16,7 +16,7 @@ pub mod model;
 pub mod sha256;
 
 pub use error::{Error, Result};
-pub use html::{cname_contents, render_site_page};
+pub use html::{cname_contents, render_network_page};
 pub use json::JsonValue;
 pub use manifest::{Manifest, SCHEMA_VERSION};
 pub use model::{Property, Site, SiteStatus, TldRole};
