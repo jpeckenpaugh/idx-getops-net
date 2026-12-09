@@ -1,0 +1,130 @@
+{
+  "network": "SeekDepth",
+  "properties": [
+    {
+      "name": "GetOps",
+      "sites": [
+        {
+          "domain": "getops.net",
+          "final_url": "https://getops.net/",
+          "property": "GetOps",
+          "status": "tls-error",
+          "summary": "Fails TLS handshake; blank page.",
+          "title": "TLS Error (ERR_SSL_VERSION_OR_CIPHER_MISMATCH)",
+          "tld_role": "enterprise"
+        },
+        {
+          "domain": "getops.org",
+          "final_url": "https://getops.org/",
+          "property": "GetOps",
+          "status": "coming-soon",
+          "summary": "Under-construction placeholder.",
+          "title": "Coming Soon",
+          "tld_role": "education"
+        }
+      ]
+    },
+    {
+      "name": "Livibe",
+      "sites": [
+        {
+          "domain": "livibe.org",
+          "final_url": "https://livibe.org/",
+          "property": "Livibe",
+          "status": "coming-soon",
+          "summary": "Under-construction placeholder.",
+          "title": "Coming Soon",
+          "tld_role": "education"
+        },
+        {
+          "domain": "livibe.studio",
+          "final_url": "https://www.livibe.studio/",
+          "property": "Livibe",
+          "status": "offline",
+          "summary": "Redirects to www.livibe.studio (\"Paperclip\" app, /auth?next=%2F, currently offline/503).",
+          "title": "Paperclip is offline",
+          "tld_role": "studio"
+        }
+      ]
+    },
+    {
+      "name": "Livive",
+      "sites": [
+        {
+          "domain": "livive.net",
+          "final_url": "https://www.livive.net/",
+          "property": "Livive",
+          "status": "live",
+          "summary": "Live streaming project showcase (90 browser-playable projects across AI/ML, Vision, Dev Tools, Education, Games, Language Tools, Web Apps).",
+          "title": "Livive — Projects to Stream",
+          "tld_role": "enterprise"
+        },
+        {
+          "domain": "livive.org",
+          "final_url": "https://livive.org/",
+          "property": "Livive",
+          "status": "coming-soon",
+          "summary": "Squarespace under-construction placeholder.",
+          "title": "Coming Soon",
+          "tld_role": "education"
+        }
+      ]
+    },
+    {
+      "name": "Lodolite",
+      "sites": [
+        {
+          "domain": "lodolite.net",
+          "final_url": "https://lodolite.net/",
+          "property": "Lodolite",
+          "status": "coming-soon",
+          "summary": "Squarespace under-construction placeholder.",
+          "title": "Coming Soon",
+          "tld_role": "enterprise"
+        },
+        {
+          "domain": "lodolite.studio",
+          "final_url": "https://lodolite.studio/",
+          "property": "Lodolite",
+          "status": "coming-soon",
+          "summary": "Squarespace under-construction placeholder.",
+          "title": "Coming Soon",
+          "tld_role": "studio"
+        }
+      ]
+    },
+    {
+      "name": "SeekDepth",
+      "sites": [
+        {
+          "domain": "seek-depth.net",
+          "final_url": "https://seek-depth.net/",
+          "property": "SeekDepth",
+          "status": "coming-soon",
+          "summary": "Squarespace under-construction placeholder.",
+          "title": "Coming Soon",
+          "tld_role": "enterprise"
+        },
+        {
+          "domain": "seekdepth.net",
+          "final_url": "https://seekdepth.net/",
+          "property": "SeekDepth",
+          "status": "live",
+          "summary": "Live technical page for sm3 State Machine (\"Forked Contexts: Using Metalevel Archetypes to Prevent Recursive Role Collapse\").",
+          "title": "sm3 | State Machine 3",
+          "tld_role": "enterprise"
+        },
+        {
+          "domain": "seekdepth.org",
+          "final_url": "https://seekdepth.org/",
+          "property": "SeekDepth",
+          "status": "live",
+          "summary": "Live long-form technical essay on how modern AI systems work.",
+          "title": "I. Preamble: Setting the Stage | seekdepth.org",
+          "tld_role": "education"
+        }
+      ]
+    }
+  ],
+  "schema_version": 1
+}

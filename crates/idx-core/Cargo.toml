@@ -1,0 +1,9 @@
+[package]
+name = "idx-core"
+description = "no_std schema and deterministic static-site helpers for the SeekDepth domain network"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
