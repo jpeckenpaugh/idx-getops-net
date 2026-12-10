@@ -1,0 +1,3410 @@
+{
+  "projects": {
+    "EuchreGame": {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://euchre.livive.net/",
+      "featured": false,
+      "id": "EuchreGame",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/EuchreGame",
+      "tagline": "Deterministic 24-card Python Euchre engine running client-side in Pyodide with God-View vs. Masked-Seat state inspection and an LLM data factory.",
+      "tags": [
+        "article",
+        "browser",
+        "card-game",
+        "cli",
+        "dataset",
+        "demo",
+        "deterministic",
+        "euchre",
+        "game-engine",
+        "javascript",
+        "library",
+        "model",
+        "pyodide",
+        "python",
+        "rl",
+        "server",
+        "sqlite",
+        "static",
+        "synthetic-data",
+        "tool",
+        "typescript",
+        "wasm",
+        "webllm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/EuchreGame.webp",
+      "title": "EuchreGame",
+      "url": "https://www.livive.net/p/EuchreGame/"
+    },
+    "ai_chat_distil_01": {
+      "categories": [
+        "ai-ml"
+      ],
+      "category": "ai-ml",
+      "demo": null,
+      "featured": false,
+      "id": "ai_chat_distil_01",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/ai_chat_distil_01",
+      "tagline": "Reconstructing canonical speech waveforms for a closed phrase set with lightweight LiteRT-friendly models.",
+      "tags": [
+        "browser",
+        "cli",
+        "deterministic",
+        "javascript",
+        "litert",
+        "proof-of-concept",
+        "python",
+        "signal-processing",
+        "tensorflow",
+        "tool",
+        "tts",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/ai_chat_distil_01.webp",
+      "title": "Closed-System Speech POC",
+      "url": "https://www.livive.net/p/ai_chat_distil_01/"
+    },
+    "aom": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://aom.livive.net/",
+      "featured": false,
+      "id": "aom",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/aom",
+      "tagline": "Awaken your subterranean fungal colony, gather bioluminescent lumens, and construct flourishing mycelial civilizations across the cavern depths.",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "game",
+        "javascript",
+        "mycology",
+        "pygame",
+        "pygbag",
+        "pyodide",
+        "python",
+        "server"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/aom.webp",
+      "title": "Age of Mycology",
+      "url": "https://www.livive.net/p/aom/"
+    },
+    "apertiasm-en-es": {
+      "categories": [
+        "infrastructure",
+        "language-learning"
+      ],
+      "category": "language-learning",
+      "demo": null,
+      "featured": false,
+      "id": "apertiasm-en-es",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/apertiasm-en-es",
+      "tagline": "Experimental WASM build of Apertium for English to Spanish translation",
+      "tags": [
+        "apertium",
+        "article",
+        "browser",
+        "dataset",
+        "deterministic",
+        "emscripten",
+        "english-spanish",
+        "javascript",
+        "machine-translation",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/apertiasm-en-es.webp",
+      "title": "apertiasm-en-es",
+      "url": "https://www.livive.net/p/apertiasm-en-es/"
+    },
+    "app-livive-net": {
+      "categories": [
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": "https://lok.livive.net/app-livive-net/",
+      "featured": false,
+      "id": "app-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/app-livive-net",
+      "tagline": "Deterministic no_std Rust/Wasm framebuffer appliances orchestrated by a lockstep multi-instance browser host.",
+      "tags": [
+        "article",
+        "deterministic",
+        "framebuffer",
+        "multiplayer",
+        "no_std",
+        "replay",
+        "rust",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/app-livive-net.webp",
+      "title": "WEFT & LOOM",
+      "url": "https://www.livive.net/p/app-livive-net/"
+    },
+    "arm-rs-livive-net": {
+      "categories": [
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": "https://arm-rs.livive.net/",
+      "featured": true,
+      "id": "arm-rs-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/arm-rs-livive-net",
+      "tagline": "Eight text games running as a real ARM binary on a Rust A32 core compiled to WebAssembly.",
+      "tags": [
+        "arm",
+        "article",
+        "browser",
+        "cli",
+        "dataset",
+        "deterministic",
+        "emulator",
+        "games",
+        "javascript",
+        "library",
+        "no_std",
+        "python",
+        "rust",
+        "server",
+        "static",
+        "tool",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/arm-rs-livive-net.webp",
+      "title": "arm-rs — Game Appliance",
+      "url": "https://www.livive.net/p/arm-rs-livive-net/"
+    },
+    "bym-livive-net": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://arm-rs.livive.net/",
+      "featured": true,
+      "id": "bym-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/bym-livive-net",
+      "tagline": "A deterministic Pac-Man-style maze chase starring a crumb-eating mouse and a very opinionated cast of cats.",
+      "tags": [
+        "article",
+        "deterministic",
+        "game-engine",
+        "library",
+        "maze",
+        "no_std",
+        "pac-man",
+        "rust",
+        "state-machine",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/bym-livive-net.webp",
+      "title": "Byte-Y-Mice",
+      "url": "https://www.livive.net/p/bym-livive-net/"
+    },
+    "c3pa-explorer": {
+      "categories": [
+        "web-apps"
+      ],
+      "category": "web-apps",
+      "demo": "https://c3pa.livive.net/",
+      "featured": false,
+      "id": "c3pa-explorer",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/c3pa-explorer",
+      "tagline": "In-browser WASM SQLite corpus browser for CCPA privacy policies with cryptographic snapshot audits.",
+      "tags": [
+        "annotation",
+        "browser",
+        "dataset",
+        "dataset-explorer",
+        "demo",
+        "deterministic",
+        "fastapi",
+        "javascript",
+        "nlp",
+        "privacy-policies",
+        "python",
+        "server",
+        "sqlite",
+        "sqljs",
+        "static",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/c3pa-explorer.webp",
+      "title": "C3PA Explorer",
+      "url": "https://www.livive.net/p/c3pa-explorer/"
+    },
+    "c3pa-sentence-label-parser": {
+      "categories": [
+        "ai-ml",
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": null,
+      "featured": false,
+      "id": "c3pa-sentence-label-parser",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/c3pa-sentence-label-parser",
+      "tagline": "Parse C3PA privacy-policy annotations into aligned sentence-level ML dataset candidates.",
+      "tags": [
+        "annotation",
+        "ccpa",
+        "cli",
+        "dataset",
+        "deterministic",
+        "library",
+        "nlp",
+        "privacy-policy",
+        "python",
+        "rl",
+        "sentence-segmentation",
+        "tool"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/c3pa-sentence-label-parser.webp",
+      "title": "C3PA Sentence-Level Candidate Parser",
+      "url": "https://www.livive.net/p/c3pa-sentence-label-parser/"
+    },
+    "cc-livive-net": {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "category": "ai-ml",
+      "demo": "https://cc.livive.net/",
+      "featured": false,
+      "id": "cc-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/cc-livive-net",
+      "tagline": "A deterministic no_std Rust colour-cube environment with a WASM browser demo, RL action masks, and Thistlethwaite/Kociemba solvers.",
+      "tags": [
+        "browser",
+        "cli",
+        "colour-cube",
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "rl",
+        "rust",
+        "solvers",
+        "state-machine",
+        "static",
+        "tool",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/cc-livive-net.webp",
+      "title": "Colour Cube",
+      "url": "https://www.livive.net/p/cc-livive-net/"
+    },
+    "cde": {
+      "categories": [
+        "ai-ml"
+      ],
+      "category": "ai-ml",
+      "demo": null,
+      "featured": false,
+      "id": "cde",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/cde",
+      "tagline": "Compiling bounded AI reasoning into static, deterministic instruction sets",
+      "tags": [
+        "ai",
+        "browser",
+        "cli",
+        "dataset",
+        "deterministic",
+        "deterministic-inference",
+        "edge",
+        "javascript",
+        "knowledge-compilation",
+        "llm",
+        "model",
+        "python",
+        "rl",
+        "static",
+        "symbolic-ai",
+        "tool",
+        "typescript"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/cde.webp",
+      "title": "Compiled Domain Expertise (CDE)",
+      "url": "https://www.livive.net/p/cde/"
+    },
+    "cde-book-workflow": {
+      "categories": [
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": null,
+      "featured": false,
+      "id": "cde-book-workflow",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/cde-book-workflow",
+      "tagline": "A local SQLite ledger that turns manuscript revisions into reviewable, replayable proposals.",
+      "tags": [
+        "book-revision",
+        "cli",
+        "editorial-workflow",
+        "proposals",
+        "python",
+        "quarto",
+        "sqlite"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/cde-book-workflow.webp",
+      "title": "CDE Revision Ledger",
+      "url": "https://www.livive.net/p/cde-book-workflow/"
+    },
+    "chk-livive-net": {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://chk.livive.net/",
+      "featured": false,
+      "id": "chk-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/chk-livive-net",
+      "tagline": "English Draughts meets in-browser neural intelligence: play instant Minimax, challenge WebGPU LLM personas with live banter, or switch to 3D Godot.",
+      "tags": [
+        "browser",
+        "checkers",
+        "demo",
+        "deterministic",
+        "draughts",
+        "game",
+        "godot",
+        "javascript",
+        "minimax",
+        "model",
+        "webgpu",
+        "webllm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/chk-livive-net.webp",
+      "title": "Classic Checkers & AI Arena",
+      "url": "https://www.livive.net/p/chk-livive-net/"
+    },
+    "chs-livive-net": {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://chs.livive.net/",
+      "featured": false,
+      "id": "chs-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/chs-livive-net",
+      "tagline": "Play instant alpha-beta Minimax, challenge in-browser WebGPU LLM personas with live banter, spectate AI-vs-AI Arena matches, or pass and play locally.",
+      "tags": [
+        "ai",
+        "article",
+        "browser",
+        "chess",
+        "demo",
+        "games",
+        "minimax",
+        "model",
+        "pass-and-play",
+        "static",
+        "wasm",
+        "webgpu",
+        "webllm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/chs-livive-net.webp",
+      "title": "Classic Chess & WebGPU AI Arena",
+      "url": "https://www.livive.net/p/chs-livive-net/"
+    },
+    "chtbx-livive-net": {
+      "categories": [
+        "ai-ml"
+      ],
+      "category": "ai-ml",
+      "demo": "https://chtbx.livive.net/",
+      "featured": false,
+      "id": "chtbx-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/chtbx-livive-net",
+      "tagline": "Zero-shot neural voice cloning workbench for speech synthesis and web audio deployment.",
+      "tags": [
+        "audio-synthesis",
+        "browser",
+        "chatterbox",
+        "demo",
+        "deterministic",
+        "model",
+        "neural-audio",
+        "python",
+        "static",
+        "tts",
+        "voice-clone"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/chtbx-livive-net.webp",
+      "title": "Chatterbox · Voice-Clone Studio",
+      "url": "https://www.livive.net/p/chtbx-livive-net/"
+    },
+    "ckpe-livive-net": {
+      "categories": [
+        "ai-ml",
+        "vision-kinematics"
+      ],
+      "category": "vision-kinematics",
+      "demo": "https://ckpe.livive.net/",
+      "featured": false,
+      "id": "ckpe-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/ckpe-livive-net",
+      "tagline": "An inspectable browser studio for compiled human kinematics: 109 pose/sign sequences, Canvas overlays, frame scrubbing, and velocity-bound validation.",
+      "tags": [
+        "animation",
+        "asl",
+        "browser",
+        "canvas",
+        "computer-vision",
+        "demo",
+        "deterministic",
+        "javascript",
+        "kinematics",
+        "pose-estimation",
+        "rl",
+        "static",
+        "vanilla-js"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/ckpe-livive-net.webp",
+      "title": "CKPE - Constrained Kinematic Pose Estimator",
+      "url": "https://www.livive.net/p/ckpe-livive-net/"
+    },
+    "cm-livive-net": {
+      "categories": [
+        "ai-ml"
+      ],
+      "category": "ai-ml",
+      "demo": null,
+      "featured": false,
+      "id": "cm-livive-net",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/cm-livive-net",
+      "tagline": "A Hypervisor, Coordinators, Authors, and Reviewers build fictional document corpora that models cannot answer from memory.",
+      "tags": [
+        "article",
+        "cafe-marte",
+        "corpus-generation",
+        "dataset",
+        "deterministic",
+        "library",
+        "mcp",
+        "merkle-seal",
+        "multi-agent",
+        "pdf",
+        "python",
+        "rag",
+        "synthetic-data",
+        "yaml"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/cm-livive-net.webp",
+      "title": "Supervised Corpus Synthesis",
+      "url": "https://www.livive.net/p/cm-livive-net/"
+    },
+    "company-hub": {
+      "categories": [
+        "web-apps"
+      ],
+      "category": "web-apps",
+      "demo": "https://ch.livive.net/",
+      "featured": false,
+      "id": "company-hub",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/company-hub",
+      "tagline": "Enterprise corporate intelligence and mini-CRM workspace with client-side SQLite WASM and local AI news ranking.",
+      "tags": [
+        "article",
+        "browser",
+        "company-management",
+        "company-profiles",
+        "crm",
+        "deterministic",
+        "document-generation",
+        "fastapi",
+        "internal-tool",
+        "internal-tools",
+        "javascript",
+        "library",
+        "python",
+        "server",
+        "spa",
+        "sqlite",
+        "static",
+        "typescript"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/company-hub.webp",
+      "title": "Company Hub",
+      "url": "https://www.livive.net/p/company-hub/"
+    },
+    "cp-livive-net": {
+      "categories": [
+        "web-apps"
+      ],
+      "category": "web-apps",
+      "demo": "https://cp.livive.net/",
+      "featured": false,
+      "id": "cp-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/cp-livive-net",
+      "tagline": "One shared job record connecting customers, field installers, and the business owner.",
+      "tags": [
+        "better-sqlite3",
+        "browser",
+        "client-portal",
+        "deterministic",
+        "express",
+        "field-service",
+        "fsm",
+        "invoicing",
+        "javascript",
+        "python",
+        "quoting",
+        "react",
+        "server",
+        "spa",
+        "sqlite",
+        "static",
+        "typescript"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/cp-livive-net.webp",
+      "title": "Client Portal + Field Service Manager (FSM)",
+      "url": "https://www.livive.net/p/cp-livive-net/"
+    },
+    "cupcake-livive-net": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://cupcake.livive.net/",
+      "featured": false,
+      "id": "cupcake-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/cupcake-livive-net",
+      "tagline": "Slide and merge cupcakes to bake your way to White Chocolate Peppermint.",
+      "tags": [
+        "2048",
+        "browser",
+        "browser-game",
+        "demo",
+        "javascript",
+        "offline",
+        "puzzle",
+        "static"
+      ],
+      "thumb": null,
+      "title": "2048 Cupcakes",
+      "url": "https://www.livive.net/p/cupcake-livive-net/"
+    },
+    "dgen-livive-net": {
+      "categories": [
+        "ai-ml"
+      ],
+      "category": "ai-ml",
+      "demo": "https://dg-pp.livive.net/",
+      "featured": false,
+      "id": "dgen-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/dgen-livive-net",
+      "tagline": "Bake every phrase times voice into web-ready Opus clips and a JSON registry, then audition the whole cast in a static voice test bench.",
+      "tags": [
+        "audio",
+        "browser",
+        "deterministic",
+        "docker",
+        "github-actions",
+        "kokoro",
+        "opus",
+        "python",
+        "static",
+        "tts",
+        "voice"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/dgen-livive-net.webp",
+      "title": "dgen — Kokoro Voice-Line Baker",
+      "url": "https://www.livive.net/p/dgen-livive-net/"
+    },
+    "docker-sql-lessons": {
+      "categories": [
+        "dev-tools",
+        "education"
+      ],
+      "category": "education",
+      "demo": null,
+      "featured": false,
+      "id": "docker-sql-lessons",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/docker-sql-lessons",
+      "tagline": "Hands-on Docker lessons for support engineers moving into DevOps",
+      "tags": [
+        "article",
+        "cli",
+        "devops",
+        "docker",
+        "fastapi",
+        "python",
+        "server",
+        "sqlite",
+        "tool",
+        "tutorial"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/docker-sql-lessons.webp",
+      "title": "Docker SQL Lessons",
+      "url": "https://www.livive.net/p/docker-sql-lessons/"
+    },
+    "driver-hub-prototype": {
+      "categories": [
+        "web-apps"
+      ],
+      "category": "web-apps",
+      "demo": "https://driver.livive.net/",
+      "featured": false,
+      "id": "driver-hub-prototype",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/driver-hub-prototype",
+      "tagline": "Dual-device smartphone simulator with in-browser WebSocket virtual hub and live OSRM Madrid route telemetry.",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "maps",
+        "prototype",
+        "react",
+        "real-time",
+        "ride-hailing",
+        "server",
+        "socket-io",
+        "typescript"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/driver-hub-prototype.webp",
+      "title": "Driver Hub Prototype",
+      "url": "https://www.livive.net/p/driver-hub-prototype/"
+    },
+    "executive-assistant": {
+      "categories": [
+        "web-apps"
+      ],
+      "category": "web-apps",
+      "demo": "https://ea.livive.net/",
+      "featured": false,
+      "id": "executive-assistant",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/executive-assistant",
+      "tagline": "In-browser executive productivity suite with client-side SQLite, OPFS persistence, and natural language AI command bar.",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "fastapi",
+        "javascript",
+        "productivity",
+        "python",
+        "server",
+        "single-user",
+        "sqlite",
+        "task-management",
+        "wasm",
+        "web-app"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/executive-assistant.webp",
+      "title": "Executive Assistant",
+      "url": "https://www.livive.net/p/executive-assistant/"
+    },
+    "fast-ttt": {
+      "categories": [
+        "dev-tools",
+        "games"
+      ],
+      "category": "games",
+      "demo": null,
+      "featured": false,
+      "id": "fast-ttt",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/fast-ttt",
+      "tagline": "\"Look Ma, No Browser!\" — Two-player ASCII Tic-Tac-Toe played entirely over curl and plain-text HTTP (Act II of the Tic-Tac-Toe Trilogy).",
+      "tags": [
+        "article",
+        "cli",
+        "demo",
+        "game",
+        "http",
+        "javascript",
+        "plain-text",
+        "python",
+        "server",
+        "sqlite",
+        "teaching",
+        "tic-tac-toe",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/fast-ttt.webp",
+      "title": "fast-ttt",
+      "url": "https://www.livive.net/p/fast-ttt/"
+    },
+    "fourcast-livive-net": {
+      "categories": [
+        "ai-ml",
+        "vision-kinematics"
+      ],
+      "category": "vision-kinematics",
+      "demo": "https://fourcast.livive.net/",
+      "featured": false,
+      "id": "fourcast-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/fourcast-livive-net",
+      "tagline": "Four computer-vision architectures, one cats-vs-dogs forecast—side by side in the browser.",
+      "tags": [
+        "browser",
+        "cnn",
+        "computer-vision",
+        "demo",
+        "deterministic",
+        "dinov2",
+        "hog",
+        "image-classification",
+        "javascript",
+        "library",
+        "model",
+        "onnx",
+        "python",
+        "rust",
+        "svm",
+        "transfer-learning",
+        "wasm",
+        "webgpu"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/fourcast-livive-net.webp",
+      "title": "fourcast · Four Visual Paradigms",
+      "url": "https://www.livive.net/p/fourcast-livive-net/"
+    },
+    "game-pending": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://gp.livive.net/",
+      "featured": false,
+      "id": "game-pending",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/game-pending",
+      "tagline": "Clear every enemy wave before your ammo runs dry—or hit 'G' to unleash unlimited sandbox power-ups.",
+      "tags": [
+        "article",
+        "browser",
+        "canvas",
+        "demo",
+        "deterministic",
+        "game",
+        "html5",
+        "javascript",
+        "python",
+        "side-scroller",
+        "sqlite",
+        "static",
+        "vanilla-js"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/game-pending.webp",
+      "title": "Game Pending",
+      "url": "https://www.livive.net/p/game-pending/"
+    },
+    "gemini-chess": {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://lok.livive.net/gemini-chess/",
+      "featured": false,
+      "id": "gemini-chess",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/gemini-chess",
+      "tagline": "A Gemini AI Studio chess applet staged in a Gothic cathedral, with sculpted stone pieces and cinematic captures.",
+      "tags": [
+        "3d",
+        "ai",
+        "audio",
+        "browser",
+        "chess",
+        "demo",
+        "deterministic",
+        "game",
+        "gemini",
+        "javascript",
+        "react",
+        "server",
+        "threejs",
+        "typescript",
+        "vite",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/gemini-chess.webp",
+      "title": "Gemini Chess",
+      "url": "https://www.livive.net/p/gemini-chess/"
+    },
+    "gemini_bootstrap": {
+      "categories": [
+        "ai-ml",
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": null,
+      "featured": false,
+      "id": "gemini_bootstrap",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/gemini_bootstrap",
+      "tagline": "Persistent instructions, directives and memory for the Gemini CLI agent",
+      "tags": [
+        "ai-agent",
+        "article",
+        "cli",
+        "context-management",
+        "gemini",
+        "llm",
+        "prompt-engineering",
+        "rl",
+        "server",
+        "tool"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/gemini_bootstrap.webp",
+      "title": "Gemini CLI Agent Bootstrap",
+      "url": "https://www.livive.net/p/gemini_bootstrap/"
+    },
+    "gm-livive-net": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://gm.livive.net/",
+      "featured": false,
+      "id": "gm-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/gm-livive-net",
+      "tagline": "A 3D geode-claim minesweeper: excavate the shell of a giant crystal geode, read face-local scanner numbers, and stake every gem before the pick gives out.",
+      "tags": [
+        "3d",
+        "browser-game",
+        "deterministic",
+        "edge",
+        "godot",
+        "minesweeper",
+        "puzzle",
+        "rl",
+        "voxel"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/gm-livive-net.webp",
+      "title": "Gem Miner",
+      "url": "https://www.livive.net/p/gm-livive-net/"
+    },
+    "grail-livive-net": {
+      "categories": [
+        "dev-tools",
+        "infrastructure"
+      ],
+      "category": "dev-tools",
+      "demo": "https://grail.livive.net/",
+      "featured": true,
+      "id": "grail-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/grail-livive-net",
+      "tagline": "Rewind an entire GitHub account: anchored repository states, as-of queries, and a 3D atlas.",
+      "tags": [
+        "browser",
+        "cli",
+        "dataset",
+        "deterministic",
+        "edge",
+        "git",
+        "indexing",
+        "javascript",
+        "library",
+        "python",
+        "repository-analysis",
+        "rust",
+        "server",
+        "sqlite",
+        "static",
+        "tool",
+        "visualization"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/grail-livive-net.webp",
+      "title": "GRAIL — Git Repository Anchor Index",
+      "url": "https://www.livive.net/p/grail-livive-net/"
+    },
+    "hebrew-language-tutor": {
+      "categories": [
+        "language-learning"
+      ],
+      "category": "language-learning",
+      "demo": "https://hebrew.livive.net/",
+      "featured": false,
+      "id": "hebrew-language-tutor",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/hebrew-language-tutor",
+      "tagline": "Interactive English/Hebrew vocabulary tutor featuring dual flashcard study, multiple-choice quizzes, and scored exams.",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "education",
+        "fastapi",
+        "hebrew",
+        "javascript",
+        "language-learning",
+        "library",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "vocabulary"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/hebrew-language-tutor.webp",
+      "title": "English / Hebrew Language Tutor",
+      "url": "https://www.livive.net/p/hebrew-language-tutor/"
+    },
+    "herons-fountain": {
+      "categories": [
+        "education"
+      ],
+      "category": "education",
+      "demo": "https://fountain.livive.net/",
+      "featured": false,
+      "id": "herons-fountain",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/herons-fountain",
+      "tagline": "Interactive 2D physics simulation of a pumpless Heron's fountain with shared-air compression and reversible siphons.",
+      "tags": [
+        "browser",
+        "canvas",
+        "demo",
+        "fluid-dynamics",
+        "interactive",
+        "javascript",
+        "physics",
+        "simulation",
+        "static"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/herons-fountain.webp",
+      "title": "Heron's Fountain — 2D Simulation",
+      "url": "https://www.livive.net/p/herons-fountain/"
+    },
+    "kor-livive-net": {
+      "categories": [
+        "language-learning"
+      ],
+      "category": "language-learning",
+      "demo": "https://kor.livive.net/",
+      "featured": true,
+      "id": "kor-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/kor-livive-net",
+      "tagline": "Calm, situational Korean practice with interactive dialogue scenarios, polite etiquette feedback, and audio pronunciation.",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "education",
+        "flashcards",
+        "javascript",
+        "korean",
+        "language-learning",
+        "quiz",
+        "static",
+        "tts",
+        "vanilla-js"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/kor-livive-net.webp",
+      "title": "Korean Language Buddy",
+      "url": "https://www.livive.net/p/kor-livive-net/"
+    },
+    "kpi-livive-net": {
+      "categories": [
+        "web-apps"
+      ],
+      "category": "web-apps",
+      "demo": "https://kpi.livive.net/",
+      "featured": false,
+      "id": "kpi-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/kpi-livive-net",
+      "tagline": "Turn a CSV or spreadsheet into a stakeholder-ready KPI dashboard with timelines, themes, and company context.",
+      "tags": [
+        "browser",
+        "dashboard",
+        "data-visualization",
+        "demo",
+        "javascript",
+        "kpi",
+        "localstorage",
+        "prototype",
+        "static"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/kpi-livive-net.webp",
+      "title": "KPI Dash",
+      "url": "https://www.livive.net/p/kpi-livive-net/"
+    },
+    "lexd-livive-net": {
+      "categories": [
+        "ai-ml",
+        "vision-kinematics"
+      ],
+      "category": "vision-kinematics",
+      "demo": "https://lexd.livive.net/",
+      "featured": true,
+      "id": "lexd-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/lexd-livive-net",
+      "tagline": "A federated, cryptographically audited reservoir of sign-language keyframes and kinematic tensors for CKPE.",
+      "tags": [
+        "article",
+        "artifact-store",
+        "asl",
+        "asl-lex",
+        "ckpe",
+        "colab",
+        "deterministic",
+        "provenance",
+        "reproducibility",
+        "sqlite",
+        "training-data"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/lexd-livive-net.webp",
+      "title": "LEXD — Sign Language Provenance Engine",
+      "url": "https://www.livive.net/p/lexd-livive-net/"
+    },
+    "ll-pact-livive-net": {
+      "categories": [
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": null,
+      "featured": true,
+      "id": "ll-pact-livive-net",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/ll-pact-livive-net",
+      "tagline": "Lossless dimensional reduction for structured data, with a no_std decoder that proves the round trip.",
+      "tags": [
+        "codec",
+        "compression",
+        "determinism",
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "python",
+        "rust",
+        "wasm",
+        "zip"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/ll-pact-livive-net.webp",
+      "title": "LodaLite PACT",
+      "url": "https://www.livive.net/p/ll-pact-livive-net/"
+    },
+    "ll-padr-livive-net": {
+      "categories": [
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": null,
+      "featured": true,
+      "id": "ll-padr-livive-net",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/ll-padr-livive-net",
+      "tagline": "Zip and unzip structured data into verifiable PACT packs — byte-for-byte.",
+      "tags": [
+        "article",
+        "cli",
+        "compression",
+        "determinism",
+        "deterministic",
+        "lossless",
+        "no_std",
+        "python",
+        "serialization",
+        "tool",
+        "verification",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/ll-padr-livive-net.webp",
+      "title": "LodaLite PADR",
+      "url": "https://www.livive.net/p/ll-padr-livive-net/"
+    },
+    "llw-livive-net": {
+      "categories": [
+        "infrastructure"
+      ],
+      "category": "infrastructure",
+      "demo": "https://llw.livive.net/",
+      "featured": true,
+      "id": "llw-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/llw-livive-net",
+      "tagline": "A text-mode browser where the browser itself is a Rust state machine, painted into a single pre element.",
+      "tags": [
+        "browser",
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "python",
+        "rl",
+        "rust",
+        "state-machine",
+        "terminal",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/llw-livive-net.webp",
+      "title": "LodaLiteWeb",
+      "url": "https://www.livive.net/p/llw-livive-net/"
+    },
+    "lodalite-sql-livive-net": {
+      "categories": [
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": "https://lodalite-sql.livive.net/",
+      "featured": true,
+      "id": "lodalite-sql-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/lodalite-sql-livive-net",
+      "tagline": "Query SQLite files with a zero-dependency, no_std Rust engine — then diff the answers against real SQLite.",
+      "tags": [
+        "browser",
+        "cli",
+        "database",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "read-only",
+        "rl",
+        "rust",
+        "sqlite",
+        "static",
+        "tool",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/lodalite-sql-livive-net.webp",
+      "title": "lodalite-sql — read-only SQLite in WebAssembly",
+      "url": "https://www.livive.net/p/lodalite-sql-livive-net/"
+    },
+    "lodolite-livive-net": {
+      "categories": [
+        "ai-ml",
+        "infrastructure"
+      ],
+      "category": "infrastructure",
+      "demo": "https://lodolite.livive.net/",
+      "featured": true,
+      "id": "lodolite-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/lodolite-livive-net",
+      "tagline": "Watch every clock edge of a 256-core INT8 systolic array, then run Tiny 2.1 through it.",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "edge",
+        "int8",
+        "javascript",
+        "library",
+        "model",
+        "neural-network",
+        "no_std",
+        "npu",
+        "rust",
+        "simulation",
+        "static",
+        "systolic-array",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/lodolite-livive-net.webp",
+      "title": "lodolite — deterministic NPU simulator",
+      "url": "https://www.livive.net/p/lodolite-livive-net/"
+    },
+    "lokarta": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://lk.livive.net/",
+      "featured": false,
+      "id": "lokarta",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/lokarta-v4",
+      "tagline": "Gothic 2D roguelike tower ascent with 4 vocations, Fate Grant card drafting, and a 10 Hz Web Worker simulation engine.",
+      "tags": [
+        "article",
+        "ascii",
+        "browser",
+        "browser-game",
+        "cli",
+        "deterministic",
+        "dungeon-crawler",
+        "edge",
+        "javascript",
+        "pixel-art",
+        "python",
+        "retro",
+        "roguelike"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/lokarta.webp",
+      "title": "Lokarta",
+      "url": "https://www.livive.net/p/lokarta/"
+    },
+    "lokarta-classic": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://lok.livive.net/",
+      "featured": true,
+      "id": "lokarta-classic",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/lokarta",
+      "tagline": "Play the original BBS-style ASCII Lokarta RPG in a 100x30 browser terminal.",
+      "tags": [
+        "ascii",
+        "bbs",
+        "pyodide",
+        "retro",
+        "roguelike",
+        "terminal"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/lokarta-classic.webp",
+      "title": "Lokarta (Classic)",
+      "url": "https://www.livive.net/p/lokarta-classic/"
+    },
+    "loombench-livive-net": {
+      "categories": [
+        "ai-ml"
+      ],
+      "category": "ai-ml",
+      "demo": null,
+      "featured": false,
+      "id": "loombench-livive-net",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/loombench-livive-net",
+      "tagline": "Turn production scripts into timed, mastered audio episodes and full-bleed visual cuts, one synthesized line at a time.",
+      "tags": [
+        "audio",
+        "chatterbox",
+        "episode-production",
+        "ffmpeg",
+        "multimedia",
+        "tts",
+        "video"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/loombench-livive-net.webp",
+      "title": "LoomBench (The Bounded Book Audio)",
+      "url": "https://www.livive.net/p/loombench-livive-net/"
+    },
+    "lumentera": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://lum.livive.net/",
+      "featured": true,
+      "id": "lumentera",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/lumentera",
+      "tagline": "Restore the light to four elemental worlds in a deterministic Rust/WASM browser game.",
+      "tags": [
+        "browser",
+        "browser-game",
+        "deterministic",
+        "javascript",
+        "library",
+        "platformer",
+        "python",
+        "rust",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/lumentera.webp",
+      "title": "Lumentera",
+      "url": "https://www.livive.net/p/lumentera/"
+    },
+    "mines-livive-net": {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://mines.livive.net/",
+      "featured": false,
+      "id": "mines-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/mines-livive-net",
+      "tagline": "Human intuition vs. 9 ONNX neural policies on deterministic 8×8 Minesweeper boards with live confidence heatmaps and 9-model lockstep races.",
+      "tags": [
+        "arcade-cabinet",
+        "article",
+        "browser",
+        "browser-game",
+        "demo",
+        "deterministic",
+        "javascript",
+        "minesweeper",
+        "model",
+        "onnx",
+        "onnxruntime",
+        "policy-imitation",
+        "python",
+        "rl",
+        "static"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/mines-livive-net.webp",
+      "title": "Minesweeper RL Arcade",
+      "url": "https://www.livive.net/p/mines-livive-net/"
+    },
+    "mines-sm": {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "category": "ai-ml",
+      "demo": "https://mines-sm.livive.net/",
+      "featured": false,
+      "id": "mines-sm",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/mines-sm",
+      "tagline": "A deterministic, no_std Minesweeper state machine shaped for reinforcement learning.",
+      "tags": [
+        "browser",
+        "cli",
+        "dataset",
+        "demo",
+        "deterministic",
+        "edge",
+        "environment",
+        "javascript",
+        "library",
+        "minesweeper",
+        "model",
+        "no_std",
+        "onnx",
+        "rl",
+        "rust",
+        "static",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/mines-sm.webp",
+      "title": "mine-sm — Minesweeper RL Environment",
+      "url": "https://www.livive.net/p/mines-sm/"
+    },
+    "mo-lab-livive-net": {
+      "categories": [
+        "ai-ml"
+      ],
+      "category": "ai-ml",
+      "demo": "https://mo-lab.livive.net/",
+      "featured": false,
+      "id": "mo-lab-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/mo-lab-livive-net",
+      "tagline": "A self-hosted reference implementation of the full MLOps lifecycle - dataset to training, registry, serving, monitoring, drift, retraining, and rollback.",
+      "tags": [
+        "cli",
+        "data-versioning",
+        "dataset",
+        "deterministic",
+        "docker",
+        "drift-detection",
+        "fastapi",
+        "library",
+        "mlflow",
+        "mlops",
+        "postgresql",
+        "python",
+        "rl",
+        "server",
+        "sqlite",
+        "static",
+        "tool"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/mo-lab-livive-net.webp",
+      "title": "ModelOps Lab",
+      "url": "https://www.livive.net/p/mo-lab-livive-net/"
+    },
+    "nexttext": {
+      "categories": [
+        "ai-ml",
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": "https://nexttext.livive.net/",
+      "featured": false,
+      "id": "nexttext",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/nexttext",
+      "tagline": "In-browser Pyodide NLP toolkit for neutralizing gendered skew and testing bias in AI training labels.",
+      "tags": [
+        "ai-ethics",
+        "article",
+        "browser",
+        "cli",
+        "data-cleaning",
+        "dataset",
+        "debias",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "nlp",
+        "pyodide",
+        "python",
+        "python-library",
+        "rl",
+        "text-processing",
+        "tool"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/nexttext.webp",
+      "title": "nexttext",
+      "url": "https://www.livive.net/p/nexttext/"
+    },
+    "oblique-livive-net": {
+      "categories": [
+        "dev-tools",
+        "games"
+      ],
+      "category": "dev-tools",
+      "demo": "https://oblique.livive.net/",
+      "featured": false,
+      "id": "oblique-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/oblique-livive-net",
+      "tagline": "Interactive 2.5D game-world workbench for dynamic Y-depth sorting, procedural terrain layers, and scene composition.",
+      "tags": [
+        "25d",
+        "browser",
+        "demo",
+        "deterministic",
+        "game-assets",
+        "game-development",
+        "javascript",
+        "procedural-terrain",
+        "sandbox",
+        "static"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/oblique-livive-net.webp",
+      "title": "Oblique · 2.5D World Sandbox",
+      "url": "https://www.livive.net/p/oblique-livive-net/"
+    },
+    "ocr-livive-net": {
+      "categories": [
+        "ai-ml",
+        "vision-kinematics"
+      ],
+      "category": "vision-kinematics",
+      "demo": "https://ocr.livive.net/",
+      "featured": false,
+      "id": "ocr-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/ocr-livive-net",
+      "tagline": "Browser-native handwriting recognition with every classifier built from first principles.",
+      "tags": [
+        "browser",
+        "cli",
+        "computer-vision",
+        "dataset",
+        "demo",
+        "deterministic",
+        "from-scratch",
+        "image-processing",
+        "javascript",
+        "knn",
+        "library",
+        "machine-learning",
+        "mlp",
+        "mnist",
+        "model",
+        "ocr",
+        "perceptron",
+        "python",
+        "rust",
+        "tool",
+        "typescript",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/ocr-livive-net.webp",
+      "title": "OCR · Four Classifiers from Scratch",
+      "url": "https://www.livive.net/p/ocr-livive-net/"
+    },
+    "open-code-workflows": {
+      "categories": [
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": null,
+      "featured": false,
+      "id": "open-code-workflows",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/open-code-workflows",
+      "tagline": "Role-based agent pipelines that turn a seed concept into a web app",
+      "tags": [
+        "agent-workflows",
+        "article",
+        "code-generation",
+        "deterministic",
+        "opencode",
+        "pipelines",
+        "server",
+        "sqlite",
+        "sub-agents",
+        "web-apps"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/open-code-workflows.webp",
+      "title": "Open Code Workflows",
+      "url": "https://www.livive.net/p/open-code-workflows/"
+    },
+    "p2p-ttt": {
+      "categories": [
+        "games",
+        "infrastructure"
+      ],
+      "category": "games",
+      "demo": "https://p2p-ttt.livive.net/",
+      "featured": false,
+      "id": "p2p-ttt",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/p2p-ttt",
+      "tagline": "\"Look Ma, No Backend!\" — Serverless peer-to-peer Tic-Tac-Toe over WebRTC DataChannels and in-browser WASM SQLite (Act III of the Tic-Tac-Toe Trilogy).",
+      "tags": [
+        "article",
+        "browser",
+        "browser-game",
+        "demo",
+        "deterministic",
+        "javascript",
+        "local-first",
+        "peer-to-peer",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "tic-tac-toe",
+        "wasm",
+        "webrtc"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/p2p-ttt.webp",
+      "title": "Peer-to-peer Tic-Tac-Toe",
+      "url": "https://www.livive.net/p/p2p-ttt/"
+    },
+    "pp-livive-net": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://pp.livive.net/",
+      "featured": false,
+      "id": "pp-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/pp-livive-net",
+      "tagline": "A tiny 64x64 voxel playground: make a character, fill the park with neighbours and companions, and wander through mini-games and glider flights.",
+      "tags": [
+        "browser",
+        "browser-game",
+        "canvas",
+        "character-creator",
+        "demo",
+        "deterministic",
+        "dicebear",
+        "javascript",
+        "open-world",
+        "python",
+        "sandbox",
+        "static",
+        "tts",
+        "voxel",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/pp-livive-net.webp",
+      "title": "Play Park",
+      "url": "https://www.livive.net/p/pp-livive-net/"
+    },
+    "pri-livive-net": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://pri.livive.net/",
+      "featured": false,
+      "id": "pri-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/pri-livive-net",
+      "tagline": "Take a royal carriage ride and meet princess companions.",
+      "tags": [
+        "browser",
+        "browser-game",
+        "companions",
+        "demo",
+        "deterministic",
+        "dress-up",
+        "javascript"
+      ],
+      "thumb": null,
+      "title": "Princess Play Time",
+      "url": "https://www.livive.net/p/pri-livive-net/"
+    },
+    "python_classes": {
+      "categories": [
+        "education"
+      ],
+      "category": "education",
+      "demo": null,
+      "featured": false,
+      "id": "python_classes",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/python_classes",
+      "tagline": "Progressive Python OOP demos with a food domain: inheritance and composition.",
+      "tags": [
+        "composition",
+        "education",
+        "inheritance",
+        "oop",
+        "python",
+        "tutorial"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/python_classes.webp",
+      "title": "Python Classes Demo",
+      "url": "https://www.livive.net/p/python_classes/"
+    },
+    "qsbc": {
+      "categories": [
+        "ai-ml",
+        "dev-tools"
+      ],
+      "category": "ai-ml",
+      "demo": null,
+      "featured": false,
+      "id": "qsbc",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/qsbc",
+      "tagline": "Interpretable sentence classification via a semantic proposition bottleneck",
+      "tags": [
+        "article",
+        "browser",
+        "classification",
+        "cli",
+        "dataset",
+        "deterministic",
+        "interpretability",
+        "model",
+        "nlp",
+        "privacy-policies",
+        "python",
+        "rl",
+        "semantic-bottleneck",
+        "server",
+        "tool"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/qsbc.webp",
+      "title": "QSBC — Quantized Semantic Bottleneck Classifier",
+      "url": "https://www.livive.net/p/qsbc/"
+    },
+    "rag-data-synthesizer": {
+      "categories": [
+        "ai-ml"
+      ],
+      "category": "ai-ml",
+      "demo": null,
+      "featured": false,
+      "id": "rag-data-synthesizer",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/rag-data-synthesizer",
+      "tagline": "Build realistic fictional document corpora for RAG development and testing",
+      "tags": [
+        "data-generation",
+        "dataset",
+        "deterministic",
+        "documents",
+        "evaluation",
+        "pdf-rendering",
+        "python",
+        "rag",
+        "synthetic-data"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/rag-data-synthesizer.webp",
+      "title": "RAG Data Synthesizer",
+      "url": "https://www.livive.net/p/rag-data-synthesizer/"
+    },
+    "rag-poc": {
+      "categories": [
+        "ai-ml",
+        "web-apps"
+      ],
+      "category": "ai-ml",
+      "demo": "https://rag.livive.net/",
+      "featured": false,
+      "id": "rag-poc",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/rag-poc",
+      "tagline": "100% client-side in-browser RAG with Transformers.js ONNX embeddings, WebGPU LLM inference, and PDF grounding.",
+      "tags": [
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "edge",
+        "embeddings",
+        "javascript",
+        "llm",
+        "model",
+        "on-device",
+        "onnx",
+        "rag",
+        "rl",
+        "server",
+        "static",
+        "typescript",
+        "vector-search",
+        "webgpu",
+        "webllm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/rag-poc.webp",
+      "title": "Northstar RAG POC",
+      "url": "https://www.livive.net/p/rag-poc/"
+    },
+    "rasp-livive-net": {
+      "categories": [
+        "ai-ml"
+      ],
+      "category": "ai-ml",
+      "demo": "https://rasp.livive.net/",
+      "featured": false,
+      "id": "rasp-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/rasp-livive-net",
+      "tagline": "Turn one seed into one stable browser voice: a base Kokoro voice plus independent pitch, formant, and tilt shaping, with a Robotize stage for game avatars.",
+      "tags": [
+        "audio",
+        "audioworklet",
+        "browser",
+        "deterministic",
+        "dsp",
+        "javascript",
+        "kokoro",
+        "library",
+        "python",
+        "rust",
+        "voice",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/rasp-livive-net.webp",
+      "title": "RASP — Rust Audio Shift Processor",
+      "url": "https://www.livive.net/p/rasp-livive-net/"
+    },
+    "reflections": {
+      "categories": [
+        "ai-ml"
+      ],
+      "category": "ai-ml",
+      "demo": null,
+      "featured": false,
+      "id": "reflections",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/reflections",
+      "tagline": "Three cumulative accounts of turning a long model conversation into commits, tests, and golden transcripts.",
+      "tags": [
+        "arm-js",
+        "article",
+        "cli",
+        "collaboration",
+        "dataset",
+        "deterministic",
+        "emulation",
+        "model",
+        "multi-agent",
+        "no_std",
+        "reflection",
+        "static",
+        "tool",
+        "umpire",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/reflections.webp",
+      "title": "Reflections: arm-js / UMPIRE",
+      "url": "https://www.livive.net/p/reflections/"
+    },
+    "rigd-livive-net": {
+      "categories": [
+        "education",
+        "vision-kinematics"
+      ],
+      "category": "vision-kinematics",
+      "demo": "https://rigd.livive.net/",
+      "featured": false,
+      "id": "rigd-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/rigd-livive-net",
+      "tagline": "A zero-dependency browser rig for inspecting the CKPE skeleton in 2.5D and four 3D views, with joint limits, sequences, and ASL keyframe overlays.",
+      "tags": [
+        "3d",
+        "asl",
+        "browser",
+        "canvas",
+        "ckpe",
+        "demo",
+        "deterministic",
+        "javascript",
+        "kinematics",
+        "python",
+        "rigging",
+        "rl",
+        "static",
+        "vanilla-js"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/rigd-livive-net.webp",
+      "title": "RIGD — Articulated Rig & CKPE Testbed",
+      "url": "https://www.livive.net/p/rigd-livive-net/"
+    },
+    "rj-livive-net": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://rj.livive.net/",
+      "featured": false,
+      "id": "rj-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/rj-livive-net",
+      "tagline": "Hop across rooftops, duck under bars, and spend coins on power-ups in a one-file arcade runner.",
+      "tags": [
+        "arcade",
+        "browser",
+        "browser-game",
+        "canvas",
+        "demo",
+        "runner",
+        "static",
+        "touch-controls"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/rj-livive-net.webp",
+      "title": "Rooftop Rush",
+      "url": "https://www.livive.net/p/rj-livive-net/"
+    },
+    "rl-livive-net": {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "category": "ai-ml",
+      "demo": "https://lunar.livive.net/",
+      "featured": false,
+      "id": "rl-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/rl-livive-net",
+      "tagline": "9 trained ONNX policies and Pyodide physics inside a retro vector cabinet—fly solo, co-pilot with live softmax sparklines, or enter the 4-Pilot Cup.",
+      "tags": [
+        "browser",
+        "browser-game",
+        "demo",
+        "deterministic",
+        "gymnasium",
+        "javascript",
+        "library",
+        "lunar-lander",
+        "model",
+        "onnx",
+        "pyodide",
+        "python",
+        "rl",
+        "static"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/rl-livive-net.webp",
+      "title": "LunarLander Policy Lab",
+      "url": "https://www.livive.net/p/rl-livive-net/"
+    },
+    "roblox-api-database": {
+      "categories": [
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": null,
+      "featured": false,
+      "id": "roblox-api-database",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/roblox-api-database",
+      "tagline": "Git-tracked Roblox Client and Studio API dumps for offline schema lookup",
+      "tags": [
+        "api",
+        "ci-cd",
+        "cli",
+        "database",
+        "library",
+        "python",
+        "roblox",
+        "static",
+        "static-analysis",
+        "tool"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/roblox-api-database.webp",
+      "title": "Roblox API Database",
+      "url": "https://www.livive.net/p/roblox-api-database/"
+    },
+    "robot-motion-studio": {
+      "categories": [
+        "vision-kinematics",
+        "web-apps"
+      ],
+      "category": "vision-kinematics",
+      "demo": "https://motion.livive.net/",
+      "featured": false,
+      "id": "robot-motion-studio",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/robot-motion-studio",
+      "tagline": "Design, simulate, and export PWM servo motion sequences for Arduino robots with forward kinematics and easing curves.",
+      "tags": [
+        "arduino",
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "motion-sequencing",
+        "python",
+        "robotics",
+        "server",
+        "servo",
+        "sqlite",
+        "static",
+        "wasm",
+        "web-app"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/robot-motion-studio.webp",
+      "title": "Robot Motion Studio",
+      "url": "https://www.livive.net/p/robot-motion-studio/"
+    },
+    "seekdepth-game": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://sd.livive.net/",
+      "featured": true,
+      "id": "seekdepth-game",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/seekdepth-game",
+      "tagline": "Turn a glass cube, clear cascading runs, and out-score your rival before the cube crumbles.",
+      "tags": [
+        "3d",
+        "browser",
+        "browser-game",
+        "deterministic",
+        "javascript",
+        "minesweeper",
+        "puzzle",
+        "python",
+        "static",
+        "turn-based",
+        "two-player",
+        "typescript"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/seekdepth-game.webp",
+      "title": "SeekDepth",
+      "url": "https://www.livive.net/p/seekdepth-game/"
+    },
+    "seekdepth.org": {
+      "categories": [
+        "ai-ml",
+        "education"
+      ],
+      "category": "education",
+      "demo": "https://seekdepth.org/",
+      "featured": false,
+      "id": "seekdepth.org",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/seekdepth.org",
+      "tagline": "Long-form essays and canon on the Digital Darshana AI-agent framework.",
+      "tags": [
+        "agentic-frameworks",
+        "ai-agents",
+        "article",
+        "darshana-protocol",
+        "deterministic",
+        "essays",
+        "philosophy"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/seekdepth.org.webp",
+      "title": "Seekdepth.org",
+      "url": "https://www.livive.net/p/seekdepth.org/"
+    },
+    "sm3": {
+      "categories": [
+        "ai-ml"
+      ],
+      "category": "ai-ml",
+      "demo": "https://seekdepth.net/",
+      "featured": false,
+      "id": "sm3",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/sm3",
+      "tagline": "DB-driven state machine engine for agentic sprint orchestration & metalevel archetype alignment.",
+      "tags": [
+        "agents",
+        "article",
+        "browser",
+        "cli",
+        "demo",
+        "deterministic",
+        "edge",
+        "javascript",
+        "model",
+        "multi-agent",
+        "orchestration",
+        "python",
+        "sqlite",
+        "state-machine",
+        "static",
+        "typescript"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/sm3.webp",
+      "title": "State Machine 3",
+      "url": "https://www.livive.net/p/sm3/"
+    },
+    "snap-cite-livive-net": {
+      "categories": [
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": "https://sc.livive.net/",
+      "featured": false,
+      "id": "snap-cite-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/snap-cite-livive-net",
+      "tagline": "Offline, reproducible grounding reports for explicit Roblox/Luau API claims - a pinned snapshot, a deterministic finding, and a self-contained citation.",
+      "tags": [
+        "browser",
+        "citation",
+        "demo",
+        "deterministic",
+        "grounding",
+        "luau",
+        "provenance",
+        "python",
+        "reproducibility",
+        "rl",
+        "roblox",
+        "static"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/snap-cite-livive-net.webp",
+      "title": "Snap Cite",
+      "url": "https://www.livive.net/p/snap-cite-livive-net/"
+    },
+    "snow-compliance-demo": {
+      "categories": [
+        "dev-tools",
+        "web-apps"
+      ],
+      "category": "web-apps",
+      "demo": "https://compliance.livive.net/",
+      "featured": false,
+      "id": "snow-compliance-demo",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/snow-compliance-demo",
+      "tagline": "Board-review plan and simulated architecture for a Snowflake legal-compliance platform (companion to working POC snow-cuad)",
+      "tags": [
+        "audit",
+        "browser",
+        "cuad",
+        "data-governance",
+        "dataset",
+        "demo",
+        "deterministic",
+        "legal-tech",
+        "proof-of-concept",
+        "python",
+        "rl",
+        "row-access-policy",
+        "snowflake",
+        "sqlite",
+        "static"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/snow-compliance-demo.webp",
+      "title": "Snowflake Compliance Demo",
+      "url": "https://www.livive.net/p/snow-compliance-demo/"
+    },
+    "snow-cuad": {
+      "categories": [
+        "web-apps"
+      ],
+      "category": "web-apps",
+      "demo": "https://snow-cuad.livive.net/",
+      "featured": false,
+      "id": "snow-cuad",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/snow-cuad",
+      "tagline": "Automated first POC build of the Snowflake contract intelligence platform over 510 CUAD contracts.",
+      "tags": [
+        "article",
+        "audit",
+        "cuad",
+        "data-governance",
+        "dataset",
+        "deterministic",
+        "legal-tech",
+        "proof-of-concept",
+        "python",
+        "rbac",
+        "snowflake",
+        "sql",
+        "streamlit"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/snow-cuad.webp",
+      "title": "Snow CUAD",
+      "url": "https://www.livive.net/p/snow-cuad/"
+    },
+    "sprites-livive-net": {
+      "categories": [
+        "dev-tools",
+        "games"
+      ],
+      "category": "dev-tools",
+      "demo": "https://sprites.livive.net/",
+      "featured": false,
+      "id": "sprites-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/sprites-livive-net",
+      "tagline": "Turn 3D GLB/glTF models into sprite sheets and single sprites in your browser",
+      "tags": [
+        "3d-models",
+        "browser",
+        "demo",
+        "dev-tools",
+        "game-assets",
+        "glb",
+        "gltf",
+        "javascript",
+        "sprite-sheets",
+        "static",
+        "threejs",
+        "webgl"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/sprites-livive-net.webp",
+      "title": "Sprites · Model-to-Sprite Workshop",
+      "url": "https://www.livive.net/p/sprites-livive-net/"
+    },
+    "tbb-livive-net": {
+      "categories": [
+        "ai-ml",
+        "education"
+      ],
+      "category": "education",
+      "demo": null,
+      "featured": false,
+      "id": "tbb-livive-net",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/tbb-livive-net",
+      "tagline": "Scripts, letters, and research notes from a multi-agent experiment in Empirical Knowledge Compilation.",
+      "tags": [
+        "dataset",
+        "deterministic",
+        "empirical-knowledge-compilation",
+        "generative-fiction",
+        "git",
+        "historical-computing",
+        "multi-agent",
+        "python",
+        "research-notes",
+        "shannon-maze",
+        "source-material"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/tbb-livive-net.webp",
+      "title": "The Bounded Book",
+      "url": "https://www.livive.net/p/tbb-livive-net/"
+    },
+    "tc-livive-org": {
+      "categories": [
+        "ai-ml",
+        "education"
+      ],
+      "category": "education",
+      "demo": "https://tc.livive.net/",
+      "featured": false,
+      "id": "tc-livive-org",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/tc-livive-org",
+      "tagline": "Interactive AI Learning Lab demystifying Training, Inference, and Hardware Memory with zero black boxes.",
+      "tags": [
+        "ai",
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "education",
+        "interactive",
+        "javascript",
+        "machine-learning",
+        "model",
+        "neural-networks",
+        "onnx",
+        "python",
+        "sentiment-analysis",
+        "static",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/tc-livive-org.webp",
+      "title": "Training vs. Inference",
+      "url": "https://www.livive.net/p/tc-livive-org/"
+    },
+    "tech-livive-net": {
+      "categories": [
+        "education"
+      ],
+      "category": "education",
+      "demo": "https://tech.livive.net/",
+      "featured": false,
+      "id": "tech-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/tech-livive-net",
+      "tagline": "Zero-framework static publication notebook exploring hardware architecture, silicon teardowns, and multi-agent AI personas.",
+      "tags": [
+        "blog",
+        "browser",
+        "demo",
+        "github-pages",
+        "javascript",
+        "no-build",
+        "python",
+        "static",
+        "static-site",
+        "vanilla-javascript"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/tech-livive-net.webp",
+      "title": "tech.livive.net",
+      "url": "https://www.livive.net/p/tech-livive-net/"
+    },
+    "theseus-livive-net": {
+      "categories": [
+        "ai-ml",
+        "infrastructure"
+      ],
+      "category": "infrastructure",
+      "demo": "https://theseus.livive.net/",
+      "featured": true,
+      "id": "theseus-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/theseus-livive-net",
+      "tagline": "Watch Claude Shannon’s maze-solving mouse remember its way to the goal.",
+      "tags": [
+        "article",
+        "browser",
+        "dataset",
+        "deterministic",
+        "history-of-computing",
+        "javascript",
+        "library",
+        "maze",
+        "model",
+        "no_std",
+        "python",
+        "rl",
+        "rust",
+        "simulation",
+        "state-machine",
+        "static",
+        "tts",
+        "typescript",
+        "wasm"
+      ],
+      "thumb": null,
+      "title": "Theseus (Mighty Mouse)",
+      "url": "https://www.livive.net/p/theseus-livive-net/"
+    },
+    "threat-sweep": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://t-sweep.livive.net/",
+      "featured": false,
+      "id": "threat-sweep",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/threat-sweep",
+      "tagline": "Probe the signal and isolate the threat—an offline-capable tactical cyber-security grid puzzle with 5 dynamic threat behaviors.",
+      "tags": [
+        "browser",
+        "browser-game",
+        "cli",
+        "cybersecurity",
+        "demo",
+        "deterministic",
+        "edge",
+        "grid",
+        "javascript",
+        "mobile-first",
+        "offline",
+        "puzzle-game",
+        "python",
+        "rl",
+        "server",
+        "sqlite",
+        "static"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/threat-sweep.webp",
+      "title": "Threat Sweep",
+      "url": "https://www.livive.net/p/threat-sweep/"
+    },
+    "tiny-rs-livive-net": {
+      "categories": [
+        "ai-ml"
+      ],
+      "category": "ai-ml",
+      "demo": "https://tiny.livive.net/",
+      "featured": true,
+      "id": "tiny-rs-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/tiny-rs-livive-net",
+      "tagline": "Ask a floppy-sized transformer questions on a DOS PC in your browser.",
+      "tags": [
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "dos",
+        "inference",
+        "javascript",
+        "model",
+        "no_std",
+        "python",
+        "retrocomputing",
+        "static",
+        "transformer",
+        "wasm"
+      ],
+      "thumb": null,
+      "title": "TINY 2.1",
+      "url": "https://www.livive.net/p/tiny-rs-livive-net/"
+    },
+    "tool-ops-livive-net": {
+      "categories": [
+        "ai-ml",
+        "dev-tools"
+      ],
+      "category": "dev-tools",
+      "demo": "https://tool-ops.livive.net/",
+      "featured": false,
+      "id": "tool-ops-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/tool-ops-livive-net",
+      "tagline": "A proposed governance layer for registering, evaluating, approving, and rolling back company tools.",
+      "tags": [
+        "agents",
+        "cli",
+        "design-spec",
+        "deterministic",
+        "devtools",
+        "javascript",
+        "library",
+        "mcp",
+        "python",
+        "rl",
+        "server",
+        "sqlite",
+        "tool",
+        "tool-governance"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/tool-ops-livive-net.webp",
+      "title": "Tool Ops",
+      "url": "https://www.livive.net/p/tool-ops-livive-net/"
+    },
+    "trot-livive-net": {
+      "categories": [
+        "ai-ml",
+        "education"
+      ],
+      "category": "ai-ml",
+      "demo": "https://trot.livive.net/",
+      "featured": false,
+      "id": "trot-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/trot-livive-net",
+      "tagline": "A tiny neural network you can read, train in the browser, and export to ONNX.",
+      "tags": [
+        "article",
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "education",
+        "from-scratch",
+        "interpretability",
+        "javascript",
+        "library",
+        "machine-learning",
+        "model",
+        "neural-network",
+        "onnx",
+        "python",
+        "rust",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/trot-livive-net.webp",
+      "title": "TROT — Transparent Rust ONNX Trainer",
+      "url": "https://www.livive.net/p/trot-livive-net/"
+    },
+    "umpire-livive-net": {
+      "categories": [
+        "games",
+        "infrastructure"
+      ],
+      "category": "infrastructure",
+      "demo": null,
+      "featured": true,
+      "id": "umpire-livive-net",
+      "live": false,
+      "repo": "https://github.com/jpeckenpaugh/umpire-livive-net",
+      "tagline": "A deterministic Rock/Paper/Scissors authority where the rules own the game and every client merely plays.",
+      "tags": [
+        "browser",
+        "cli",
+        "deterministic",
+        "game-engine",
+        "javascript",
+        "library",
+        "no_std",
+        "python",
+        "replay",
+        "rock-paper-scissors",
+        "rust",
+        "static",
+        "tool",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/umpire-livive-net.webp",
+      "title": "UMPIRE",
+      "url": "https://www.livive.net/p/umpire-livive-net/"
+    },
+    "vibe-hindi-language-tutor": {
+      "categories": [
+        "language-learning"
+      ],
+      "category": "language-learning",
+      "demo": "https://hindi.livive.net/",
+      "featured": false,
+      "id": "vibe-hindi-language-tutor",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/vibe-hindi-language-tutor",
+      "tagline": "Dual-track vocabulary tutor for Hindi (Devanagari) & Kannada scripts with audio synthesis, quizzes, and streak tracking.",
+      "tags": [
+        "browser",
+        "demo",
+        "flashcards",
+        "hindi",
+        "javascript",
+        "kannada",
+        "language-learning",
+        "static",
+        "tts",
+        "vocabulary"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/vibe-hindi-language-tutor.webp",
+      "title": "English · Hindi & Kannada Language Tutor",
+      "url": "https://www.livive.net/p/vibe-hindi-language-tutor/"
+    },
+    "vibe-tic-tac-toe": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://v-ttt.livive.net/",
+      "featured": false,
+      "id": "vibe-tic-tac-toe",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/vibe-tic-tac-toe",
+      "tagline": "The Most Vanilla Game of Tic-Tac-Toe You Will Ever Play! (Built in 33 minutes for $0.15 of AI tokens.)",
+      "tags": [
+        "browser",
+        "browser-game",
+        "demo",
+        "javascript",
+        "server",
+        "single-page",
+        "sqlite",
+        "static",
+        "tic-tac-toe",
+        "vanilla-js",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/vibe-tic-tac-toe.webp",
+      "title": "Vibe Tic-Tac-Toe",
+      "url": "https://www.livive.net/p/vibe-tic-tac-toe/"
+    },
+    "vid-factory": {
+      "categories": [
+        "ai-ml",
+        "web-apps"
+      ],
+      "category": "web-apps",
+      "demo": "https://vid.livive.net/",
+      "featured": false,
+      "id": "vid-factory",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/vid-factory",
+      "tagline": "In-browser video planning studio with client-side AI script generation and neural Kokoro TTS audio synthesis.",
+      "tags": [
+        "ai-script-generation",
+        "browser",
+        "content-creation",
+        "demo",
+        "deterministic",
+        "edge",
+        "javascript",
+        "library",
+        "model",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "tts",
+        "video",
+        "wasm",
+        "web-app",
+        "webgpu",
+        "webllm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/vid-factory.webp",
+      "title": "Video Content Factory",
+      "url": "https://www.livive.net/p/vid-factory/"
+    },
+    "vt-livive-net": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://vt.livive.net/",
+      "featured": false,
+      "id": "vt-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/vt-livive-net",
+      "tagline": "Swallow a city in two minutes, starting with whatever fits.",
+      "tags": [
+        "arcade",
+        "browser",
+        "browser-game",
+        "canvas",
+        "demo",
+        "javascript",
+        "static",
+        "touch-controls"
+      ],
+      "thumb": null,
+      "title": "Vacuum Town",
+      "url": "https://www.livive.net/p/vt-livive-net/"
+    },
+    "wasm-fb-livive-net": {
+      "categories": [
+        "dev-tools",
+        "infrastructure"
+      ],
+      "category": "infrastructure",
+      "demo": "https://wasm-fb.livive.net/",
+      "featured": true,
+      "id": "wasm-fb-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "tagline": "A WebAssembly hypervisor and deterministic framebuffer console: boot multiple guests, compare builds side-by-side, and drive chess, checkers, and mines through one host.",
+      "tags": [
+        "appliance",
+        "article",
+        "browser",
+        "cli",
+        "deterministic",
+        "emscripten",
+        "framebuffer",
+        "godot",
+        "hypervisor",
+        "javascript",
+        "library",
+        "no_std",
+        "orchestration",
+        "python",
+        "rl",
+        "rust",
+        "server",
+        "sqlite",
+        "static",
+        "tts",
+        "typescript",
+        "wasm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/wasm-fb-livive-net.webp",
+      "title": "Test Appliance Orchestration Console",
+      "url": "https://www.livive.net/p/wasm-fb-livive-net/"
+    },
+    "wasm-livive-net": {
+      "categories": [
+        "education",
+        "infrastructure"
+      ],
+      "category": "education",
+      "demo": "https://wasm.livive.net/",
+      "featured": false,
+      "id": "wasm-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/wasm-livive-net",
+      "tagline": "Empirical technical reality check on WebAssembly vs. Node.js & plain JavaScript with verified project implementations and live browser benchmarks.",
+      "tags": [
+        "architecture",
+        "article",
+        "benchmarks",
+        "browser",
+        "demo",
+        "deterministic",
+        "education",
+        "javascript",
+        "model",
+        "onnx",
+        "pyodide",
+        "rag",
+        "rl",
+        "sqlite",
+        "static",
+        "wasm",
+        "webgpu",
+        "webllm"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/wasm-livive-net.webp",
+      "title": "WebAssembly Architectural Realities",
+      "url": "https://www.livive.net/p/wasm-livive-net/"
+    },
+    "wwyd-livive-net": {
+      "categories": [
+        "games"
+      ],
+      "category": "games",
+      "demo": "https://wwyd.livive.net/",
+      "featured": false,
+      "id": "wwyd-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/wwyd-livive-net",
+      "tagline": "Explore everyday routines one room at a time.",
+      "tags": [
+        "browser",
+        "browser-game",
+        "daily-routines",
+        "demo",
+        "javascript",
+        "kids",
+        "static"
+      ],
+      "thumb": null,
+      "title": "What Would You Do?",
+      "url": "https://www.livive.net/p/wwyd-livive-net/"
+    },
+    "yds-livive-net": {
+      "categories": [
+        "language-learning"
+      ],
+      "category": "language-learning",
+      "demo": "https://yds.livive.net/",
+      "featured": false,
+      "id": "yds-livive-net",
+      "live": true,
+      "repo": "https://github.com/jpeckenpaugh/yds-livive-net",
+      "tagline": "An offline, listen-first conversation reader where your choices bend the dialogue.",
+      "tags": [
+        "branching-dialogue",
+        "browser",
+        "conversation",
+        "demo",
+        "deterministic",
+        "javascript",
+        "language-learning",
+        "listening",
+        "model",
+        "offline",
+        "onnx",
+        "spanish",
+        "static",
+        "translation",
+        "tts",
+        "typescript",
+        "wasm",
+        "webgpu"
+      ],
+      "thumb": "https://www.livive.net/thumbnails/yds-livive-net.webp",
+      "title": "You Don't Say",
+      "url": "https://www.livive.net/p/yds-livive-net/"
+    }
+  },
+  "source": {
+    "grailExportSchema": 4,
+    "grailHorizon": "2026-12-08T07:30:00Z",
+    "grailRepoCount": 95,
+    "liviveCheckedAt": "2026-12-08T12:39:47Z",
+    "liviveCount": 90,
+    "liviveFeaturedCount": 17,
+    "liviveLiveCount": 70
+  },
+  "topics": [
+    {
+      "count": 23,
+      "description": "Playable games, puzzles, game engines, and game-design sandboxes.",
+      "id": "games",
+      "label": "Games",
+      "projects": [
+        "bym-livive-net",
+        "lokarta-classic",
+        "lumentera"
+      ],
+      "subtopics": [
+        {
+          "id": "rl",
+          "label": "Reinforcement Learning",
+          "projects": [
+            "EuchreGame",
+            "gm-livive-net",
+            "mines-livive-net",
+            "threat-sweep"
+          ]
+        },
+        {
+          "id": "puzzle",
+          "label": "Puzzles",
+          "projects": [
+            "seekdepth-game",
+            "cupcake-livive-net",
+            "gm-livive-net"
+          ]
+        },
+        {
+          "id": "maze",
+          "label": "Mazes",
+          "projects": [
+            "bym-livive-net"
+          ]
+        },
+        {
+          "id": "3d",
+          "label": "3D",
+          "projects": [
+            "seekdepth-game",
+            "gm-livive-net",
+            "gemini-chess"
+          ]
+        },
+        {
+          "id": "browser-game",
+          "label": "Browser Games",
+          "projects": [
+            "lumentera",
+            "seekdepth-game",
+            "cupcake-livive-net",
+            "gm-livive-net",
+            "lokarta"
+          ]
+        },
+        {
+          "id": "godot",
+          "label": "Godot",
+          "projects": [
+            "chk-livive-net",
+            "gm-livive-net"
+          ]
+        },
+        {
+          "id": "chess",
+          "label": "Chess",
+          "projects": [
+            "chs-livive-net",
+            "gemini-chess"
+          ]
+        },
+        {
+          "id": "retro",
+          "label": "Retro",
+          "projects": [
+            "lokarta-classic",
+            "lokarta"
+          ]
+        }
+      ]
+    },
+    {
+      "count": 18,
+      "description": "Models, training and inference pipelines, RAG, agents, RL, and MLOps.",
+      "id": "ai-ml",
+      "label": "AI & ML",
+      "projects": [
+        "tiny-rs-livive-net",
+        "chtbx-livive-net",
+        "cc-livive-net"
+      ],
+      "subtopics": [
+        {
+          "id": "rl",
+          "label": "Reinforcement Learning",
+          "projects": [
+            "cc-livive-net",
+            "rl-livive-net",
+            "mines-sm",
+            "mo-lab-livive-net",
+            "rag-poc"
+          ]
+        },
+        {
+          "id": "rag",
+          "label": "RAG",
+          "projects": [
+            "rag-poc",
+            "rag-data-synthesizer",
+            "cm-livive-net"
+          ]
+        },
+        {
+          "id": "tts",
+          "label": "Text-to-Speech",
+          "projects": [
+            "chtbx-livive-net",
+            "dgen-livive-net",
+            "ai_chat_distil_01",
+            "loombench-livive-net"
+          ]
+        },
+        {
+          "id": "model",
+          "label": "Models",
+          "projects": [
+            "tiny-rs-livive-net",
+            "chtbx-livive-net",
+            "rl-livive-net",
+            "mines-sm",
+            "rag-poc"
+          ]
+        },
+        {
+          "id": "onnx",
+          "label": "ONNX",
+          "projects": [
+            "rl-livive-net",
+            "mines-sm",
+            "rag-poc",
+            "trot-livive-net"
+          ]
+        },
+        {
+          "id": "llm",
+          "label": "LLMs",
+          "projects": [
+            "rag-poc",
+            "cde"
+          ]
+        },
+        {
+          "id": "webllm",
+          "label": "WebLLM",
+          "projects": [
+            "rag-poc"
+          ]
+        },
+        {
+          "id": "multi-agent",
+          "label": "Multi-Agent",
+          "projects": [
+            "sm3",
+            "reflections",
+            "cm-livive-net"
+          ]
+        }
+      ]
+    },
+    {
+      "count": 6,
+      "description": "Computer vision, OCR, sign language, pose, rigs, and robotics.",
+      "id": "vision-kinematics",
+      "label": "Computer Vision",
+      "projects": [
+        "lexd-livive-net",
+        "ckpe-livive-net",
+        "fourcast-livive-net"
+      ],
+      "subtopics": [
+        {
+          "id": "computer-vision",
+          "label": "Computer Vision",
+          "projects": [
+            "ckpe-livive-net",
+            "fourcast-livive-net",
+            "ocr-livive-net"
+          ]
+        },
+        {
+          "id": "ocr",
+          "label": "OCR",
+          "projects": [
+            "ocr-livive-net"
+          ]
+        },
+        {
+          "id": "pose-estimation",
+          "label": "Pose Estimation",
+          "projects": [
+            "ckpe-livive-net"
+          ]
+        },
+        {
+          "id": "asl",
+          "label": "ASL / Sign Language",
+          "projects": [
+            "lexd-livive-net",
+            "ckpe-livive-net",
+            "rigd-livive-net"
+          ]
+        },
+        {
+          "id": "kinematics",
+          "label": "Kinematics",
+          "projects": [
+            "ckpe-livive-net",
+            "rigd-livive-net"
+          ]
+        },
+        {
+          "id": "image-classification",
+          "label": "Image Classification",
+          "projects": [
+            "fourcast-livive-net"
+          ]
+        },
+        {
+          "id": "mnist",
+          "label": "MNIST",
+          "projects": [
+            "ocr-livive-net"
+          ]
+        },
+        {
+          "id": "cnn",
+          "label": "CNNs",
+          "projects": [
+            "fourcast-livive-net"
+          ]
+        }
+      ]
+    },
+    {
+      "count": 5,
+      "description": "Language tutors, conversation readers, translation, and vocabulary.",
+      "id": "language-learning",
+      "label": "Language Tools",
+      "projects": [
+        "kor-livive-net",
+        "hebrew-language-tutor",
+        "vibe-hindi-language-tutor"
+      ],
+      "subtopics": [
+        {
+          "id": "korean",
+          "label": "Korean",
+          "projects": [
+            "kor-livive-net"
+          ]
+        },
+        {
+          "id": "hindi",
+          "label": "Hindi",
+          "projects": [
+            "vibe-hindi-language-tutor"
+          ]
+        },
+        {
+          "id": "hebrew",
+          "label": "Hebrew",
+          "projects": [
+            "hebrew-language-tutor"
+          ]
+        },
+        {
+          "id": "spanish",
+          "label": "Spanish",
+          "projects": [
+            "yds-livive-net"
+          ]
+        },
+        {
+          "id": "kannada",
+          "label": "Kannada",
+          "projects": [
+            "vibe-hindi-language-tutor"
+          ]
+        },
+        {
+          "id": "vocabulary",
+          "label": "Vocabulary",
+          "projects": [
+            "hebrew-language-tutor",
+            "vibe-hindi-language-tutor"
+          ]
+        },
+        {
+          "id": "tts",
+          "label": "Text-to-Speech",
+          "projects": [
+            "kor-livive-net",
+            "vibe-hindi-language-tutor",
+            "yds-livive-net"
+          ]
+        },
+        {
+          "id": "translation",
+          "label": "Translation",
+          "projects": [
+            "yds-livive-net"
+          ]
+        },
+        {
+          "id": "conversation",
+          "label": "Conversation",
+          "projects": [
+            "yds-livive-net"
+          ]
+        }
+      ]
+    },
+    {
+      "count": 16,
+      "description": "Developer utilities, parsers, data tooling, registries, and crawlers.",
+      "id": "dev-tools",
+      "label": "Dev Tools",
+      "projects": [
+        "arm-rs-livive-net",
+        "grail-livive-net",
+        "lodalite-sql-livive-net"
+      ],
+      "subtopics": [
+        {
+          "id": "cli",
+          "label": "CLI",
+          "projects": [
+            "arm-rs-livive-net",
+            "grail-livive-net",
+            "lodalite-sql-livive-net",
+            "ll-padr-livive-net",
+            "nexttext"
+          ]
+        },
+        {
+          "id": "sqlite",
+          "label": "SQLite",
+          "projects": [
+            "grail-livive-net",
+            "lodalite-sql-livive-net",
+            "tool-ops-livive-net",
+            "cde-book-workflow",
+            "open-code-workflows"
+          ]
+        },
+        {
+          "id": "nlp",
+          "label": "NLP",
+          "projects": [
+            "nexttext",
+            "c3pa-sentence-label-parser"
+          ]
+        },
+        {
+          "id": "dataset",
+          "label": "Datasets",
+          "projects": [
+            "arm-rs-livive-net",
+            "grail-livive-net",
+            "nexttext",
+            "c3pa-sentence-label-parser"
+          ]
+        },
+        {
+          "id": "indexing",
+          "label": "Indexing",
+          "projects": [
+            "grail-livive-net"
+          ]
+        },
+        {
+          "id": "provenance",
+          "label": "Provenance",
+          "projects": [
+            "snap-cite-livive-net"
+          ]
+        },
+        {
+          "id": "visualization",
+          "label": "Visualization",
+          "projects": [
+            "grail-livive-net"
+          ]
+        },
+        {
+          "id": "wasm",
+          "label": "WebAssembly",
+          "projects": [
+            "arm-rs-livive-net",
+            "lodalite-sql-livive-net",
+            "ll-pact-livive-net",
+            "ll-padr-livive-net",
+            "app-livive-net"
+          ]
+        }
+      ]
+    },
+    {
+      "count": 8,
+      "description": "Lessons, interactive teaching labs, and technical explainers.",
+      "id": "education",
+      "label": "Education",
+      "projects": [
+        "herons-fountain",
+        "seekdepth.org",
+        "tech-livive-net"
+      ],
+      "subtopics": [
+        {
+          "id": "interactive",
+          "label": "Interactive",
+          "projects": [
+            "herons-fountain",
+            "tc-livive-org"
+          ]
+        },
+        {
+          "id": "tutorial",
+          "label": "Tutorials",
+          "projects": [
+            "docker-sql-lessons",
+            "python_classes"
+          ]
+        },
+        {
+          "id": "article",
+          "label": "Articles",
+          "projects": [
+            "seekdepth.org",
+            "wasm-livive-net",
+            "docker-sql-lessons"
+          ]
+        },
+        {
+          "id": "model",
+          "label": "Models",
+          "projects": [
+            "tc-livive-org",
+            "wasm-livive-net"
+          ]
+        },
+        {
+          "id": "neural-networks",
+          "label": "Neural Networks",
+          "projects": [
+            "tc-livive-org"
+          ]
+        },
+        {
+          "id": "webgpu",
+          "label": "WebGPU",
+          "projects": [
+            "wasm-livive-net"
+          ]
+        },
+        {
+          "id": "docker",
+          "label": "Docker",
+          "projects": [
+            "docker-sql-lessons"
+          ]
+        },
+        {
+          "id": "benchmarks",
+          "label": "Benchmarks",
+          "projects": [
+            "wasm-livive-net"
+          ]
+        }
+      ]
+    },
+    {
+      "count": 9,
+      "description": "Focused business, productivity, and prototype web applications.",
+      "id": "web-apps",
+      "label": "Web Apps",
+      "projects": [
+        "c3pa-explorer",
+        "cp-livive-net",
+        "company-hub"
+      ],
+      "subtopics": [
+        {
+          "id": "sqlite",
+          "label": "SQLite",
+          "projects": [
+            "c3pa-explorer",
+            "cp-livive-net",
+            "company-hub",
+            "executive-assistant",
+            "snow-compliance-demo"
+          ]
+        },
+        {
+          "id": "fastapi",
+          "label": "FastAPI",
+          "projects": [
+            "c3pa-explorer",
+            "company-hub",
+            "executive-assistant"
+          ]
+        },
+        {
+          "id": "server",
+          "label": "Server",
+          "projects": [
+            "c3pa-explorer",
+            "cp-livive-net",
+            "company-hub",
+            "driver-hub-prototype",
+            "executive-assistant"
+          ]
+        },
+        {
+          "id": "data-governance",
+          "label": "Data Governance",
+          "projects": [
+            "snow-cuad",
+            "snow-compliance-demo"
+          ]
+        },
+        {
+          "id": "legal-tech",
+          "label": "Legal Tech",
+          "projects": [
+            "snow-cuad",
+            "snow-compliance-demo"
+          ]
+        },
+        {
+          "id": "react",
+          "label": "React",
+          "projects": [
+            "cp-livive-net",
+            "driver-hub-prototype"
+          ]
+        },
+        {
+          "id": "spa",
+          "label": "Single-Page Apps",
+          "projects": [
+            "cp-livive-net",
+            "company-hub"
+          ]
+        },
+        {
+          "id": "prototype",
+          "label": "Prototypes",
+          "projects": [
+            "driver-hub-prototype",
+            "kpi-livive-net"
+          ]
+        }
+      ]
+    },
+    {
+      "count": 5,
+      "description": "Low-level runtimes, deterministic state machines, WASM, emulators, and hardware simulations.",
+      "id": "infrastructure",
+      "label": "Systems",
+      "projects": [
+        "llw-livive-net",
+        "lodolite-livive-net",
+        "wasm-fb-livive-net"
+      ],
+      "subtopics": [
+        {
+          "id": "no_std",
+          "label": "no_std",
+          "projects": [
+            "llw-livive-net",
+            "lodolite-livive-net",
+            "wasm-fb-livive-net",
+            "theseus-livive-net",
+            "umpire-livive-net"
+          ]
+        },
+        {
+          "id": "wasm",
+          "label": "WebAssembly",
+          "projects": [
+            "llw-livive-net",
+            "lodolite-livive-net",
+            "wasm-fb-livive-net",
+            "theseus-livive-net",
+            "umpire-livive-net"
+          ]
+        },
+        {
+          "id": "deterministic",
+          "label": "Deterministic",
+          "projects": [
+            "llw-livive-net",
+            "lodolite-livive-net",
+            "wasm-fb-livive-net",
+            "theseus-livive-net",
+            "umpire-livive-net"
+          ]
+        },
+        {
+          "id": "state-machine",
+          "label": "State Machines",
+          "projects": [
+            "llw-livive-net",
+            "theseus-livive-net"
+          ]
+        },
+        {
+          "id": "hypervisor",
+          "label": "Hypervisors",
+          "projects": [
+            "wasm-fb-livive-net"
+          ]
+        },
+        {
+          "id": "simulation",
+          "label": "Simulation",
+          "projects": [
+            "lodolite-livive-net",
+            "theseus-livive-net"
+          ]
+        },
+        {
+          "id": "npu",
+          "label": "NPU",
+          "projects": [
+            "lodolite-livive-net"
+          ]
+        },
+        {
+          "id": "framebuffer",
+          "label": "Framebuffers",
+          "projects": [
+            "wasm-fb-livive-net"
+          ]
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

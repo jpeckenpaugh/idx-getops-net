@@ -35,6 +35,13 @@ generated pages. It adds a small INDEX mascot in the bottom-right corner and
 shows a one-time session greeting unless the visitor arrived from another
 network site. The script tag carries a cache-busting version query; bump it when
 `idx.js` changes.
+
+The topic catalog at `https://idx.getops.net/idx-assistant.json` is generated
+from GRAIL's repository index and Livive's project metadata. Regenerate it with:
+
+```sh
+python3 scripts/build_assistant_catalog.py
+```
 ## Usage
 
 ```sh
