@@ -33,8 +33,17 @@
     }
     window.__IDX_AGENT__ = true;
 
+    const reduceMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const transitionMs = reduceMotion ? 0 : 1000;
+
     const host = document.createElement("div");
     host.id = "idx-agent";
+    host.style.opacity = "0";
+    host.style.transition = reduceMotion
+      ? "none"
+      : "opacity 1000ms steps(5, end)";
     const shadow = host.attachShadow({ mode: "open" });
     shadow.innerHTML = `
       <style>
@@ -65,6 +74,11 @@
           font-size: .95rem;
           line-height: 1.4;
           cursor: pointer;
+          opacity: 0;
+          transition: opacity 1000ms steps(5, end);
+        }
+        .bubble.is-visible {
+          opacity: 1;
         }
         .bubble[hidden] {
           display: none;
@@ -92,6 +106,11 @@
           width: 100%;
           height: 100%;
         }
+        @media (prefers-reduced-motion: reduce) {
+          .bubble {
+            transition: none;
+          }
+        }
       </style>
       <div class="wrap">
         <div class="bubble" role="status" aria-live="polite" hidden></div>
@@ -107,6 +126,9 @@
     `;
 
     document.body.appendChild(host);
+    window.requestAnimationFrame(() => {
+      host.style.opacity = "1";
+    });
 
     const bubble = shadow.querySelector(".bubble");
     const mascot = shadow.querySelector(".mascot");
@@ -133,10 +155,6 @@
     try {
       sessionStorage.setItem(SESSION_KEY, "1");
     } catch (error) {}
-
-    const reduceMotion =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let pulse = null;
     let target = null;
@@ -196,6 +214,8 @@
 
     let hideTimer = 0;
     let pitchTimer = 0;
+    let hideFadeTimer = 0;
+    let messageTimer = 0;
     let dismissed = false;
 
     const hide = () => {
@@ -211,8 +231,15 @@
         window.clearTimeout(hideTimer);
         hideTimer = 0;
       }
+      if (messageTimer) {
+        window.clearTimeout(messageTimer);
+        messageTimer = 0;
+      }
       settlePulse();
-      bubble.hidden = true;
+      bubble.classList.remove("is-visible");
+      hideFadeTimer = window.setTimeout(() => {
+        bubble.hidden = true;
+      }, transitionMs);
     };
 
     const scheduleHide = () => {
@@ -224,6 +251,8 @@
 
     bubble.innerHTML = GREETING;
     bubble.hidden = false;
+    void bubble.offsetWidth;
+    bubble.classList.add("is-visible");
     scheduleHide();
 
     if (!pitchSeen) {
@@ -231,12 +260,20 @@
         if (dismissed) {
           return;
         }
-        bubble.innerHTML = PITCH;
-        try {
-          localStorage.setItem(PITCH_KEY, "1");
-        } catch (error) {}
-        highlightLiveSite(true);
-        scheduleHide();
+        bubble.classList.remove("is-visible");
+        messageTimer = window.setTimeout(() => {
+          if (dismissed) {
+            return;
+          }
+          bubble.innerHTML = PITCH;
+          void bubble.offsetWidth;
+          bubble.classList.add("is-visible");
+          try {
+            localStorage.setItem(PITCH_KEY, "1");
+          } catch (error) {}
+          highlightLiveSite(true);
+          scheduleHide();
+        }, transitionMs);
       }, 2500);
     }
 
