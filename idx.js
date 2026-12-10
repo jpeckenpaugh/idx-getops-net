@@ -18,7 +18,8 @@
   ]);
   const SESSION_KEY = "idx-agent-greeted-v1";
   const PITCH_KEY = "idx-pitch-seen-v1";
-  const CATALOG_URL = "https://idx.getops.net/idx-assistant.json?v=2";
+  const CATALOG_URL = "https://idx.getops.net/idx-assistant.json?v=3";
+  const GLOSSARY_URL = "https://idx.getops.net/idx-glossary.json?v=1";
   const HINT_COLOR = "#b45309";
   const HINT_RING = "rgba(180, 83, 9, .32)";
   const HINT_BG = "rgba(180, 83, 9, .08)";
@@ -113,11 +114,49 @@
       .then((response) => (response.ok ? response.json() : null))
       .catch(() => null);
 
+  const loadGlossary = () =>
+    fetch(GLOSSARY_URL, { credentials: "omit" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((glossary) =>
+        glossary && glossary.terms && typeof glossary.terms === "object"
+          ? glossary
+          : null,
+      )
+      .catch(() => null);
+
   const chip = (attributes, label) => {
     const attrs = Object.entries(attributes)
       .map(([name, value]) => `data-${name}="${escapeHtml(value)}"`)
       .join(" ");
     return `<button type="button" class="chip" ${attrs}>${escapeHtml(label)}</button>`;
+  };
+
+  const normalizeTech = (item) => {
+    if (typeof item === "string") {
+      const label = item.trim();
+      return label ? { label, term: "" } : null;
+    }
+    if (!item || typeof item !== "object") {
+      return null;
+    }
+    const label =
+      typeof item.label === "string" && item.label.trim()
+        ? item.label.trim()
+        : typeof item.term === "string"
+          ? item.term.trim()
+          : "";
+    const term = typeof item.term === "string" ? item.term.trim() : "";
+    return label ? { label, term } : null;
+  };
+
+  const techTagHtml = (item) => {
+    const entry = normalizeTech(item);
+    if (!entry) {
+      return "";
+    }
+    return entry.term
+      ? `<button type="button" class="tag tag-tip" data-term="${escapeHtml(entry.term)}">${escapeHtml(entry.label)}</button>`
+      : `<span class="tag">${escapeHtml(entry.label)}</span>`;
   };
 
   const projectHtml = (project, context = {}) => {
@@ -162,8 +201,9 @@
       : context.topic
         ? `data-action="topic" data-topic="${escapeHtml(context.topic)}"`
         : `data-action="topics"`;
-    const tech = (project.tech || [])
-      .map((item) => `<span class="tag">${escapeHtml(item)}</span>`)
+    const tech = (Array.isArray(project.tech) ? project.tech : [])
+      .map(techTagHtml)
+      .filter(Boolean)
       .join("");
     const linkHtml = [
       links.live
@@ -409,6 +449,69 @@
           color: #4b5563;
           font-size: .68rem;
         }
+        .tag-tip {
+          margin: 0;
+          font-family: inherit;
+          font-size: .68rem;
+          line-height: inherit;
+          text-align: left;
+          cursor: help;
+        }
+        .tag-tip:hover,
+        .tag-tip:focus-visible,
+        .tag-tip[aria-describedby] {
+          border-color: #2563eb;
+          background: #fff;
+          color: #2563eb;
+          outline: none;
+        }
+        .tip {
+          position: fixed;
+          z-index: 10;
+          top: 0;
+          left: 0;
+          display: block;
+          max-width: min(16rem, calc(100vw - 1rem));
+          padding: .5rem .6rem;
+          border: 1px solid #d1d5db;
+          border-radius: .55rem;
+          background: #fff;
+          color: #111827;
+          box-shadow: 0 10px 24px rgba(15, 23, 42, .18);
+          font-size: .76rem;
+          line-height: 1.35;
+          text-align: left;
+        }
+        .tip[hidden] {
+          display: none;
+        }
+        .tip-label {
+          display: block;
+          font-size: .8rem;
+          font-weight: 600;
+        }
+        .tip-summary {
+          margin: .15rem 0 0;
+          color: #4b5563;
+        }
+        .tip-summary[hidden] {
+          display: none;
+        }
+        .tip-link {
+          display: inline-block;
+          margin-top: .25rem;
+          color: #2563eb;
+          font-weight: 600;
+          text-decoration: none;
+        }
+        .tip-link:hover,
+        .tip-link:focus-visible {
+          text-decoration: underline;
+          outline: none;
+        }
+        .tip-link[hidden] {
+          display: none;
+        }
         .detail-links {
           display: flex;
           flex-wrap: wrap;
@@ -517,6 +620,11 @@
           </svg>
         </button>
       </div>
+      <div id="idx-glossary-tip" class="tip" role="tooltip" hidden>
+        <span class="tip-label"></span>
+        <p class="tip-summary"></p>
+        <a class="tip-link" target="_blank" rel="noopener noreferrer">Official docs ↗</a>
+      </div>
     `;
 
     document.body.appendChild(host);
@@ -528,6 +636,10 @@
     const mascot = shadow.querySelector(".mascot");
     const eyes = shadow.querySelector(".eyes");
     const accessory = shadow.querySelector("#idx-accessory");
+    const tip = shadow.querySelector(".tip");
+    const tipLabel = shadow.querySelector(".tip-label");
+    const tipSummary = shadow.querySelector(".tip-summary");
+    const tipLink = shadow.querySelector(".tip-link");
     const eyeElements = Array.from(shadow.querySelectorAll(".eye"));
 
     let seen = false;
@@ -564,6 +676,8 @@
     let dismissed = false;
     let catalogPromise = null;
     let catalogData = null;
+    let glossaryPromise = null;
+    let glossaryData = null;
 
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -770,6 +884,288 @@
       return catalogPromise;
     };
 
+    const ensureGlossary = () => {
+      if (!glossaryPromise) {
+        glossaryPromise = loadGlossary().then((glossary) => {
+          if (glossary) {
+            glossaryData = glossary;
+          } else {
+            glossaryPromise = null;
+          }
+          return glossary;
+        });
+      }
+      return glossaryPromise;
+    };
+
+    const TIP_ID = "idx-glossary-tip";
+    const TIP_MARGIN = 8;
+    const TIP_GAP = 6;
+
+    let tipChip = null;
+    let tipPinned = false;
+    let tipHideTimer = 0;
+    let tipToken = 0;
+    let tipPrevDescribedBy = null;
+
+    const cancelTipHide = () => {
+      if (tipHideTimer) {
+        window.clearTimeout(tipHideTimer);
+        tipHideTimer = 0;
+      }
+    };
+
+    const restoreTipChip = () => {
+      if (!tipChip) {
+        return;
+      }
+      if (tipPrevDescribedBy === null) {
+        tipChip.removeAttribute("aria-describedby");
+      } else {
+        tipChip.setAttribute("aria-describedby", tipPrevDescribedBy);
+      }
+      tipChip = null;
+      tipPrevDescribedBy = null;
+    };
+
+    const hideTip = () => {
+      tipToken += 1;
+      cancelTipHide();
+      restoreTipChip();
+      tipPinned = false;
+      tip.hidden = true;
+      tip.style.visibility = "";
+      tipLabel.textContent = "";
+      tipSummary.textContent = "";
+      tipSummary.hidden = true;
+      tipLink.removeAttribute("href");
+    };
+
+    const scheduleTipHide = () => {
+      if (tipPinned) {
+        return;
+      }
+      cancelTipHide();
+      tipHideTimer = window.setTimeout(hideTip, 180);
+    };
+
+    const safeUrl = (value) => {
+      try {
+        const url = new URL(String(value));
+        return url.protocol === "https:" || url.protocol === "http:"
+          ? url.href
+          : "";
+      } catch (error) {
+        return "";
+      }
+    };
+
+    const glossaryEntry = (glossary, term) => {
+      if (!glossary || !glossary.terms || !term) {
+        return null;
+      }
+      const key = String(term).trim().toLowerCase();
+      const terms = glossary.terms;
+      const direct = terms[key] || terms[term];
+      if (direct) {
+        return direct;
+      }
+      const aliases = glossary.aliases;
+      if (!aliases) {
+        return null;
+      }
+      const target = aliases[key] || aliases[term];
+      if (!target) {
+        return null;
+      }
+      const aliasKey = String(target).trim().toLowerCase();
+      return terms[aliasKey] || terms[target] || null;
+    };
+
+    const positionTip = (chip) => {
+      const rect = chip.getBoundingClientRect();
+      const width = tip.offsetWidth;
+      const height = tip.offsetHeight;
+      const maxLeft = Math.max(
+        TIP_MARGIN,
+        window.innerWidth - width - TIP_MARGIN,
+      );
+      let left = rect.left + rect.width / 2 - width / 2;
+      left = clamp(left, TIP_MARGIN, maxLeft);
+      let top = rect.top - height - TIP_GAP;
+      if (top < TIP_MARGIN) {
+        top = rect.bottom + TIP_GAP;
+      }
+      top = Math.min(top, window.innerHeight - height - TIP_MARGIN);
+      top = Math.max(TIP_MARGIN, top);
+      tip.style.left = `${Math.round(left)}px`;
+      tip.style.top = `${Math.round(top)}px`;
+    };
+
+    const renderTip = (chip, entry, pinned) => {
+      cancelTipHide();
+      const label =
+        typeof entry.label === "string" && entry.label.trim()
+          ? entry.label.trim()
+          : chip.textContent.trim();
+      const summary =
+        typeof entry.summary === "string" ? entry.summary.trim() : "";
+      tipLabel.textContent = label;
+      tipSummary.textContent = summary;
+      tipSummary.hidden = !summary;
+      const url = safeUrl(entry.url);
+      if (url) {
+        tipLink.href = url;
+        tipLink.hidden = false;
+      } else {
+        tipLink.removeAttribute("href");
+        tipLink.hidden = true;
+      }
+      tip.hidden = false;
+      tip.style.visibility = "hidden";
+      positionTip(chip);
+      tip.style.visibility = "visible";
+      if (tipChip !== chip) {
+        restoreTipChip();
+        tipChip = chip;
+        tipPrevDescribedBy = chip.getAttribute("aria-describedby");
+        chip.setAttribute("aria-describedby", TIP_ID);
+      }
+      tipPinned = Boolean(pinned);
+    };
+
+    const showTip = (chip, pinned = false) => {
+      if (!chip || !chip.dataset || !chip.dataset.term) {
+        return;
+      }
+      cancelTipHide();
+      const term = chip.dataset.term;
+      const token = ++tipToken;
+      const cached = glossaryEntry(glossaryData, term);
+      if (cached) {
+        renderTip(chip, cached, pinned);
+        return;
+      }
+      ensureGlossary().then((glossary) => {
+        if (token !== tipToken || !chip.isConnected) {
+          return;
+        }
+        const entry = glossaryEntry(glossary, term);
+        if (entry) {
+          renderTip(chip, entry, pinned);
+        }
+      });
+    };
+
+    const chipFrom = (node) =>
+      node && node.closest ? node.closest(".tag-tip") : null;
+
+    bubble.addEventListener("pointerover", (event) => {
+      const chip = chipFrom(event.target);
+      if (!chip) {
+        return;
+      }
+      if (tipChip === chip && !tip.hidden) {
+        cancelTipHide();
+        return;
+      }
+      showTip(chip, false);
+    });
+
+    bubble.addEventListener("pointerout", (event) => {
+      const chip = chipFrom(event.target);
+      if (!chip) {
+        return;
+      }
+      const next = event.relatedTarget;
+      if (next && (chip.contains(next) || tip.contains(next))) {
+        return;
+      }
+      scheduleTipHide();
+    });
+
+    bubble.addEventListener("focusin", (event) => {
+      const chip = chipFrom(event.target);
+      if (chip) {
+        showTip(chip, false);
+      }
+    });
+
+    bubble.addEventListener("focusout", (event) => {
+      const chip = chipFrom(event.target);
+      if (!chip) {
+        return;
+      }
+      const next = event.relatedTarget;
+      if (next && (chip.contains(next) || tip.contains(next))) {
+        return;
+      }
+      scheduleTipHide();
+    });
+
+    bubble.addEventListener("click", (event) => {
+      const chip = chipFrom(event.target);
+      if (!chip) {
+        hideTip();
+        return;
+      }
+      if (tipChip === chip && !tip.hidden && tipPinned) {
+        hideTip();
+        return;
+      }
+      showTip(chip, true);
+    });
+
+    tip.addEventListener("pointerenter", cancelTipHide);
+    tip.addEventListener("pointerleave", scheduleTipHide);
+    tip.addEventListener("focusin", cancelTipHide);
+    tip.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+      if (
+        next &&
+        (tip.contains(next) || (tipChip && tipChip.contains(next)))
+      ) {
+        return;
+      }
+      scheduleTipHide();
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        hideTip();
+      }
+    });
+
+    window.addEventListener("resize", hideTip, { passive: true });
+    window.addEventListener("scroll", hideTip, {
+      capture: true,
+      passive: true,
+    });
+
+    document.addEventListener(
+      "pointerdown",
+      (event) => {
+        if (tip.hidden) {
+          return;
+        }
+        const path =
+          typeof event.composedPath === "function"
+            ? event.composedPath()
+            : [];
+        if (
+          path.includes(tip) ||
+          path.some(
+            (node) =>
+              node && node.classList && node.classList.contains("tag-tip"),
+          )
+        ) {
+          return;
+        }
+        hideTip();
+      },
+      true,
+    );
+
     const topicMenuHtml = () => {
       if (!catalogData) {
         return "";
@@ -856,6 +1252,7 @@
         window.clearTimeout(hideFadeTimer);
         hideFadeTimer = 0;
       }
+      hideTip();
       bubble.innerHTML = html;
       bubble.hidden = false;
       void bubble.offsetWidth;
@@ -867,6 +1264,7 @@
       if (dismissed) {
         return;
       }
+      hideTip();
       const finish = () => {
         if (dismissed) {
           return;
@@ -931,6 +1329,7 @@
       settlePulse();
       clearAccessory();
       stopAllProjectVideos();
+      hideTip();
       bubble.classList.remove("is-visible");
       hideFadeTimer = window.setTimeout(() => {
         bubble.hidden = true;

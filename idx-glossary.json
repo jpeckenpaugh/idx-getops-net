@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "updated": "2026-12-10",
+  "terms": {
+    "react": {
+      "label": "React",
+      "kind": "library",
+      "summary": "JavaScript library for building component-based user interfaces and single-page applications.",
+      "url": "https://react.dev/",
+      "source": "React docs",
+      "related": ["vite", "typescript", "nodejs"]
+    },
+    "vite": {
+      "label": "Vite",
+      "kind": "build-tool",
+      "summary": "Frontend build tool and dev server with native ES modules and fast hot module replacement.",
+      "url": "https://vite.dev/",
+      "source": "Vite docs",
+      "related": ["react", "typescript", "nodejs"]
+    },
+    "typescript": {
+      "label": "TypeScript",
+      "kind": "language",
+      "summary": "Strongly typed superset of JavaScript that compiles to plain JavaScript.",
+      "url": "https://www.typescriptlang.org/",
+      "source": "TypeScript docs",
+      "related": ["react", "vite", "nodejs"]
+    },
+    "express": {
+      "label": "Express",
+      "kind": "framework",
+      "summary": "Minimal Node.js web framework for building HTTP servers, APIs, and middleware pipelines.",
+      "url": "https://expressjs.com/",
+      "source": "Express docs",
+      "related": ["nodejs", "better-sqlite3", "sqlite"]
+    },
+    "nodejs": {
+      "label": "Node.js",
+      "kind": "runtime",
+      "summary": "JavaScript runtime built on V8 for executing JavaScript outside the browser.",
+      "url": "https://nodejs.org/",
+      "source": "Node.js docs",
+      "related": ["express", "typescript", "vite"]
+    },
+    "better-sqlite3": {
+      "label": "better-sqlite3",
+      "kind": "database-driver",
+      "summary": "Synchronous SQLite3 bindings for Node.js focused on speed and a simple API.",
+      "url": "https://github.com/WiseLibs/better-sqlite3",
+      "source": "WiseLibs/better-sqlite3",
+      "related": ["sqlite", "nodejs", "express"]
+    },
+    "sqlite": {
+      "label": "SQLite",
+      "kind": "database",
+      "summary": "Embedded serverless SQL database engine stored in a single cross-platform file.",
+      "url": "https://sqlite.org/",
+      "source": "SQLite docs",
+      "related": ["better-sqlite3", "docker", "nginx"]
+    },
+    "nginx": {
+      "label": "nginx",
+      "kind": "web-server",
+      "summary": "High-performance web server, reverse proxy, and load balancer.",
+      "url": "https://nginx.org/",
+      "source": "nginx docs",
+      "related": ["docker", "express", "nodejs"]
+    },
+    "docker": {
+      "label": "Docker",
+      "kind": "container-tooling",
+      "summary": "Platform for packaging and running applications in portable containers.",
+      "url": "https://docs.docker.com/",
+      "source": "Docker docs",
+      "related": ["nginx", "sqlite"]
+    },
+    "pytest": {
+      "label": "pytest",
+      "kind": "testing",
+      "summary": "Python testing framework for writing small, readable tests with fixtures and rich assertions.",
+      "url": "https://docs.pytest.org/",
+      "source": "pytest docs",
+      "related": ["playwright"]
+    },
+    "playwright": {
+      "label": "Playwright",
+      "kind": "testing",
+      "summary": "Framework for end-to-end browser testing and automation across Chromium, Firefox, and WebKit.",
+      "url": "https://playwright.dev/",
+      "source": "Playwright docs",
+      "related": ["pytest"]
+    }
+  },
+  "aliases": {
+    "react.js": "react",
+    "reactjs": "react",
+    "react 19": "react",
+    "vitejs": "vite",
+    "vite.js": "vite",
+    "express.js": "express",
+    "expressjs": "express",
+    "node": "nodejs",
+    "node.js": "nodejs",
+    "node js": "nodejs",
+    "bettersqlite3": "better-sqlite3",
+    "better sqlite3": "better-sqlite3",
+    "sqlite3": "sqlite",
+    "sql.js": "sqlite",
+    "sqljs": "sqlite",
+    "sqlite 3": "sqlite",
+    "py.test": "pytest",
+    "py-test": "pytest"
+  }
+}

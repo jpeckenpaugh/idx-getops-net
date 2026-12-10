@@ -179,6 +179,32 @@ def normalize_tag(tag: str) -> str:
     return TAG_ALIASES.get(tag, tag)
 
 
+def normalize_glossary_key(text: str) -> str:
+    text = " ".join(str(text).strip().lower().split())
+    return text.replace("_", "-")
+
+
+def build_glossary_index(glossary):
+    terms = glossary.get("terms") or {}
+    alias_index = {}
+    for term_id, term in terms.items():
+        alias_index[normalize_glossary_key(term_id)] = term_id
+        if term.get("label"):
+            alias_index[normalize_glossary_key(term["label"])] = term_id
+    for alias, term_id in (glossary.get("aliases") or {}).items():
+        if term_id in terms:
+            alias_index[normalize_glossary_key(alias)] = term_id
+    return terms, alias_index
+
+
+def resolve_tech(raw, terms, alias_index):
+    label = str(raw)
+    term_id = alias_index.get(normalize_glossary_key(raw))
+    if term_id:
+        label = terms[term_id].get("label") or label
+    return {"label": label, "term": term_id}
+
+
 def short(text: str, limit: int = 180) -> str:
     text = " ".join((text or "").split())
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
@@ -192,7 +218,7 @@ def project_sort_key(project):
     )
 
 
-def build_project(livive, grail_by_slug, livive_root):
+def build_project(livive, grail_by_slug, livive_root, terms, alias_index):
     key = livive.get("key")
     grail = grail_by_slug.get(key, {})
     fallback_category = LIVIVE_TO_GRAIL.get(livive.get("category"), "uncategorized")
@@ -275,7 +301,10 @@ def build_project(livive, grail_by_slug, livive_root):
         "category": category,
         "categories": sorted(set((grail.get("categories") or []) + [category])),
         "tags": sorted(tags),
-        "tech": list(livive.get("tech") or []),
+        "tech": [
+            resolve_tech(raw, terms, alias_index)
+            for raw in (livive.get("tech") or [])
+        ],
         "links": links,
     }
 
@@ -343,19 +372,28 @@ def main():
         type=Path,
         default=ROOT.parent / "www-livive-net",
     )
+    parser.add_argument(
+        "--glossary",
+        type=Path,
+        default=ROOT / "idx-glossary.json",
+    )
     parser.add_argument("--out", type=Path, default=ROOT / "idx-assistant.json")
     args = parser.parse_args()
 
     search = load_json(args.grail_search)
     manifest = load_json(args.grail_manifest)
     livive = load_json(args.livive_projects)
+    glossary = load_json(args.glossary)
+    terms, alias_index = build_glossary_index(glossary)
 
     grail_entries = search["entries"] if isinstance(search, dict) else search
     grail_by_slug = {entry["slug"]: entry for entry in grail_entries}
 
     projects = {}
     for livive_project in livive.get("projects", []):
-        project = build_project(livive_project, grail_by_slug, args.livive_root)
+        project = build_project(
+            livive_project, grail_by_slug, args.livive_root, terms, alias_index
+        )
         if project["id"]:
             projects[project["id"]] = project
 

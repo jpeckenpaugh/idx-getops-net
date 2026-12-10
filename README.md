@@ -36,8 +36,10 @@ shows a one-time session greeting unless the visitor arrived from another
 network site. The mascot wears a small SVG accessory for the selected topic and
 uses subtle eye expressions for blinking, looking around, and idle gestures.
 Project listings use Livive thumbnails, autoplay demo video previews, and open a
-TLDR view with Live, GitHub, Livive, and GRAIL links. The script tag carries a
-cache-busting version query; bump it when `idx.js` changes.
+TLDR view with Live, GitHub, Livive, and GRAIL links. Technology chips in the
+TLDR view use `idx-glossary.json` for hover/focus definitions and official
+documentation links. The script tag carries a cache-busting version query; bump
+it when `idx.js` changes.
 
 The topic catalog at `https://idx.getops.net/idx-assistant.json` is generated
 from GRAIL's repository index and Livive's project metadata. Regenerate it with:

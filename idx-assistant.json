@@ -51,14 +51,38 @@
         "webllm"
       ],
       "tech": [
-        "Python",
-        "FastAPI",
-        "uvicorn",
-        "Pyodide",
-        "WebLLM",
-        "JavaScript",
-        "TypeScript",
-        "pytest"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "FastAPI",
+          "term": null
+        },
+        {
+          "label": "uvicorn",
+          "term": null
+        },
+        {
+          "label": "Pyodide",
+          "term": null
+        },
+        {
+          "label": "WebLLM",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "TypeScript",
+          "term": "typescript"
+        },
+        {
+          "label": "pytest",
+          "term": "pytest"
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/EuchreGame.webp",
       "title": "EuchreGame",
@@ -103,17 +127,50 @@
         "wasm"
       ],
       "tech": [
-        "Python",
-        "TensorFlow",
-        "Keras",
-        "ai_edge_litert",
-        "TFLite",
-        "LiteRT.js",
-        "numpy",
-        "pronouncing",
-        "HTML",
-        "JavaScript",
-        "WASM"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "TensorFlow",
+          "term": null
+        },
+        {
+          "label": "Keras",
+          "term": null
+        },
+        {
+          "label": "ai_edge_litert",
+          "term": null
+        },
+        {
+          "label": "TFLite",
+          "term": null
+        },
+        {
+          "label": "LiteRT.js",
+          "term": null
+        },
+        {
+          "label": "numpy",
+          "term": null
+        },
+        {
+          "label": "pronouncing",
+          "term": null
+        },
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "WASM",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/ai_chat_distil_01.webp",
       "title": "Closed-System Speech POC",
@@ -158,11 +215,26 @@
         "server"
       ],
       "tech": [
-        "Python",
-        "pygame-ce",
-        "pygbag",
-        "GitHub Pages",
-        "GitHub Actions"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "pygame-ce",
+          "term": null
+        },
+        {
+          "label": "pygbag",
+          "term": null
+        },
+        {
+          "label": "GitHub Pages",
+          "term": null
+        },
+        {
+          "label": "GitHub Actions",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/aom.webp",
       "title": "Age of Mycology",
@@ -206,15 +278,42 @@
         "wasm"
       ],
       "tech": [
-        "WebAssembly",
-        "Emscripten",
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "Shell",
-        "Apertium",
-        "lttoolbox",
-        "libxml2"
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "Emscripten",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "Shell",
+          "term": null
+        },
+        {
+          "label": "Apertium",
+          "term": null
+        },
+        {
+          "label": "lttoolbox",
+          "term": null
+        },
+        {
+          "label": "libxml2",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/apertiasm-en-es.webp",
       "title": "apertiasm-en-es",
@@ -256,9 +355,18 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "HTML"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "HTML",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/app-livive-net.webp",
       "title": "WEFT & LOOM",
@@ -315,11 +423,26 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "JavaScript",
-        "C",
-        "ARM"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "C",
+          "term": null
+        },
+        {
+          "label": "ARM",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/arm-rs-livive-net.webp",
       "title": "arm-rs — Game Appliance",
@@ -369,8 +492,14 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/bym-livive-net.webp",
       "title": "Byte-Y-Mice",
@@ -420,14 +549,38 @@
         "wasm"
       ],
       "tech": [
-        "JavaScript",
-        "Python",
-        "FastAPI",
-        "sql.js",
-        "WebAssembly",
-        "Bootstrap 5",
-        "SQLite",
-        "Jupyter"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "FastAPI",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "Bootstrap 5",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "Jupyter",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/c3pa-explorer.webp",
       "title": "C3PA Explorer",
@@ -473,11 +626,26 @@
         "tool"
       ],
       "tech": [
-        "Python",
-        "spaCy",
-        "BeautifulSoup4",
-        "Bash",
-        "CSV"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "spaCy",
+          "term": null
+        },
+        {
+          "label": "BeautifulSoup4",
+          "term": null
+        },
+        {
+          "label": "Bash",
+          "term": null
+        },
+        {
+          "label": "CSV",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/c3pa-sentence-label-parser.webp",
       "title": "C3PA Sentence-Level Candidate Parser",
@@ -532,11 +700,26 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "JavaScript",
-        "HTML5",
-        "CSS3"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/cc-livive-net.webp",
       "title": "Colour Cube",
@@ -586,14 +769,38 @@
         "typescript"
       ],
       "tech": [
-        "python",
-        "fastapi",
-        "sqlalchemy",
-        "pymupdf",
-        "typescript",
-        "react",
-        "vite",
-        "tailwindcss"
+        {
+          "label": "python",
+          "term": null
+        },
+        {
+          "label": "fastapi",
+          "term": null
+        },
+        {
+          "label": "sqlalchemy",
+          "term": null
+        },
+        {
+          "label": "pymupdf",
+          "term": null
+        },
+        {
+          "label": "TypeScript",
+          "term": "typescript"
+        },
+        {
+          "label": "React",
+          "term": "react"
+        },
+        {
+          "label": "Vite",
+          "term": "vite"
+        },
+        {
+          "label": "tailwindcss",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/cde.webp",
       "title": "Compiled Domain Expertise (CDE)",
@@ -632,11 +839,26 @@
         "sqlite"
       ],
       "tech": [
-        "Python",
-        "SQLite",
-        "CLI",
-        "Quarto",
-        "Markdown"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "CLI",
+          "term": null
+        },
+        {
+          "label": "Quarto",
+          "term": null
+        },
+        {
+          "label": "Markdown",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/cde-book-workflow.webp",
       "title": "CDE Revision Ledger",
@@ -683,13 +905,34 @@
         "webllm"
       ],
       "tech": [
-        "JavaScript",
-        "WebGPU",
-        "WebLLM",
-        "HTML5",
-        "CSS",
-        "Godot 4",
-        "Web Workers"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "WebGPU",
+          "term": null
+        },
+        {
+          "label": "WebLLM",
+          "term": null
+        },
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "Godot 4",
+          "term": null
+        },
+        {
+          "label": "Web Workers",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/chk-livive-net.webp",
       "title": "Classic Checkers & AI Arena",
@@ -742,11 +985,26 @@
         "webllm"
       ],
       "tech": [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "WebLLM",
-        "WebGPU"
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "WebLLM",
+          "term": null
+        },
+        {
+          "label": "WebGPU",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/chs-livive-net.webp",
       "title": "Classic Chess & WebGPU AI Arena",
@@ -796,13 +1054,34 @@
         "voice-clone"
       ],
       "tech": [
-        "Python",
-        "Chatterbox TTS",
-        "PyTorch",
-        "MPS/Metal",
-        "ffmpeg",
-        "GitHub Pages",
-        "HTML/CSS"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "Chatterbox TTS",
+          "term": null
+        },
+        {
+          "label": "PyTorch",
+          "term": null
+        },
+        {
+          "label": "MPS/Metal",
+          "term": null
+        },
+        {
+          "label": "ffmpeg",
+          "term": null
+        },
+        {
+          "label": "GitHub Pages",
+          "term": null
+        },
+        {
+          "label": "HTML/CSS",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/chtbx-livive-net.webp",
       "title": "Chatterbox · Voice-Clone Studio",
@@ -856,11 +1135,26 @@
         "vanilla-js"
       ],
       "tech": [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "ES Modules",
-        "Canvas 2D"
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "ES Modules",
+          "term": null
+        },
+        {
+          "label": "Canvas 2D",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/ckpe-livive-net.webp",
       "title": "CKPE - Constrained Kinematic Pose Estimator",
@@ -907,11 +1201,26 @@
         "yaml"
       ],
       "tech": [
-        "Python",
-        "YAML",
-        "Markdown",
-        "PDF",
-        "OpenCode"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "YAML",
+          "term": null
+        },
+        {
+          "label": "Markdown",
+          "term": null
+        },
+        {
+          "label": "PDF",
+          "term": null
+        },
+        {
+          "label": "OpenCode",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/cm-livive-net.webp",
       "title": "Supervised Corpus Synthesis",
@@ -963,17 +1272,50 @@
         "typescript"
       ],
       "tech": [
-        "fpdf2",
-        "SQLAlchemy",
-        "aiosqlite",
-        "Alembic",
-        "Docker",
-        "SQLite",
-        "Python",
-        "fastapi-users",
-        "JavaScript",
-        "Bootstrap",
-        "FastAPI"
+        {
+          "label": "fpdf2",
+          "term": null
+        },
+        {
+          "label": "SQLAlchemy",
+          "term": null
+        },
+        {
+          "label": "aiosqlite",
+          "term": null
+        },
+        {
+          "label": "Alembic",
+          "term": null
+        },
+        {
+          "label": "Docker",
+          "term": "docker"
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "fastapi-users",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Bootstrap",
+          "term": null
+        },
+        {
+          "label": "FastAPI",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/company-hub.webp",
       "title": "Company Hub",
@@ -1030,17 +1372,50 @@
         "typescript"
       ],
       "tech": [
-        "React",
-        "Vite",
-        "TypeScript",
-        "Express",
-        "Node.js",
-        "better-sqlite3",
-        "SQLite",
-        "nginx",
-        "Docker",
-        "pytest",
-        "Playwright"
+        {
+          "label": "React",
+          "term": "react"
+        },
+        {
+          "label": "Vite",
+          "term": "vite"
+        },
+        {
+          "label": "TypeScript",
+          "term": "typescript"
+        },
+        {
+          "label": "Express",
+          "term": "express"
+        },
+        {
+          "label": "Node.js",
+          "term": "nodejs"
+        },
+        {
+          "label": "better-sqlite3",
+          "term": "better-sqlite3"
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "nginx",
+          "term": "nginx"
+        },
+        {
+          "label": "Docker",
+          "term": "docker"
+        },
+        {
+          "label": "pytest",
+          "term": "pytest"
+        },
+        {
+          "label": "Playwright",
+          "term": "playwright"
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/cp-livive-net.webp",
       "title": "Client Portal + Field Service Manager (FSM)",
@@ -1087,9 +1462,18 @@
         "static"
       ],
       "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        }
       ],
       "thumb": null,
       "title": "2048 Cupcakes",
@@ -1138,14 +1522,38 @@
         "voice"
       ],
       "tech": [
-        "Python",
-        "Kokoro TTS",
-        "Docker",
-        "GitHub Actions",
-        "ffmpeg",
-        "Opus/WebM",
-        "HTML5",
-        "JavaScript"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "Kokoro TTS",
+          "term": null
+        },
+        {
+          "label": "Docker",
+          "term": "docker"
+        },
+        {
+          "label": "GitHub Actions",
+          "term": null
+        },
+        {
+          "label": "ffmpeg",
+          "term": null
+        },
+        {
+          "label": "Opus/WebM",
+          "term": null
+        },
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/dgen-livive-net.webp",
       "title": "dgen — Kokoro Voice-Line Baker",
@@ -1189,14 +1597,38 @@
         "tutorial"
       ],
       "tech": [
-        "Docker",
-        "Docker Compose",
-        "Python 3.12",
-        "SQLite",
-        "FastAPI",
-        "SQLAlchemy",
-        "Pydantic",
-        "psutil"
+        {
+          "label": "Docker",
+          "term": "docker"
+        },
+        {
+          "label": "Docker Compose",
+          "term": null
+        },
+        {
+          "label": "Python 3.12",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "FastAPI",
+          "term": null
+        },
+        {
+          "label": "SQLAlchemy",
+          "term": null
+        },
+        {
+          "label": "Pydantic",
+          "term": null
+        },
+        {
+          "label": "psutil",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/docker-sql-lessons.webp",
       "title": "Docker SQL Lessons",
@@ -1241,17 +1673,50 @@
         "typescript"
       ],
       "tech": [
-        "TypeScript",
-        "React 19",
-        "Vite",
-        "Tailwind CSS",
-        "Leaflet",
-        "React-Leaflet",
-        "OpenStreetMap",
-        "Node.js",
-        "Express",
-        "Socket.io",
-        "npm workspaces"
+        {
+          "label": "TypeScript",
+          "term": "typescript"
+        },
+        {
+          "label": "React",
+          "term": "react"
+        },
+        {
+          "label": "Vite",
+          "term": "vite"
+        },
+        {
+          "label": "Tailwind CSS",
+          "term": null
+        },
+        {
+          "label": "Leaflet",
+          "term": null
+        },
+        {
+          "label": "React-Leaflet",
+          "term": null
+        },
+        {
+          "label": "OpenStreetMap",
+          "term": null
+        },
+        {
+          "label": "Node.js",
+          "term": "nodejs"
+        },
+        {
+          "label": "Express",
+          "term": "express"
+        },
+        {
+          "label": "Socket.io",
+          "term": null
+        },
+        {
+          "label": "npm workspaces",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/driver-hub-prototype.webp",
       "title": "Driver Hub Prototype",
@@ -1299,15 +1764,42 @@
         "web-app"
       ],
       "tech": [
-        "Python",
-        "FastAPI",
-        "SQLAlchemy",
-        "SQLite",
-        "Jinja2",
-        "Bootstrap",
-        "JavaScript",
-        "SQL.js",
-        "Uvicorn"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "FastAPI",
+          "term": null
+        },
+        {
+          "label": "SQLAlchemy",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "Jinja2",
+          "term": null
+        },
+        {
+          "label": "Bootstrap",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "Uvicorn",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/executive-assistant.webp",
       "title": "Executive Assistant",
@@ -1354,14 +1846,38 @@
         "wasm"
       ],
       "tech": [
-        "Python",
-        "FastAPI",
-        "uvicorn",
-        "SQLAlchemy",
-        "SQLite",
-        "pydantic",
-        "pytest",
-        "httpx"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "FastAPI",
+          "term": null
+        },
+        {
+          "label": "uvicorn",
+          "term": null
+        },
+        {
+          "label": "SQLAlchemy",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "pydantic",
+          "term": null
+        },
+        {
+          "label": "pytest",
+          "term": "pytest"
+        },
+        {
+          "label": "httpx",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/fast-ttt.webp",
       "title": "fast-ttt",
@@ -1420,12 +1936,30 @@
         "webgpu"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "ONNX Runtime Web",
-        "WebGPU",
-        "JavaScript",
-        "Python"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "ONNX Runtime Web",
+          "term": null
+        },
+        {
+          "label": "WebGPU",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/fourcast-livive-net.webp",
       "title": "fourcast · Four Visual Paradigms",
@@ -1472,11 +2006,26 @@
         "vanilla-js"
       ],
       "tech": [
-        "JavaScript",
-        "HTML5 Canvas",
-        "ES Modules",
-        "Docker",
-        "nginx"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML5 Canvas",
+          "term": null
+        },
+        {
+          "label": "ES Modules",
+          "term": null
+        },
+        {
+          "label": "Docker",
+          "term": "docker"
+        },
+        {
+          "label": "nginx",
+          "term": "nginx"
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/game-pending.webp",
       "title": "Game Pending",
@@ -1527,16 +2076,46 @@
         "wasm"
       ],
       "tech": [
-        "React",
-        "Three.js",
-        "TypeScript",
-        "Vite",
-        "Express",
-        "Node.js",
-        "Google Gemini API",
-        "@google/genai",
-        "kokoro-js",
-        "WebAssembly"
+        {
+          "label": "React",
+          "term": "react"
+        },
+        {
+          "label": "Three.js",
+          "term": null
+        },
+        {
+          "label": "TypeScript",
+          "term": "typescript"
+        },
+        {
+          "label": "Vite",
+          "term": "vite"
+        },
+        {
+          "label": "Express",
+          "term": "express"
+        },
+        {
+          "label": "Node.js",
+          "term": "nodejs"
+        },
+        {
+          "label": "Google Gemini API",
+          "term": null
+        },
+        {
+          "label": "@google/genai",
+          "term": null
+        },
+        {
+          "label": "kokoro-js",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/gemini-chess.webp",
       "title": "Gemini Chess",
@@ -1580,9 +2159,18 @@
         "tool"
       ],
       "tech": [
-        "Markdown",
-        "Google Gemini CLI",
-        "Git"
+        {
+          "label": "Markdown",
+          "term": null
+        },
+        {
+          "label": "Google Gemini CLI",
+          "term": null
+        },
+        {
+          "label": "Git",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/gemini_bootstrap.webp",
       "title": "Gemini CLI Agent Bootstrap",
@@ -1628,10 +2216,22 @@
         "voxel"
       ],
       "tech": [
-        "Godot 4.7",
-        "GDScript",
-        "WebAssembly",
-        "WebGL"
+        {
+          "label": "Godot 4.7",
+          "term": null
+        },
+        {
+          "label": "GDScript",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "WebGL",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/gm-livive-net.webp",
       "title": "Gem Miner",
@@ -1683,11 +2283,26 @@
         "visualization"
       ],
       "tech": [
-        "Python",
-        "SQLite",
-        "JavaScript",
-        "Three.js",
-        "Rust"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Three.js",
+          "term": null
+        },
+        {
+          "label": "Rust",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/grail-livive-net.webp",
       "title": "GRAIL — Git Repository Anchor Index",
@@ -1736,14 +2351,38 @@
         "vocabulary"
       ],
       "tech": [
-        "FastAPI",
-        "Uvicorn",
-        "Python",
-        "SQLite",
-        "JavaScript",
-        "Bootstrap",
-        "HTML",
-        "CSS"
+        {
+          "label": "FastAPI",
+          "term": null
+        },
+        {
+          "label": "Uvicorn",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Bootstrap",
+          "term": null
+        },
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/hebrew-language-tutor.webp",
       "title": "English / Hebrew Language Tutor",
@@ -1786,9 +2425,18 @@
         "static"
       ],
       "tech": [
-        "JavaScript",
-        "HTML5",
-        "Canvas"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "Canvas",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/herons-fountain.webp",
       "title": "Heron's Fountain — 2D Simulation",
@@ -1840,11 +2488,26 @@
         "vanilla-js"
       ],
       "tech": [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "JSON",
-        "Browser Speech Synthesis"
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "JSON",
+          "term": null
+        },
+        {
+          "label": "Browser Speech Synthesis",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/kor-livive-net.webp",
       "title": "Korean Language Buddy",
@@ -1892,13 +2555,34 @@
         "static"
       ],
       "tech": [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "Bootstrap 5",
-        "Chart.js",
-        "SheetJS",
-        "localStorage"
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Bootstrap 5",
+          "term": null
+        },
+        {
+          "label": "Chart.js",
+          "term": null
+        },
+        {
+          "label": "SheetJS",
+          "term": null
+        },
+        {
+          "label": "localStorage",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/kpi-livive-net.webp",
       "title": "KPI Dash",
@@ -1947,13 +2631,34 @@
         "training-data"
       ],
       "tech": [
-        "Python",
-        "Jupyter Notebook",
-        "Colab",
-        "SQLite",
-        "SHA-256",
-        "GitHub Pages",
-        "ffmpeg"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "Jupyter Notebook",
+          "term": null
+        },
+        {
+          "label": "Colab",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "SHA-256",
+          "term": null
+        },
+        {
+          "label": "GitHub Pages",
+          "term": null
+        },
+        {
+          "label": "ffmpeg",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/lexd-livive-net.webp",
       "title": "LEXD — Sign Language Provenance Engine",
@@ -1997,10 +2702,22 @@
         "zip"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "Python",
-        "ZIP"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "ZIP",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/ll-pact-livive-net.webp",
       "title": "LodaLite PACT",
@@ -2045,9 +2762,18 @@
         "wasm"
       ],
       "tech": [
-        "Python",
-        "SQLite",
-        "ZIP"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "ZIP",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/ll-padr-livive-net.webp",
       "title": "LodaLite PADR",
@@ -2092,11 +2818,26 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "JavaScript",
-        "HTML",
-        "CSS"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/llw-livive-net.webp",
       "title": "LodaLiteWeb",
@@ -2151,11 +2892,26 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "JavaScript",
-        "SQLite",
-        "sql.js"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/lodalite-sql-livive-net.webp",
       "title": "lodalite-sql — read-only SQLite in WebAssembly",
@@ -2206,9 +2962,18 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "JavaScript"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/lodolite-livive-net.webp",
       "title": "lodolite — deterministic NPU simulator",
@@ -2255,20 +3020,62 @@
         "roguelike"
       ],
       "tech": [
-        "Python",
-        "TypeScript",
-        "JavaScript",
-        "Vite",
-        "HTML5 Canvas",
-        "Web Workers",
-        "IndexedDB",
-        "Web Audio API",
-        "ES Modules",
-        "FastAPI",
-        "SQLite",
-        "Pyodide",
-        "Vitest",
-        "pytest"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "TypeScript",
+          "term": "typescript"
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Vite",
+          "term": "vite"
+        },
+        {
+          "label": "HTML5 Canvas",
+          "term": null
+        },
+        {
+          "label": "Web Workers",
+          "term": null
+        },
+        {
+          "label": "IndexedDB",
+          "term": null
+        },
+        {
+          "label": "Web Audio API",
+          "term": null
+        },
+        {
+          "label": "ES Modules",
+          "term": null
+        },
+        {
+          "label": "FastAPI",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "Pyodide",
+          "term": null
+        },
+        {
+          "label": "Vitest",
+          "term": null
+        },
+        {
+          "label": "pytest",
+          "term": "pytest"
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/lokarta.webp",
       "title": "Lokarta",
@@ -2313,13 +3120,34 @@
         "terminal"
       ],
       "tech": [
-        "Python",
-        "Pyodide",
-        "xterm.js",
-        "JavaScript",
-        "Web Audio API",
-        "IndexedDB",
-        "JSON"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "Pyodide",
+          "term": null
+        },
+        {
+          "label": "xterm.js",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Web Audio API",
+          "term": null
+        },
+        {
+          "label": "IndexedDB",
+          "term": null
+        },
+        {
+          "label": "JSON",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/lokarta-classic.webp",
       "title": "Lokarta (Classic)",
@@ -2358,12 +3186,30 @@
         "video"
       ],
       "tech": [
-        "Python",
-        "Chatterbox TTS",
-        "FFmpeg",
-        "Makefile",
-        "Markdown",
-        "JSON"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "Chatterbox TTS",
+          "term": null
+        },
+        {
+          "label": "FFmpeg",
+          "term": null
+        },
+        {
+          "label": "Makefile",
+          "term": null
+        },
+        {
+          "label": "Markdown",
+          "term": null
+        },
+        {
+          "label": "JSON",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/loombench-livive-net.webp",
       "title": "LoomBench (The Bounded Book Audio)",
@@ -2412,11 +3258,26 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "JavaScript",
-        "HTML5 Canvas",
-        "Web Audio API"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML5 Canvas",
+          "term": null
+        },
+        {
+          "label": "Web Audio API",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/lumentera.webp",
       "title": "Lumentera",
@@ -2466,13 +3327,34 @@
         "static"
       ],
       "tech": [
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "ONNX Runtime Web",
-        "Python",
-        "PyTorch",
-        "Stable-Baselines3"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "ONNX Runtime Web",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "PyTorch",
+          "term": null
+        },
+        {
+          "label": "Stable-Baselines3",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/mines-livive-net.webp",
       "title": "Minesweeper RL Arcade",
@@ -2530,10 +3412,22 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "JavaScript",
-        "HTML5"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML5",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/mines-sm.webp",
       "title": "mine-sm — Minesweeper RL Environment",
@@ -2588,14 +3482,38 @@
         "tool"
       ],
       "tech": [
-        "Python 3.12",
-        "FastAPI",
-        "MLflow",
-        "PostgreSQL",
-        "scikit-learn",
-        "Docker Compose",
-        "Prometheus",
-        "SQLAlchemy"
+        {
+          "label": "Python 3.12",
+          "term": null
+        },
+        {
+          "label": "FastAPI",
+          "term": null
+        },
+        {
+          "label": "MLflow",
+          "term": null
+        },
+        {
+          "label": "PostgreSQL",
+          "term": null
+        },
+        {
+          "label": "scikit-learn",
+          "term": null
+        },
+        {
+          "label": "Docker Compose",
+          "term": null
+        },
+        {
+          "label": "Prometheus",
+          "term": null
+        },
+        {
+          "label": "SQLAlchemy",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/mo-lab-livive-net.webp",
       "title": "ModelOps Lab",
@@ -2648,9 +3566,18 @@
         "tool"
       ],
       "tech": [
-        "Python",
-        "hatchling",
-        "pytest"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "hatchling",
+          "term": null
+        },
+        {
+          "label": "pytest",
+          "term": "pytest"
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/nexttext.webp",
       "title": "nexttext",
@@ -2695,10 +3622,22 @@
         "static"
       ],
       "tech": [
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "Canvas"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "Canvas",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/oblique-livive-net.webp",
       "title": "Oblique · 2.5D World Sandbox",
@@ -2760,12 +3699,30 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "JavaScript",
-        "Web Workers",
-        "HTML5",
-        "CSS3"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Web Workers",
+          "term": null
+        },
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/ocr-livive-net.webp",
       "title": "OCR · Four Classifiers from Scratch",
@@ -2808,12 +3765,30 @@
         "web-apps"
       ],
       "tech": [
-        "Markdown",
-        "OpenCode",
-        "DeepSeek V4 Flash",
-        "FastAPI",
-        "SQLite",
-        "Bootstrap"
+        {
+          "label": "Markdown",
+          "term": null
+        },
+        {
+          "label": "OpenCode",
+          "term": null
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "term": null
+        },
+        {
+          "label": "FastAPI",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "Bootstrap",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/open-code-workflows.webp",
       "title": "Open Code Workflows",
@@ -2863,15 +3838,42 @@
         "webrtc"
       ],
       "tech": [
-        "JavaScript",
-        "WebRTC",
-        "HTML",
-        "CSS",
-        "Web Workers",
-        "SQLite (sql.js/WASM)",
-        "jsQR",
-        "qrcode-generator",
-        "Python"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "WebRTC",
+          "term": null
+        },
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "Web Workers",
+          "term": null
+        },
+        {
+          "label": "SQLite (sql.js/WASM)",
+          "term": null
+        },
+        {
+          "label": "jsQR",
+          "term": null
+        },
+        {
+          "label": "qrcode-generator",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/p2p-ttt.webp",
       "title": "Peer-to-peer Tic-Tac-Toe",
@@ -2926,12 +3928,30 @@
         "wasm"
       ],
       "tech": [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "ES Modules",
-        "Canvas 2D",
-        "DiceBear"
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "ES Modules",
+          "term": null
+        },
+        {
+          "label": "Canvas 2D",
+          "term": null
+        },
+        {
+          "label": "DiceBear",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/pp-livive-net.webp",
       "title": "Play Park",
@@ -2977,9 +3997,18 @@
         "javascript"
       ],
       "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        }
       ],
       "thumb": null,
       "title": "Princess Play Time",
@@ -3018,7 +4047,10 @@
         "tutorial"
       ],
       "tech": [
-        "Python"
+        {
+          "label": "Python",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/python_classes.webp",
       "title": "Python Classes Demo",
@@ -3067,14 +4099,38 @@
         "tool"
       ],
       "tech": [
-        "python",
-        "fastapi",
-        "uvicorn",
-        "postgresql",
-        "docker",
-        "scikit-learn",
-        "sentence-transformers",
-        "jupyter"
+        {
+          "label": "python",
+          "term": null
+        },
+        {
+          "label": "fastapi",
+          "term": null
+        },
+        {
+          "label": "uvicorn",
+          "term": null
+        },
+        {
+          "label": "postgresql",
+          "term": null
+        },
+        {
+          "label": "Docker",
+          "term": "docker"
+        },
+        {
+          "label": "scikit-learn",
+          "term": null
+        },
+        {
+          "label": "sentence-transformers",
+          "term": null
+        },
+        {
+          "label": "jupyter",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/qsbc.webp",
       "title": "QSBC — Quantized Semantic Bottleneck Classifier",
@@ -3116,12 +4172,30 @@
         "synthetic-data"
       ],
       "tech": [
-        "Python",
-        "WeasyPrint",
-        "mistune",
-        "PyYAML",
-        "pypdf",
-        "Pillow"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "WeasyPrint",
+          "term": null
+        },
+        {
+          "label": "mistune",
+          "term": null
+        },
+        {
+          "label": "PyYAML",
+          "term": null
+        },
+        {
+          "label": "pypdf",
+          "term": null
+        },
+        {
+          "label": "Pillow",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/rag-data-synthesizer.webp",
       "title": "RAG Data Synthesizer",
@@ -3175,14 +4249,38 @@
         "webllm"
       ],
       "tech": [
-        "TypeScript",
-        "React",
-        "Vite",
-        "Tailwind CSS",
-        "Transformers.js",
-        "WebLLM",
-        "PDF.js",
-        "WebGPU"
+        {
+          "label": "TypeScript",
+          "term": "typescript"
+        },
+        {
+          "label": "React",
+          "term": "react"
+        },
+        {
+          "label": "Vite",
+          "term": "vite"
+        },
+        {
+          "label": "Tailwind CSS",
+          "term": null
+        },
+        {
+          "label": "Transformers.js",
+          "term": null
+        },
+        {
+          "label": "WebLLM",
+          "term": null
+        },
+        {
+          "label": "PDF.js",
+          "term": null
+        },
+        {
+          "label": "WebGPU",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/rag-poc.webp",
       "title": "Northstar RAG POC",
@@ -3232,13 +4330,34 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "AudioWorklet",
-        "Web Audio API",
-        "JavaScript",
-        "HTML5",
-        "CSS3"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "AudioWorklet",
+          "term": null
+        },
+        {
+          "label": "Web Audio API",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/rasp-livive-net.webp",
       "title": "RASP — Rust Audio Shift Processor",
@@ -3286,8 +4405,14 @@
         "wasm"
       ],
       "tech": [
-        "Markdown",
-        "Git"
+        {
+          "label": "Markdown",
+          "term": null
+        },
+        {
+          "label": "Git",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/reflections.webp",
       "title": "Reflections: arm-js / UMPIRE",
@@ -3342,13 +4467,34 @@
         "vanilla-js"
       ],
       "tech": [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "ES Modules",
-        "Canvas 2D",
-        "JSON",
-        "Python"
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "ES Modules",
+          "term": null
+        },
+        {
+          "label": "Canvas 2D",
+          "term": null
+        },
+        {
+          "label": "JSON",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/rigd-livive-net.webp",
       "title": "RIGD — Articulated Rig & CKPE Testbed",
@@ -3396,10 +4542,22 @@
         "touch-controls"
       ],
       "tech": [
-        "HTML5 Canvas",
-        "CSS3",
-        "JavaScript",
-        "localStorage"
+        {
+          "label": "HTML5 Canvas",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "localStorage",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/rj-livive-net.webp",
       "title": "Rooftop Rush",
@@ -3448,17 +4606,50 @@
         "static"
       ],
       "tech": [
-        "JavaScript",
-        "Python",
-        "Pyodide",
-        "ONNX Runtime Web",
-        "Stable-Baselines3",
-        "PyTorch",
-        "NumPy",
-        "Pygame",
-        "PyPyBox2D",
-        "HTML",
-        "CSS"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "Pyodide",
+          "term": null
+        },
+        {
+          "label": "ONNX Runtime Web",
+          "term": null
+        },
+        {
+          "label": "Stable-Baselines3",
+          "term": null
+        },
+        {
+          "label": "PyTorch",
+          "term": null
+        },
+        {
+          "label": "NumPy",
+          "term": null
+        },
+        {
+          "label": "Pygame",
+          "term": null
+        },
+        {
+          "label": "PyPyBox2D",
+          "term": null
+        },
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/rl-livive-net.webp",
       "title": "LunarLander Policy Lab",
@@ -3501,11 +4692,26 @@
         "tool"
       ],
       "tech": [
-        "Python",
-        "Lua",
-        "JSON",
-        "Shell",
-        "Git"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "Lua",
+          "term": null
+        },
+        {
+          "label": "JSON",
+          "term": null
+        },
+        {
+          "label": "Shell",
+          "term": null
+        },
+        {
+          "label": "Git",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/roblox-api-database.webp",
       "title": "Roblox API Database",
@@ -3555,14 +4761,38 @@
         "web-app"
       ],
       "tech": [
-        "JavaScript",
-        "Python",
-        "FastAPI",
-        "SQLite",
-        "Bootstrap 5",
-        "sql.js",
-        "WebAssembly",
-        "HTML/CSS"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "FastAPI",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "Bootstrap 5",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "HTML/CSS",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/robot-motion-studio.webp",
       "title": "Robot Motion Studio",
@@ -3614,13 +4844,34 @@
         "typescript"
       ],
       "tech": [
-        "TypeScript",
-        "Three.js",
-        "Vite",
-        "Python",
-        "Kivy",
-        "HTML5",
-        "CSS3"
+        {
+          "label": "TypeScript",
+          "term": "typescript"
+        },
+        {
+          "label": "Three.js",
+          "term": null
+        },
+        {
+          "label": "Vite",
+          "term": "vite"
+        },
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "Kivy",
+          "term": null
+        },
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/seekdepth-game.webp",
       "title": "SeekDepth",
@@ -3662,9 +4913,18 @@
         "philosophy"
       ],
       "tech": [
-        "github-pages",
-        "markdown",
-        "cname"
+        {
+          "label": "github-pages",
+          "term": null
+        },
+        {
+          "label": "markdown",
+          "term": null
+        },
+        {
+          "label": "cname",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/seekdepth.org.webp",
       "title": "Seekdepth.org",
@@ -3714,12 +4974,30 @@
         "typescript"
       ],
       "tech": [
-        "python",
-        "sqlite",
-        "fastapi",
-        "jinja2",
-        "typescript",
-        "bash"
+        {
+          "label": "python",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "fastapi",
+          "term": null
+        },
+        {
+          "label": "jinja2",
+          "term": null
+        },
+        {
+          "label": "TypeScript",
+          "term": "typescript"
+        },
+        {
+          "label": "bash",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/sm3.webp",
       "title": "State Machine 3",
@@ -3768,11 +5046,26 @@
         "static"
       ],
       "tech": [
-        "Python",
-        "jsonschema",
-        "ReportLab",
-        "Pillow",
-        "HTML/CSS"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "jsonschema",
+          "term": null
+        },
+        {
+          "label": "ReportLab",
+          "term": null
+        },
+        {
+          "label": "Pillow",
+          "term": null
+        },
+        {
+          "label": "HTML/CSS",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/snap-cite-livive-net.webp",
       "title": "Snap Cite",
@@ -3822,15 +5115,42 @@
         "static"
       ],
       "tech": [
-        "Python",
-        "Snowflake",
-        "SQL",
-        "SQLite",
-        "Faker",
-        "HTML",
-        "CSS",
-        "GitHub Pages",
-        "GitHub Actions"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "Snowflake",
+          "term": null
+        },
+        {
+          "label": "SQL",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "Faker",
+          "term": null
+        },
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "GitHub Pages",
+          "term": null
+        },
+        {
+          "label": "GitHub Actions",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/snow-compliance-demo.webp",
       "title": "Snowflake Compliance Demo",
@@ -3877,14 +5197,38 @@
         "streamlit"
       ],
       "tech": [
-        "Python",
-        "Snowflake",
-        "Streamlit",
-        "SQL",
-        "NDJSON",
-        "GitHub Pages",
-        "GitHub Actions",
-        "Docker"
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "Snowflake",
+          "term": null
+        },
+        {
+          "label": "Streamlit",
+          "term": null
+        },
+        {
+          "label": "SQL",
+          "term": null
+        },
+        {
+          "label": "NDJSON",
+          "term": null
+        },
+        {
+          "label": "GitHub Pages",
+          "term": null
+        },
+        {
+          "label": "GitHub Actions",
+          "term": null
+        },
+        {
+          "label": "Docker",
+          "term": "docker"
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/snow-cuad.webp",
       "title": "Snow CUAD",
@@ -3931,12 +5275,30 @@
         "webgl"
       ],
       "tech": [
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "Three.js",
-        "WebGL",
-        "Canvas"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "Three.js",
+          "term": null
+        },
+        {
+          "label": "WebGL",
+          "term": null
+        },
+        {
+          "label": "Canvas",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/sprites-livive-net.webp",
       "title": "Sprites · Model-to-Sprite Workshop",
@@ -3981,10 +5343,22 @@
         "source-material"
       ],
       "tech": [
-        "Markdown",
-        "JSON",
-        "Python",
-        "Git"
+        {
+          "label": "Markdown",
+          "term": null
+        },
+        {
+          "label": "JSON",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "Git",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/tbb-livive-net.webp",
       "title": "The Bounded Book",
@@ -4035,10 +5409,22 @@
         "wasm"
       ],
       "tech": [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "GitHub Pages"
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "GitHub Pages",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/tc-livive-org.webp",
       "title": "Training vs. Inference",
@@ -4082,12 +5468,30 @@
         "vanilla-javascript"
       ],
       "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "JSON",
-        "Pico.css",
-        "GitHub Pages"
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "JSON",
+          "term": null
+        },
+        {
+          "label": "Pico.css",
+          "term": null
+        },
+        {
+          "label": "GitHub Pages",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/tech-livive-net.webp",
       "title": "tech.livive.net",
@@ -4146,9 +5550,18 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "JavaScript"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        }
       ],
       "thumb": null,
       "title": "Theseus (Mighty Mouse)",
@@ -4199,16 +5612,46 @@
         "static"
       ],
       "tech": [
-        "JavaScript",
-        "React",
-        "Vite",
-        "Bootstrap",
-        "Python",
-        "FastAPI",
-        "SQLAlchemy",
-        "SQLite",
-        "IndexedDB",
-        "Web Audio"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "React",
+          "term": "react"
+        },
+        {
+          "label": "Vite",
+          "term": "vite"
+        },
+        {
+          "label": "Bootstrap",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "FastAPI",
+          "term": null
+        },
+        {
+          "label": "SQLAlchemy",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "IndexedDB",
+          "term": null
+        },
+        {
+          "label": "Web Audio",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/threat-sweep.webp",
       "title": "Threat Sweep",
@@ -4261,10 +5704,22 @@
         "wasm"
       ],
       "tech": [
-        "Turbo C",
-        "DOS",
-        "PyTorch",
-        "v86"
+        {
+          "label": "Turbo C",
+          "term": null
+        },
+        {
+          "label": "DOS",
+          "term": null
+        },
+        {
+          "label": "PyTorch",
+          "term": null
+        },
+        {
+          "label": "v86",
+          "term": null
+        }
       ],
       "thumb": null,
       "title": "TINY 2.1",
@@ -4317,10 +5772,22 @@
         "tool-governance"
       ],
       "tech": [
-        "Markdown",
-        "GitHub Pages",
-        "PDF",
-        "MCP"
+        {
+          "label": "Markdown",
+          "term": null
+        },
+        {
+          "label": "GitHub Pages",
+          "term": null
+        },
+        {
+          "label": "PDF",
+          "term": null
+        },
+        {
+          "label": "MCP",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/tool-ops-livive-net.webp",
       "title": "Tool Ops",
@@ -4378,12 +5845,30 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "ONNX",
-        "JavaScript",
-        "HTML5",
-        "CSS3"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "ONNX",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/trot-livive-net.webp",
       "title": "TROT — Transparent Rust ONNX Trainer",
@@ -4431,12 +5916,30 @@
         "wasm"
       ],
       "tech": [
-        "Rust",
-        "WebAssembly",
-        "JavaScript",
-        "Python",
-        "Shell",
-        "JSONL"
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "Shell",
+          "term": null
+        },
+        {
+          "label": "JSONL",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/umpire-livive-net.webp",
       "title": "UMPIRE",
@@ -4480,12 +5983,30 @@
         "vocabulary"
       ],
       "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Web Speech API",
-        "localStorage",
-        "Python"
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Web Speech API",
+          "term": null
+        },
+        {
+          "label": "localStorage",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/vibe-hindi-language-tutor.webp",
       "title": "English · Hindi & Kannada Language Tutor",
@@ -4530,10 +6051,22 @@
         "wasm"
       ],
       "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Python"
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/vibe-tic-tac-toe.webp",
       "title": "Vibe Tic-Tac-Toe",
@@ -4587,17 +6120,50 @@
         "webllm"
       ],
       "tech": [
-        "JavaScript",
-        "Python",
-        "FastAPI",
-        "SQLite",
-        "sql.js",
-        "WebAssembly",
-        "kokoro-js",
-        "OPFS",
-        "WebGPU",
-        "Bootstrap 5",
-        "HTML/CSS"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "Python",
+          "term": null
+        },
+        {
+          "label": "FastAPI",
+          "term": null
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "SQLite",
+          "term": "sqlite"
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "kokoro-js",
+          "term": null
+        },
+        {
+          "label": "OPFS",
+          "term": null
+        },
+        {
+          "label": "WebGPU",
+          "term": null
+        },
+        {
+          "label": "Bootstrap 5",
+          "term": null
+        },
+        {
+          "label": "HTML/CSS",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/vid-factory.webp",
       "title": "Video Content Factory",
@@ -4644,9 +6210,18 @@
         "touch-controls"
       ],
       "tech": [
-        "JavaScript",
-        "HTML5 Canvas",
-        "CSS"
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML5 Canvas",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        }
       ],
       "thumb": null,
       "title": "Vacuum Town",
@@ -4709,13 +6284,34 @@
         "wasm"
       ],
       "tech": [
-        "C",
-        "Rust",
-        "WebAssembly",
-        "Emscripten",
-        "JavaScript",
-        "HTML5 Canvas",
-        "Docker"
+        {
+          "label": "C",
+          "term": null
+        },
+        {
+          "label": "Rust",
+          "term": null
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "Emscripten",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML5 Canvas",
+          "term": null
+        },
+        {
+          "label": "Docker",
+          "term": "docker"
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/wasm-fb-livive-net.webp",
       "title": "Test Appliance Orchestration Console",
@@ -4768,12 +6364,30 @@
         "webllm"
       ],
       "tech": [
-        "WebAssembly",
-        "JavaScript",
-        "HTML5",
-        "CSS3",
-        "GitHub Pages",
-        "WASM Runtimes"
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        },
+        {
+          "label": "HTML5",
+          "term": null
+        },
+        {
+          "label": "CSS3",
+          "term": null
+        },
+        {
+          "label": "GitHub Pages",
+          "term": null
+        },
+        {
+          "label": "WASM Runtimes",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/wasm-livive-net.webp",
       "title": "WebAssembly Architectural Realities",
@@ -4819,9 +6433,18 @@
         "static"
       ],
       "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+        {
+          "label": "HTML",
+          "term": null
+        },
+        {
+          "label": "CSS",
+          "term": null
+        },
+        {
+          "label": "JavaScript",
+          "term": null
+        }
       ],
       "thumb": null,
       "title": "What Would You Do?",
@@ -4879,12 +6502,30 @@
         "webgpu"
       ],
       "tech": [
-        "TypeScript",
-        "Preact",
-        "Vite",
-        "WebAssembly",
-        "Supertonic TTS",
-        "OPUS-MT"
+        {
+          "label": "TypeScript",
+          "term": "typescript"
+        },
+        {
+          "label": "Preact",
+          "term": null
+        },
+        {
+          "label": "Vite",
+          "term": "vite"
+        },
+        {
+          "label": "WebAssembly",
+          "term": null
+        },
+        {
+          "label": "Supertonic TTS",
+          "term": null
+        },
+        {
+          "label": "OPUS-MT",
+          "term": null
+        }
       ],
       "thumb": "https://www.livive.net/thumbnails/yds-livive-net.webp",
       "title": "You Don't Say",
