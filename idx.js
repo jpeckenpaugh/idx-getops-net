@@ -46,7 +46,7 @@
           gap: .5rem;
         }
         .bubble {
-          max-width: min(18rem, calc(100vw - 2rem));
+          max-width: min(20rem, calc(100vw - 2rem));
           padding: .7rem .9rem;
           border: 1px solid #d1d5db;
           border-radius: .9rem;
@@ -82,7 +82,8 @@
       </style>
       <div class="wrap">
         <div class="bubble" role="status" aria-live="polite" hidden>
-          Hello! Welcome to the SeekDepth Network. I'm INDEX.
+          Hello! I'm INDEX. Welcome to the SeekDepth Network — five properties across
+          enterprise, education, and studio domains. Explore below.
         </div>
         <button class="mascot" type="button" aria-label="INDEX, network assistant">
           <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
@@ -112,15 +113,13 @@
         .replace(/^www\./, "");
     } catch (error) {}
 
-    const intro = document.getElementById("network-intro");
-    const introOpen = intro && !intro.hidden;
     const fromNetwork = NETWORK_HOSTS.has(referrerHost);
 
     try {
       sessionStorage.setItem(SESSION_KEY, "1");
     } catch (error) {}
 
-    if (seen || fromNetwork || introOpen) {
+    if (seen || fromNetwork) {
       return;
     }
 
@@ -129,7 +128,7 @@
     };
 
     bubble.hidden = false;
-    window.setTimeout(hide, 9000);
+    window.setTimeout(hide, 12000);
     bubble.addEventListener("click", hide, { once: true });
     mascot.addEventListener("click", hide, { once: true });
   };

@@ -34,7 +34,6 @@ for favicons.
 generated pages. It adds a small INDEX mascot in the bottom-right corner and
 shows a one-time session greeting unless the visitor arrived from another
 network site.
-
 ## Usage
 
 ```sh
@@ -71,8 +70,8 @@ dist/<domain>/CNAME
 Each `index.html` is the unified SeekDepth Network landing page. It lists all
 five properties with their roles and links to every site, highlights the
 property and domain currently being viewed, and intentionally omits per-site
-diagnostics. Each property card links to its first site alphabetically, and a
-one-time intro overlay is dismissed on click. Each `favicon.ico` is generated
+diagnostics. Each property card links to its first site alphabetically, and
+INDEX provides a one-time session greeting. Each `favicon.ico` is generated
 deterministically from the property's two-letter `mark` as a silver grey rounded
 square. The mature `livive.net` site is never overwritten by the generator, so
 `build` produces 10 domains.
