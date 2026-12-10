@@ -33,7 +33,8 @@ for favicons.
 [`idx.js`](idx.js) is served at `https://idx.getops.net/idx.js` and included on
 generated pages. It adds a small INDEX mascot in the bottom-right corner and
 shows a one-time session greeting unless the visitor arrived from another
-network site.
+network site. The script tag carries a cache-busting version query; bump it when
+`idx.js` changes.
 ## Usage
 
 ```sh
