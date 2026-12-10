@@ -274,8 +274,8 @@
           background: #fff;
           color: #111827;
           box-shadow: 0 12px 30px rgba(15, 23, 42, .18);
-          font-size: .95rem;
-          line-height: 1.4;
+          font-size: 1.05rem;
+          line-height: 1.45;
           opacity: 0;
           transition: opacity 500ms steps(10, end);
         }
@@ -304,9 +304,9 @@
         }
         .chip {
           font: inherit;
-          font-size: .82rem;
+          font-size: .92rem;
           line-height: 1.2;
-          padding: .3rem .55rem;
+          padding: .32rem .62rem;
           border: 1px solid #d1d5db;
           border-radius: 999px;
           background: #fff;
@@ -320,19 +320,19 @@
           outline: none;
         }
         .back {
-          margin: 0 0 .4rem;
+          margin: 0 0 .45rem;
           padding: 0;
           border: 0;
           background: none;
           color: #2563eb;
           font: inherit;
-          font-size: .8rem;
+          font-size: .9rem;
           cursor: pointer;
         }
         .section-label {
-          margin: .6rem 0 .2rem;
+          margin: .7rem 0 .25rem;
           color: #6b7280;
-          font-size: .7rem;
+          font-size: .78rem;
           font-weight: 600;
           letter-spacing: .06em;
           text-transform: uppercase;
@@ -363,9 +363,9 @@
         }
         .project-media {
           position: relative;
-          flex: 0 0 72px;
-          width: 72px;
-          height: 48px;
+          flex: 0 0 116px;
+          width: 116px;
+          height: 72px;
           overflow: hidden;
           border-radius: .35rem;
           background: #e5e7eb;
@@ -394,15 +394,15 @@
         }
         .project-title {
           display: block;
-          font-size: .9rem;
+          font-size: 1rem;
           font-weight: 600;
         }
         .project-desc {
           display: block;
-          margin-top: .1rem;
+          margin-top: .15rem;
           color: #6b7280;
-          font-size: .78rem;
-          line-height: 1.35;
+          font-size: .9rem;
+          line-height: 1.4;
         }
         .detail-media {
           position: relative;
@@ -421,32 +421,32 @@
           object-fit: cover;
         }
         .detail-title {
-          margin-bottom: .2rem;
-          font-size: 1rem;
+          margin-bottom: .25rem;
+          font-size: 1.2rem;
         }
         .detail-tagline {
-          margin: 0 0 .45rem;
+          margin: 0 0 .5rem;
           color: #4b5563;
-          font-size: .85rem;
+          font-size: .96rem;
           font-weight: 600;
         }
         .detail-tldr {
-          margin: 0 0 .45rem;
-          font-size: .85rem;
+          margin: 0 0 .5rem;
+          font-size: .96rem;
         }
         .term-summary {
-          margin: 0 0 .5rem;
+          margin: 0 0 .55rem;
           color: #4b5563;
-          font-size: .84rem;
+          font-size: .94rem;
         }
         .term-docs {
           display: inline-block;
           margin: .1rem 0 .2rem;
         }
         .term-empty {
-          margin: .45rem 0 0;
+          margin: .5rem 0 0;
           color: #6b7280;
-          font-size: .82rem;
+          font-size: .9rem;
         }
         .tech {
           display: flex;
@@ -455,17 +455,17 @@
           margin: .45rem 0;
         }
         .tag {
-          padding: .12rem .4rem;
+          padding: .16rem .48rem;
           border: 1px solid #e5e7eb;
           border-radius: 999px;
           background: #f9fafb;
           color: #4b5563;
-          font-size: .68rem;
+          font-size: .78rem;
         }
         .tag-tip {
           margin: 0;
           font-family: inherit;
-          font-size: .68rem;
+          font-size: .78rem;
           line-height: inherit;
           text-align: left;
           cursor: help;
@@ -491,8 +491,8 @@
           background: #fff;
           color: #111827;
           box-shadow: 0 10px 24px rgba(15, 23, 42, .18);
-          font-size: .76rem;
-          line-height: 1.35;
+          font-size: .84rem;
+          line-height: 1.4;
           text-align: left;
         }
         .tip[hidden] {
@@ -500,7 +500,7 @@
         }
         .tip-label {
           display: block;
-          font-size: .8rem;
+          font-size: .9rem;
           font-weight: 600;
         }
         .tip-summary {
@@ -532,11 +532,11 @@
           margin-top: .55rem;
         }
         .detail-link {
-          padding: .3rem .55rem;
+          padding: .35rem .65rem;
           border: 1px solid #d1d5db;
           border-radius: 999px;
           color: #2563eb;
-          font-size: .78rem;
+          font-size: .88rem;
           font-weight: 600;
           text-decoration: none;
         }
@@ -557,7 +557,7 @@
           border-radius: 999px;
           background: #dcfce7;
           color: #166534;
-          font-size: .65rem;
+          font-size: .74rem;
           font-weight: 600;
           vertical-align: middle;
         }
@@ -690,6 +690,7 @@
     let messageTimer = 0;
     let transitionToken = 0;
     let transitionAnims = [];
+    let revealTimer = 0;
     const viewStack = [];
     let dismissed = false;
     let catalogPromise = null;
@@ -788,6 +789,71 @@
       lookTimer = window.setTimeout(() => setLook(0, 0), 1400);
     };
 
+    let thinkingActive = false;
+    let thinkingTimer = 0;
+    let thinkingInterval = 0;
+    let thinkingStep = 0;
+
+    const thinkingPositions = [
+      [-2.4, -0.5],
+      [2.4, -0.5],
+      [-1.8, -1.2],
+      [1.8, -1.2],
+      [0, 0.8],
+    ];
+
+    const stopThinking = () => {
+      thinkingActive = false;
+      if (thinkingTimer) {
+        window.clearTimeout(thinkingTimer);
+        thinkingTimer = 0;
+      }
+      if (thinkingInterval) {
+        window.clearInterval(thinkingInterval);
+        thinkingInterval = 0;
+      }
+      resetEyeClasses();
+      setLook(0, 0);
+    };
+
+    const beginThinking = () => {
+      if (reduceMotion) {
+        return;
+      }
+      thinkingActive = true;
+      thinkingStep = 0;
+      if (thinkingTimer) {
+        window.clearTimeout(thinkingTimer);
+        thinkingTimer = 0;
+      }
+      if (thinkingInterval) {
+        window.clearInterval(thinkingInterval);
+      }
+      resetEyeClasses();
+      setLook(thinkingPositions[0][0], thinkingPositions[0][1]);
+      thinkingInterval = window.setInterval(() => {
+        if (!thinkingActive || document.hidden) {
+          return;
+        }
+        thinkingStep = (thinkingStep + 1) % thinkingPositions.length;
+        const [x, y] = thinkingPositions[thinkingStep];
+        setLook(x, y);
+        if (thinkingStep === 2) {
+          blink();
+        }
+      }, 220);
+    };
+
+    const endThinkingSoon = () => {
+      if (!thinkingActive) {
+        return;
+      }
+      if (thinkingTimer) {
+        window.clearTimeout(thinkingTimer);
+      }
+      thinkingTimer = window.setTimeout(stopThinking, 650);
+    };
+
     const setAccessory = (topicId) => {
       const markup = ACCESSORIES[topicId] || "";
       accessory.innerHTML = markup;
@@ -809,7 +875,7 @@
       window.addEventListener(
         "pointermove",
         (event) => {
-          if (document.hidden) {
+          if (document.hidden || thinkingActive) {
             return;
           }
           const avatar = mascot.getBoundingClientRect();
@@ -821,7 +887,7 @@
       );
 
       window.setInterval(() => {
-        if (document.hidden) {
+        if (document.hidden || thinkingActive) {
           return;
         }
         const choice = Math.random();
@@ -1479,6 +1545,15 @@
 
     const cancelTransition = () => {
       transitionToken += 1;
+      if (revealTimer) {
+        window.clearTimeout(revealTimer);
+        revealTimer = 0;
+      }
+      content.querySelectorAll("*").forEach((element) => {
+        if (element.style.opacity) {
+          element.style.opacity = "";
+        }
+      });
       if (!transitionAnims.length) {
         return;
       }
@@ -1509,6 +1584,71 @@
         () => false,
       );
 
+    const collectRevealItems = () => {
+      const items = [];
+      Array.from(content.children).forEach((child) => {
+        if (child.matches(".projects, .chips")) {
+          items.push(...Array.from(child.children));
+        } else {
+          items.push(child);
+        }
+      });
+      return items;
+    };
+
+    const stagedReveal = (token, after) => {
+      if (revealTimer) {
+        window.clearTimeout(revealTimer);
+        revealTimer = 0;
+      }
+      const items = collectRevealItems();
+      content.style.opacity = "1";
+      if (reduceMotion || !items.length) {
+        items.forEach((item) => {
+          item.style.opacity = "";
+        });
+        if (after) {
+          after();
+        }
+        return;
+      }
+      items.forEach((item) => {
+        item.style.opacity = "0";
+      });
+      items.forEach((item, index) => {
+        const animation = playPart(
+          item,
+          [{ opacity: 0 }, { opacity: 1 }],
+          {
+            duration: 180,
+            delay: index * 45,
+            easing: "ease-out",
+            fill: "both",
+          },
+        );
+        animation.finished
+          .then(() => {
+            if (token === transitionToken) {
+              item.style.opacity = "";
+            }
+          })
+          .catch(() => {});
+      });
+      const total = 180 + Math.max(0, items.length - 1) * 45;
+      revealTimer = window.setTimeout(() => {
+        if (token !== transitionToken) {
+          return;
+        }
+        revealTimer = 0;
+        items.forEach((item) => {
+          item.style.opacity = "";
+        });
+        if (after) {
+          after();
+        }
+      }, total);
+    };
+
     const showBubble = (html) => {
       if (hideFadeTimer) {
         window.clearTimeout(hideFadeTimer);
@@ -1525,6 +1665,8 @@
       void bubble.offsetWidth;
       bubble.classList.add("is-visible");
       activateProjectVideos();
+      beginThinking();
+      stagedReveal(transitionToken, endThinkingSoon);
     };
 
     const swapBubble = (html, after) => {
@@ -1541,6 +1683,7 @@
       cancelTransition();
       const token = transitionToken;
       hideTip();
+      beginThinking();
 
       if (
         reduceMotion ||
@@ -1554,9 +1697,7 @@
         bubble.classList.add("is-visible");
         bubble.scrollTop = 0;
         activateProjectVideos();
-        if (after) {
-          after();
-        }
+        stagedReveal(token, after);
         return;
       }
 
@@ -1606,19 +1747,12 @@
           }
           bubble.style.width = `${targetSize.width}px`;
           bubble.style.height = `${targetSize.height}px`;
-          const fadeIn = playPart(
-            content,
-            [{ opacity: 0 }, { opacity: 1 }],
-            { duration: 200, easing: "ease-in" },
-          );
-
-          partDone(fadeIn, token).then((fadedIn) => {
-            if (!fadedIn) {
-              return;
-            }
+          content.style.opacity = "1";
+          stagedReveal(token, () => {
             bubble.style.width = "";
             bubble.style.height = "";
             content.style.opacity = "1";
+            endThinkingSoon();
             if (after) {
               after();
             }
@@ -1768,6 +1902,7 @@
         messageTimer = 0;
       }
       cancelTransition();
+      stopThinking();
       bubble.style.width = "";
       bubble.style.height = "";
       content.style.opacity = "1";
