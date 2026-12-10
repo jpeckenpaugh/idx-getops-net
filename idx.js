@@ -93,6 +93,55 @@
     `,
   };
 
+  const AVATAR_PALETTE = {
+    games: {
+      base: "#f3b64a",
+      edge: "#b45309",
+      glow: "rgba(245, 158, 11, .42)",
+    },
+    "ai-ml": {
+      base: "#3ec6dc",
+      edge: "#0e7490",
+      glow: "rgba(6, 182, 212, .42)",
+    },
+    "vision-kinematics": {
+      base: "#b272ef",
+      edge: "#7e22ce",
+      glow: "rgba(168, 85, 247, .42)",
+    },
+    "language-learning": {
+      base: "#f26b81",
+      edge: "#be123c",
+      glow: "rgba(244, 63, 94, .42)",
+    },
+    "dev-tools": {
+      base: "#3cc79d",
+      edge: "#047857",
+      glow: "rgba(16, 185, 129, .42)",
+    },
+    education: {
+      base: "#ebc33e",
+      edge: "#a16207",
+      glow: "rgba(234, 179, 8, .42)",
+    },
+    "web-apps": {
+      base: "#8087f3",
+      edge: "#4338ca",
+      glow: "rgba(99, 102, 241, .42)",
+    },
+    infrastructure: {
+      base: "#49bde8",
+      edge: "#0369a1",
+      glow: "rgba(56, 189, 248, .42)",
+    },
+  };
+
+  const AVATAR_NEUTRAL = {
+    base: "#c6cfdb",
+    edge: "#a4b1c3",
+    glow: "rgba(15, 23, 42, .2)",
+  };
+
   const escapeHtml = (value) =>
     String(value).replace(/[&<>"']/g, (character) => {
       switch (character) {
@@ -355,14 +404,42 @@
           line-height: 1.45;
         }
         .back {
-          margin: 0 0 .45rem;
-          padding: 0;
-          border: 0;
-          background: none;
-          color: #2563eb;
+          display: inline-flex;
+          align-items: center;
+          gap: .35rem;
+          margin: 0 0 .55rem;
+          padding: .38rem .72rem;
+          border: 1px solid #cbd5e1;
+          border-radius: .55rem;
+          background: linear-gradient(#ffffff, #f1f5fb);
+          box-shadow:
+            0 1px 2px rgba(15, 23, 42, .08),
+            inset 0 1px 0 #fff;
+          color: #1d4ed8;
           font: inherit;
-          font-size: .9rem;
+          font-size: .88rem;
+          font-weight: 600;
           cursor: pointer;
+          transition:
+            transform 120ms ease,
+            border-color 120ms ease,
+            box-shadow 120ms ease,
+            color 120ms ease;
+        }
+        .back:hover,
+        .back:focus-visible {
+          transform: translateY(-1px);
+          border-color: #2563eb;
+          box-shadow:
+            0 4px 10px rgba(37, 99, 235, .15),
+            inset 0 1px 0 #fff;
+          outline: none;
+        }
+        .back:active {
+          transform: translateY(0);
+          box-shadow:
+            0 1px 2px rgba(15, 23, 42, .1),
+            inset 0 1px 2px rgba(15, 23, 42, .06);
         }
         .section-label {
           margin: .7rem 0 .25rem;
@@ -596,6 +673,23 @@
           font-weight: 600;
           vertical-align: middle;
         }
+        .avatar-body-group {
+          transform-box: fill-box;
+          transform-origin: center;
+          transform: rotate(var(--avatar-angle, 0deg));
+          transition: transform 380ms cubic-bezier(.3, .7, .2, 1);
+        }
+        .avatar-body {
+          fill: var(--avatar-base, #c6cfdb);
+          stroke: var(--avatar-edge, #a4b1c3);
+          transition:
+            fill 600ms ease,
+            stroke 600ms ease;
+        }
+        .avatar-frame {
+          fill: none;
+          stroke: url(#idx-avatar-frame);
+        }
         .eyes {
           transform: translate(var(--eye-x, 0px), var(--eye-y, 0px));
           transition: transform 200ms ease;
@@ -620,18 +714,31 @@
         .accessory {
           opacity: 0;
           transition: opacity 200ms ease;
+          filter: drop-shadow(0 1px 1px rgba(15, 23, 42, .22));
         }
         .accessory.show {
           opacity: 1;
         }
         .mascot {
+          --avatar-base: #c6cfdb;
+          --avatar-edge: #a4b1c3;
+          --avatar-glow: rgba(15, 23, 42, .2);
           width: 104px;
           height: 104px;
           padding: 0;
           border: 0;
           background: transparent;
           cursor: pointer;
-          filter: drop-shadow(0 6px 10px rgba(15, 23, 42, .2));
+          filter: drop-shadow(0 6px 10px var(--avatar-glow));
+          transition:
+            filter 600ms ease,
+            transform 160ms ease;
+        }
+        .mascot:hover {
+          transform: translateY(-1px) scale(1.02);
+        }
+        .mascot:active {
+          transform: translateY(0) scale(.99);
         }
         .mascot:focus-visible {
           outline: 2px solid #2563eb;
@@ -649,7 +756,11 @@
           }
           .eyes,
           .eye,
-          .accessory {
+          .accessory,
+          .avatar-body-group,
+          .avatar-body,
+          .avatar-frame,
+          .mascot {
             transition: none;
           }
         }
@@ -660,8 +771,34 @@
         </div>
         <button class="mascot" type="button" aria-label="INDEX, network assistant">
           <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
-            <polygon points="26,2.5 49.5,26 26,49.5 2.5,26" fill="#c6cfdb"
-              stroke="#a4b1c3" stroke-width="2" stroke-linejoin="round"></polygon>
+            <defs>
+              <radialGradient id="idx-avatar-gloss" cx="34%" cy="28%" r="72%">
+                <stop offset="0" stop-color="#fff" stop-opacity=".62"></stop>
+                <stop offset=".55" stop-color="#fff" stop-opacity=".16"></stop>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+              </radialGradient>
+              <linearGradient id="idx-avatar-shade" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#0f172a" stop-opacity=".22"></stop>
+                <stop offset=".7" stop-color="#0f172a" stop-opacity="0"></stop>
+              </linearGradient>
+              <linearGradient id="idx-avatar-frame" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".9"></stop>
+                <stop offset=".55" stop-color="#fff" stop-opacity=".25"></stop>
+                <stop offset="1" stop-color="#0f172a" stop-opacity=".2"></stop>
+              </linearGradient>
+              <linearGradient id="idx-avatar-ink" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#111827"></stop>
+                <stop offset="1" stop-color="#334155"></stop>
+              </linearGradient>
+            </defs>
+            <g class="avatar-body-group">
+              <polygon class="avatar-body" points="26,2.5 49.5,26 26,49.5 2.5,26"
+                stroke-width="2" stroke-linejoin="round"></polygon>
+              <polygon points="26,2.5 49.5,26 26,49.5 2.5,26" fill="url(#idx-avatar-shade)"></polygon>
+              <polygon points="26,2.5 49.5,26 26,49.5 2.5,26" fill="url(#idx-avatar-gloss)"></polygon>
+              <polygon class="avatar-frame" points="26,6.8 45.2,26 26,45.2 6.8,26"
+                stroke-width="1.3" stroke-linejoin="round"></polygon>
+            </g>
             <g class="eyes">
               <g class="eye eye-left"><circle cx="20" cy="26" r="2.6" fill="#0a0b0e"></circle></g>
               <g class="eye eye-right"><circle cx="32" cy="26" r="2.6" fill="#0a0b0e"></circle></g>
@@ -889,8 +1026,29 @@
       thinkingTimer = window.setTimeout(stopThinking, 650);
     };
 
+    const setAvatarTopic = (topicId) => {
+      const palette = AVATAR_PALETTE[topicId] || AVATAR_NEUTRAL;
+      mascot.style.setProperty("--avatar-base", palette.base);
+      mascot.style.setProperty("--avatar-edge", palette.edge);
+      mascot.style.setProperty("--avatar-glow", palette.glow);
+      mascot.dataset.topic = topicId || "";
+    };
+
+    let avatarAngle = 0;
+    const turnAvatar = (direction) => {
+      if (!direction) {
+        return;
+      }
+      avatarAngle =
+        ((avatarAngle + direction * 90) % 360 + 360) % 360;
+      mascot.style.setProperty("--avatar-angle", `${avatarAngle}deg`);
+    };
+
     const setAccessory = (topicId) => {
-      const markup = ACCESSORIES[topicId] || "";
+      const markup = (ACCESSORIES[topicId] || "").replaceAll(
+        "#0a0b0e",
+        "url(#idx-avatar-ink)",
+      );
       accessory.innerHTML = markup;
       accessory.classList.remove("show");
       if (!markup) {
@@ -1846,17 +2004,26 @@
     const renderView = (view) => {
       switch (view.type) {
         case "greeting":
-          return { html: GREETING, accessory: null };
+          return { html: GREETING, accessory: null, avatar: null };
         case "pitch":
-          return { html: PITCH, accessory: null };
+          return { html: PITCH, accessory: null, avatar: null };
         case "topics":
-          return { html: topicMenuHtml(), accessory: null };
+          return {
+            html: topicMenuHtml(),
+            accessory: null,
+            avatar: null,
+          };
         case "topic":
-          return { html: topicHtml(view.topicId), accessory: view.topicId };
+          return {
+            html: topicHtml(view.topicId),
+            accessory: view.topicId,
+            avatar: view.topicId,
+          };
         case "subtopic":
           return {
             html: subtopicHtml(view.topicId, view.subtopicId),
             accessory: view.topicId,
+            avatar: view.topicId,
           };
         case "project": {
           const project =
@@ -1870,10 +2037,15 @@
               subtopic: view.subtopicId,
             }),
             accessory: undefined,
+            avatar: project.category,
           };
         }
         case "term":
-          return { html: termHtml(view), accessory: undefined };
+          return {
+            html: termHtml(view),
+            accessory: undefined,
+            avatar: undefined,
+          };
         default:
           return null;
       }
@@ -1890,6 +2062,9 @@
         } else {
           clearAccessory();
         }
+      }
+      if (rendered.avatar !== undefined) {
+        setAvatarTopic(rendered.avatar);
       }
       if (bubble.hidden) {
         showBubble(rendered.html);
@@ -1917,6 +2092,7 @@
           return;
         }
         viewStack.push(view);
+        turnAvatar(1);
       }
       renderAndShow(view, options.after);
     };
@@ -1926,6 +2102,7 @@
         return;
       }
       viewStack.pop();
+      turnAvatar(-1);
       renderAndShow(viewStack[viewStack.length - 1]);
     };
 

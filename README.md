@@ -35,8 +35,12 @@ generated pages. It adds an INDEX mascot in the bottom-right corner and
 shows a one-time session greeting unless the visitor arrived from another
 network site. The mascot wears a small SVG accessory for the selected topic and
 uses subtle eye expressions for blinking, looking around, thinking during view
-changes, and idle gestures. Topic buttons carry plain-language tooltips, and
-each topic page repeats its summary above the project list.
+changes, and idle gestures. Its diamond body shifts from neutral grey to the
+active category color, using the Livive category palette, with radial and linear
+depth gradients. Navigating into a path turns the body 90° clockwise; going back
+turns it 90° counter-clockwise, while the eyes and accessory stay fixed. Topic
+buttons carry plain-language tooltips, and each topic page repeats its summary
+above the project list.
 Project listings use Livive thumbnails and hover-play demo previews; opening a
 project autoplays its demo video. TLDR views use Live, GitHub, Livive, and GRAIL
 links. Technology chips in the TLDR view use `idx-glossary.json` for hover/focus
