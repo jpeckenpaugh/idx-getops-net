@@ -53,27 +53,27 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         },
         {
-          "label": "uvicorn",
-          "term": null
+          "label": "Uvicorn",
+          "term": "uvicorn"
         },
         {
           "label": "Pyodide",
-          "term": null
+          "term": "pyodide"
         },
         {
           "label": "WebLLM",
-          "term": null
+          "term": "webllm"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "TypeScript",
@@ -129,47 +129,47 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "TensorFlow",
-          "term": null
+          "term": "tensorflow"
         },
         {
           "label": "Keras",
-          "term": null
+          "term": "keras"
         },
         {
-          "label": "ai_edge_litert",
-          "term": null
+          "label": "LiteRT",
+          "term": "ai-edge-litert"
         },
         {
-          "label": "TFLite",
-          "term": null
+          "label": "TensorFlow Lite",
+          "term": "tflite"
         },
         {
           "label": "LiteRT.js",
-          "term": null
+          "term": "litert-js"
         },
         {
-          "label": "numpy",
-          "term": null
+          "label": "NumPy",
+          "term": "numpy"
         },
         {
           "label": "pronouncing",
-          "term": null
+          "term": "pronouncing"
         },
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
-          "label": "WASM",
-          "term": null
+          "label": "WebAssembly",
+          "term": "webassembly"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/ai_chat_distil_01.webp",
@@ -217,23 +217,23 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
-          "label": "pygame-ce",
-          "term": null
+          "label": "Pygame",
+          "term": "pygame"
         },
         {
           "label": "pygbag",
-          "term": null
+          "term": "pygbag"
         },
         {
           "label": "GitHub Pages",
-          "term": null
+          "term": "github-pages"
         },
         {
           "label": "GitHub Actions",
-          "term": null
+          "term": "github-actions"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/aom.webp",
@@ -280,39 +280,39 @@
       "tech": [
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "Emscripten",
-          "term": null
+          "term": "emscripten"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
           "label": "Shell",
-          "term": null
+          "term": "bash"
         },
         {
           "label": "Apertium",
-          "term": null
+          "term": "apertium"
         },
         {
           "label": "lttoolbox",
-          "term": null
+          "term": "lttoolbox"
         },
         {
           "label": "libxml2",
-          "term": null
+          "term": "libxml2"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/apertiasm-en-es.webp",
@@ -357,15 +357,15 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/app-livive-net.webp",
@@ -425,23 +425,23 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "C",
-          "term": null
+          "term": "c"
         },
         {
           "label": "ARM",
-          "term": null
+          "term": "arm"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/arm-rs-livive-net.webp",
@@ -494,11 +494,11 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/bym-livive-net.webp",
@@ -551,15 +551,15 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         },
         {
           "label": "SQLite",
@@ -567,11 +567,11 @@
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
-          "label": "Bootstrap 5",
-          "term": null
+          "label": "Bootstrap",
+          "term": "bootstrap"
         },
         {
           "label": "SQLite",
@@ -579,7 +579,7 @@
         },
         {
           "label": "Jupyter",
-          "term": null
+          "term": "jupyter"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/c3pa-explorer.webp",
@@ -628,23 +628,23 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "spaCy",
-          "term": null
+          "term": "spacy"
         },
         {
           "label": "BeautifulSoup4",
-          "term": null
+          "term": "beautifulsoup4"
         },
         {
-          "label": "Bash",
-          "term": null
+          "label": "Shell",
+          "term": "bash"
         },
         {
           "label": "CSV",
-          "term": null
+          "term": "csv"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/c3pa-sentence-label-parser.webp",
@@ -702,23 +702,23 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/cc-livive-net.webp",
@@ -770,20 +770,20 @@
       ],
       "tech": [
         {
-          "label": "python",
-          "term": null
+          "label": "Python",
+          "term": "python"
         },
         {
-          "label": "fastapi",
-          "term": null
+          "label": "FastAPI",
+          "term": "fastapi"
         },
         {
-          "label": "sqlalchemy",
-          "term": null
+          "label": "SQLAlchemy",
+          "term": "sqlalchemy"
         },
         {
-          "label": "pymupdf",
-          "term": null
+          "label": "PyMuPDF",
+          "term": "pymupdf"
         },
         {
           "label": "TypeScript",
@@ -798,8 +798,8 @@
           "term": "vite"
         },
         {
-          "label": "tailwindcss",
-          "term": null
+          "label": "Tailwind CSS",
+          "term": "tailwindcss"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/cde.webp",
@@ -841,23 +841,23 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "SQLite",
           "term": "sqlite"
         },
         {
-          "label": "CLI",
-          "term": null
+          "label": "Command-line interface",
+          "term": "cli"
         },
         {
           "label": "Quarto",
-          "term": null
+          "term": "quarto"
         },
         {
           "label": "Markdown",
-          "term": null
+          "term": "markdown"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/cde-book-workflow.webp",
@@ -907,31 +907,31 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "WebGPU",
-          "term": null
+          "term": "webgpu"
         },
         {
           "label": "WebLLM",
-          "term": null
+          "term": "webllm"
         },
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
-          "label": "Godot 4",
-          "term": null
+          "label": "Godot",
+          "term": "godot"
         },
         {
           "label": "Web Workers",
-          "term": null
+          "term": "web-workers"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/chk-livive-net.webp",
@@ -986,24 +986,24 @@
       ],
       "tech": [
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "WebLLM",
-          "term": null
+          "term": "webllm"
         },
         {
           "label": "WebGPU",
-          "term": null
+          "term": "webgpu"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/chs-livive-net.webp",
@@ -1056,31 +1056,31 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "Chatterbox TTS",
-          "term": null
+          "term": "chatterbox-tts"
         },
         {
           "label": "PyTorch",
-          "term": null
+          "term": "pytorch"
         },
         {
-          "label": "MPS/Metal",
-          "term": null
+          "label": "Metal / MPS",
+          "term": "mps-metal"
         },
         {
-          "label": "ffmpeg",
-          "term": null
+          "label": "FFmpeg",
+          "term": "ffmpeg"
         },
         {
           "label": "GitHub Pages",
-          "term": null
+          "term": "github-pages"
         },
         {
-          "label": "HTML/CSS",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/chtbx-livive-net.webp",
@@ -1136,24 +1136,24 @@
       ],
       "tech": [
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "ES Modules",
-          "term": null
+          "term": "es-modules"
         },
         {
-          "label": "Canvas 2D",
-          "term": null
+          "label": "HTML5 Canvas",
+          "term": "canvas"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/ckpe-livive-net.webp",
@@ -1203,23 +1203,23 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "YAML",
-          "term": null
+          "term": "yaml"
         },
         {
           "label": "Markdown",
-          "term": null
+          "term": "markdown"
         },
         {
           "label": "PDF",
-          "term": null
+          "term": "pdf"
         },
         {
           "label": "OpenCode",
-          "term": null
+          "term": "opencode"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/cm-livive-net.webp",
@@ -1274,19 +1274,19 @@
       "tech": [
         {
           "label": "fpdf2",
-          "term": null
+          "term": "fpdf2"
         },
         {
           "label": "SQLAlchemy",
-          "term": null
+          "term": "sqlalchemy"
         },
         {
           "label": "aiosqlite",
-          "term": null
+          "term": "aiosqlite"
         },
         {
           "label": "Alembic",
-          "term": null
+          "term": "alembic"
         },
         {
           "label": "Docker",
@@ -1298,23 +1298,23 @@
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
-          "label": "fastapi-users",
-          "term": null
+          "label": "FastAPI Users",
+          "term": "fastapi-users"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Bootstrap",
-          "term": null
+          "term": "bootstrap"
         },
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/company-hub.webp",
@@ -1464,15 +1464,15 @@
       "tech": [
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         }
       ],
       "thumb": null,
@@ -1524,11 +1524,11 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "Kokoro TTS",
-          "term": null
+          "term": "kokoro-tts"
         },
         {
           "label": "Docker",
@@ -1536,23 +1536,23 @@
         },
         {
           "label": "GitHub Actions",
-          "term": null
+          "term": "github-actions"
         },
         {
-          "label": "ffmpeg",
-          "term": null
+          "label": "FFmpeg",
+          "term": "ffmpeg"
         },
         {
           "label": "Opus/WebM",
-          "term": null
+          "term": "opus-webm"
         },
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/dgen-livive-net.webp",
@@ -1603,11 +1603,11 @@
         },
         {
           "label": "Docker Compose",
-          "term": null
+          "term": "docker-compose"
         },
         {
-          "label": "Python 3.12",
-          "term": null
+          "label": "Python",
+          "term": "python"
         },
         {
           "label": "SQLite",
@@ -1615,19 +1615,19 @@
         },
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         },
         {
           "label": "SQLAlchemy",
-          "term": null
+          "term": "sqlalchemy"
         },
         {
           "label": "Pydantic",
-          "term": null
+          "term": "pydantic"
         },
         {
           "label": "psutil",
-          "term": null
+          "term": "psutil"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/docker-sql-lessons.webp",
@@ -1687,19 +1687,19 @@
         },
         {
           "label": "Tailwind CSS",
-          "term": null
+          "term": "tailwindcss"
         },
         {
           "label": "Leaflet",
-          "term": null
+          "term": "leaflet"
         },
         {
           "label": "React-Leaflet",
-          "term": null
+          "term": "react-leaflet"
         },
         {
           "label": "OpenStreetMap",
-          "term": null
+          "term": "openstreetmap"
         },
         {
           "label": "Node.js",
@@ -1711,11 +1711,11 @@
         },
         {
           "label": "Socket.io",
-          "term": null
+          "term": "socketio"
         },
         {
           "label": "npm workspaces",
-          "term": null
+          "term": "npm-workspaces"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/driver-hub-prototype.webp",
@@ -1766,15 +1766,15 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         },
         {
           "label": "SQLAlchemy",
-          "term": null
+          "term": "sqlalchemy"
         },
         {
           "label": "SQLite",
@@ -1782,15 +1782,15 @@
         },
         {
           "label": "Jinja2",
-          "term": null
+          "term": "jinja2"
         },
         {
           "label": "Bootstrap",
-          "term": null
+          "term": "bootstrap"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "SQLite",
@@ -1798,7 +1798,7 @@
         },
         {
           "label": "Uvicorn",
-          "term": null
+          "term": "uvicorn"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/executive-assistant.webp",
@@ -1848,35 +1848,35 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         },
         {
-          "label": "uvicorn",
-          "term": null
+          "label": "Uvicorn",
+          "term": "uvicorn"
         },
         {
           "label": "SQLAlchemy",
-          "term": null
+          "term": "sqlalchemy"
         },
         {
           "label": "SQLite",
           "term": "sqlite"
         },
         {
-          "label": "pydantic",
-          "term": null
+          "label": "Pydantic",
+          "term": "pydantic"
         },
         {
           "label": "pytest",
           "term": "pytest"
         },
         {
-          "label": "httpx",
-          "term": null
+          "label": "HTTPX",
+          "term": "httpx"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/fast-ttt.webp",
@@ -1938,27 +1938,27 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "ONNX Runtime Web",
-          "term": null
+          "term": "onnx-runtime-web"
         },
         {
           "label": "WebGPU",
-          "term": null
+          "term": "webgpu"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/fourcast-livive-net.webp",
@@ -2008,15 +2008,15 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "HTML5 Canvas",
-          "term": null
+          "term": "canvas"
         },
         {
           "label": "ES Modules",
-          "term": null
+          "term": "es-modules"
         },
         {
           "label": "Docker",
@@ -2082,7 +2082,7 @@
         },
         {
           "label": "Three.js",
-          "term": null
+          "term": "threejs"
         },
         {
           "label": "TypeScript",
@@ -2102,19 +2102,19 @@
         },
         {
           "label": "Google Gemini API",
-          "term": null
+          "term": "gemini-api"
         },
         {
-          "label": "@google/genai",
-          "term": null
+          "label": "Google Gen AI SDK",
+          "term": "google-genai"
         },
         {
-          "label": "kokoro-js",
-          "term": null
+          "label": "Kokoro TTS",
+          "term": "kokoro-tts"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/gemini-chess.webp",
@@ -2161,15 +2161,15 @@
       "tech": [
         {
           "label": "Markdown",
-          "term": null
+          "term": "markdown"
         },
         {
           "label": "Google Gemini CLI",
-          "term": null
+          "term": "gemini-cli"
         },
         {
           "label": "Git",
-          "term": null
+          "term": "git"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/gemini_bootstrap.webp",
@@ -2217,20 +2217,20 @@
       ],
       "tech": [
         {
-          "label": "Godot 4.7",
-          "term": null
+          "label": "Godot",
+          "term": "godot"
         },
         {
           "label": "GDScript",
-          "term": null
+          "term": "gdscript"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "WebGL",
-          "term": null
+          "term": "webgl"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/gm-livive-net.webp",
@@ -2285,7 +2285,7 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "SQLite",
@@ -2293,15 +2293,15 @@
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Three.js",
-          "term": null
+          "term": "threejs"
         },
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/grail-livive-net.webp",
@@ -2353,15 +2353,15 @@
       "tech": [
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         },
         {
           "label": "Uvicorn",
-          "term": null
+          "term": "uvicorn"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "SQLite",
@@ -2369,19 +2369,19 @@
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Bootstrap",
-          "term": null
+          "term": "bootstrap"
         },
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/hebrew-language-tutor.webp",
@@ -2427,15 +2427,15 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "Canvas",
-          "term": null
+          "label": "HTML5 Canvas",
+          "term": "canvas"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/herons-fountain.webp",
@@ -2489,24 +2489,24 @@
       ],
       "tech": [
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "JSON",
-          "term": null
+          "term": "json"
         },
         {
-          "label": "Browser Speech Synthesis",
-          "term": null
+          "label": "Web Speech API",
+          "term": "web-speech"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/kor-livive-net.webp",
@@ -2556,32 +2556,32 @@
       ],
       "tech": [
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
-          "label": "Bootstrap 5",
-          "term": null
+          "label": "Bootstrap",
+          "term": "bootstrap"
         },
         {
           "label": "Chart.js",
-          "term": null
+          "term": "chartjs"
         },
         {
           "label": "SheetJS",
-          "term": null
+          "term": "sheetjs"
         },
         {
           "label": "localStorage",
-          "term": null
+          "term": "localstorage"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/kpi-livive-net.webp",
@@ -2633,15 +2633,15 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
-          "label": "Jupyter Notebook",
-          "term": null
+          "label": "Jupyter",
+          "term": "jupyter"
         },
         {
-          "label": "Colab",
-          "term": null
+          "label": "Google Colab",
+          "term": "colab"
         },
         {
           "label": "SQLite",
@@ -2649,15 +2649,15 @@
         },
         {
           "label": "SHA-256",
-          "term": null
+          "term": "sha-256"
         },
         {
           "label": "GitHub Pages",
-          "term": null
+          "term": "github-pages"
         },
         {
-          "label": "ffmpeg",
-          "term": null
+          "label": "FFmpeg",
+          "term": "ffmpeg"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/lexd-livive-net.webp",
@@ -2704,19 +2704,19 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "ZIP",
-          "term": null
+          "term": "zip"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/ll-pact-livive-net.webp",
@@ -2764,7 +2764,7 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "SQLite",
@@ -2772,7 +2772,7 @@
         },
         {
           "label": "ZIP",
-          "term": null
+          "term": "zip"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/ll-padr-livive-net.webp",
@@ -2820,23 +2820,23 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/llw-livive-net.webp",
@@ -2894,15 +2894,15 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "SQLite",
@@ -2964,15 +2964,15 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/lodolite-livive-net.webp",
@@ -3022,7 +3022,7 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "TypeScript",
@@ -3030,7 +3030,7 @@
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Vite",
@@ -3038,27 +3038,27 @@
         },
         {
           "label": "HTML5 Canvas",
-          "term": null
+          "term": "canvas"
         },
         {
           "label": "Web Workers",
-          "term": null
+          "term": "web-workers"
         },
         {
           "label": "IndexedDB",
-          "term": null
+          "term": "indexeddb"
         },
         {
           "label": "Web Audio API",
-          "term": null
+          "term": "web-audio"
         },
         {
           "label": "ES Modules",
-          "term": null
+          "term": "es-modules"
         },
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         },
         {
           "label": "SQLite",
@@ -3066,11 +3066,11 @@
         },
         {
           "label": "Pyodide",
-          "term": null
+          "term": "pyodide"
         },
         {
           "label": "Vitest",
-          "term": null
+          "term": "vitest"
         },
         {
           "label": "pytest",
@@ -3122,31 +3122,31 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "Pyodide",
-          "term": null
+          "term": "pyodide"
         },
         {
           "label": "xterm.js",
-          "term": null
+          "term": "xtermjs"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Web Audio API",
-          "term": null
+          "term": "web-audio"
         },
         {
           "label": "IndexedDB",
-          "term": null
+          "term": "indexeddb"
         },
         {
           "label": "JSON",
-          "term": null
+          "term": "json"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/lokarta-classic.webp",
@@ -3188,27 +3188,27 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "Chatterbox TTS",
-          "term": null
+          "term": "chatterbox-tts"
         },
         {
           "label": "FFmpeg",
-          "term": null
+          "term": "ffmpeg"
         },
         {
           "label": "Makefile",
-          "term": null
+          "term": "makefile"
         },
         {
           "label": "Markdown",
-          "term": null
+          "term": "markdown"
         },
         {
           "label": "JSON",
-          "term": null
+          "term": "json"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/loombench-livive-net.webp",
@@ -3260,23 +3260,23 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "HTML5 Canvas",
-          "term": null
+          "term": "canvas"
         },
         {
           "label": "Web Audio API",
-          "term": null
+          "term": "web-audio"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/lumentera.webp",
@@ -3329,31 +3329,31 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
           "label": "ONNX Runtime Web",
-          "term": null
+          "term": "onnx-runtime-web"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "PyTorch",
-          "term": null
+          "term": "pytorch"
         },
         {
           "label": "Stable-Baselines3",
-          "term": null
+          "term": "stable-baselines3"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/mines-livive-net.webp",
@@ -3414,19 +3414,19 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/mines-sm.webp",
@@ -3483,36 +3483,36 @@
       ],
       "tech": [
         {
-          "label": "Python 3.12",
-          "term": null
+          "label": "Python",
+          "term": "python"
         },
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         },
         {
           "label": "MLflow",
-          "term": null
+          "term": "mlflow"
         },
         {
           "label": "PostgreSQL",
-          "term": null
+          "term": "postgresql"
         },
         {
           "label": "scikit-learn",
-          "term": null
+          "term": "scikit-learn"
         },
         {
           "label": "Docker Compose",
-          "term": null
+          "term": "docker-compose"
         },
         {
           "label": "Prometheus",
-          "term": null
+          "term": "prometheus"
         },
         {
           "label": "SQLAlchemy",
-          "term": null
+          "term": "sqlalchemy"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/mo-lab-livive-net.webp",
@@ -3568,11 +3568,11 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
-          "label": "hatchling",
-          "term": null
+          "label": "Hatchling",
+          "term": "hatchling"
         },
         {
           "label": "pytest",
@@ -3624,19 +3624,19 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
-          "label": "Canvas",
-          "term": null
+          "label": "HTML5 Canvas",
+          "term": "canvas"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/oblique-livive-net.webp",
@@ -3701,27 +3701,27 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Web Workers",
-          "term": null
+          "term": "web-workers"
         },
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/ocr-livive-net.webp",
@@ -3767,19 +3767,19 @@
       "tech": [
         {
           "label": "Markdown",
-          "term": null
+          "term": "markdown"
         },
         {
           "label": "OpenCode",
-          "term": null
+          "term": "opencode"
         },
         {
           "label": "DeepSeek V4 Flash",
-          "term": null
+          "term": "deepseek-v4-flash"
         },
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         },
         {
           "label": "SQLite",
@@ -3787,7 +3787,7 @@
         },
         {
           "label": "Bootstrap",
-          "term": null
+          "term": "bootstrap"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/open-code-workflows.webp",
@@ -3840,39 +3840,39 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "WebRTC",
-          "term": null
+          "term": "webrtc"
         },
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
           "label": "Web Workers",
-          "term": null
+          "term": "web-workers"
         },
         {
-          "label": "SQLite (sql.js/WASM)",
-          "term": null
+          "label": "SQLite",
+          "term": "sqlite"
         },
         {
           "label": "jsQR",
-          "term": null
+          "term": "jsqr"
         },
         {
           "label": "qrcode-generator",
-          "term": null
+          "term": "qrcode-generator"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/p2p-ttt.webp",
@@ -3929,28 +3929,28 @@
       ],
       "tech": [
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "ES Modules",
-          "term": null
+          "term": "es-modules"
         },
         {
-          "label": "Canvas 2D",
-          "term": null
+          "label": "HTML5 Canvas",
+          "term": "canvas"
         },
         {
           "label": "DiceBear",
-          "term": null
+          "term": "dicebear"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/pp-livive-net.webp",
@@ -3999,15 +3999,15 @@
       "tech": [
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         }
       ],
       "thumb": null,
@@ -4049,7 +4049,7 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/python_classes.webp",
@@ -4100,20 +4100,20 @@
       ],
       "tech": [
         {
-          "label": "python",
-          "term": null
+          "label": "Python",
+          "term": "python"
         },
         {
-          "label": "fastapi",
-          "term": null
+          "label": "FastAPI",
+          "term": "fastapi"
         },
         {
-          "label": "uvicorn",
-          "term": null
+          "label": "Uvicorn",
+          "term": "uvicorn"
         },
         {
-          "label": "postgresql",
-          "term": null
+          "label": "PostgreSQL",
+          "term": "postgresql"
         },
         {
           "label": "Docker",
@@ -4121,15 +4121,15 @@
         },
         {
           "label": "scikit-learn",
-          "term": null
+          "term": "scikit-learn"
         },
         {
-          "label": "sentence-transformers",
-          "term": null
+          "label": "Sentence Transformers",
+          "term": "sentence-transformers"
         },
         {
-          "label": "jupyter",
-          "term": null
+          "label": "Jupyter",
+          "term": "jupyter"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/qsbc.webp",
@@ -4174,27 +4174,27 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "WeasyPrint",
-          "term": null
+          "term": "weasyprint"
         },
         {
           "label": "mistune",
-          "term": null
+          "term": "mistune"
         },
         {
           "label": "PyYAML",
-          "term": null
+          "term": "pyyaml"
         },
         {
           "label": "pypdf",
-          "term": null
+          "term": "pypdf"
         },
         {
           "label": "Pillow",
-          "term": null
+          "term": "pillow"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/rag-data-synthesizer.webp",
@@ -4263,23 +4263,23 @@
         },
         {
           "label": "Tailwind CSS",
-          "term": null
+          "term": "tailwindcss"
         },
         {
           "label": "Transformers.js",
-          "term": null
+          "term": "transformersjs"
         },
         {
           "label": "WebLLM",
-          "term": null
+          "term": "webllm"
         },
         {
           "label": "PDF.js",
-          "term": null
+          "term": "pdfjs"
         },
         {
           "label": "WebGPU",
-          "term": null
+          "term": "webgpu"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/rag-poc.webp",
@@ -4332,31 +4332,31 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
-        },
-        {
-          "label": "AudioWorklet",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "Web Audio API",
-          "term": null
+          "term": "web-audio"
+        },
+        {
+          "label": "Web Audio API",
+          "term": "web-audio"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/rasp-livive-net.webp",
@@ -4407,11 +4407,11 @@
       "tech": [
         {
           "label": "Markdown",
-          "term": null
+          "term": "markdown"
         },
         {
           "label": "Git",
-          "term": null
+          "term": "git"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/reflections.webp",
@@ -4468,32 +4468,32 @@
       ],
       "tech": [
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "ES Modules",
-          "term": null
+          "term": "es-modules"
         },
         {
-          "label": "Canvas 2D",
-          "term": null
+          "label": "HTML5 Canvas",
+          "term": "canvas"
         },
         {
           "label": "JSON",
-          "term": null
+          "term": "json"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/rigd-livive-net.webp",
@@ -4544,19 +4544,19 @@
       "tech": [
         {
           "label": "HTML5 Canvas",
-          "term": null
+          "term": "canvas"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "localStorage",
-          "term": null
+          "term": "localstorage"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/rj-livive-net.webp",
@@ -4608,47 +4608,47 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "Pyodide",
-          "term": null
+          "term": "pyodide"
         },
         {
           "label": "ONNX Runtime Web",
-          "term": null
+          "term": "onnx-runtime-web"
         },
         {
           "label": "Stable-Baselines3",
-          "term": null
+          "term": "stable-baselines3"
         },
         {
           "label": "PyTorch",
-          "term": null
+          "term": "pytorch"
         },
         {
           "label": "NumPy",
-          "term": null
+          "term": "numpy"
         },
         {
           "label": "Pygame",
-          "term": null
+          "term": "pygame"
         },
         {
           "label": "PyPyBox2D",
-          "term": null
+          "term": "pybox2d"
         },
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/rl-livive-net.webp",
@@ -4694,23 +4694,23 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "Lua",
-          "term": null
+          "term": "lua"
         },
         {
           "label": "JSON",
-          "term": null
+          "term": "json"
         },
         {
           "label": "Shell",
-          "term": null
+          "term": "bash"
         },
         {
           "label": "Git",
-          "term": null
+          "term": "git"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/roblox-api-database.webp",
@@ -4763,23 +4763,23 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         },
         {
           "label": "SQLite",
           "term": "sqlite"
         },
         {
-          "label": "Bootstrap 5",
-          "term": null
+          "label": "Bootstrap",
+          "term": "bootstrap"
         },
         {
           "label": "SQLite",
@@ -4787,11 +4787,11 @@
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
-          "label": "HTML/CSS",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/robot-motion-studio.webp",
@@ -4850,7 +4850,7 @@
         },
         {
           "label": "Three.js",
-          "term": null
+          "term": "threejs"
         },
         {
           "label": "Vite",
@@ -4858,19 +4858,19 @@
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "Kivy",
-          "term": null
+          "term": "kivy"
         },
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/seekdepth-game.webp",
@@ -4914,16 +4914,16 @@
       ],
       "tech": [
         {
-          "label": "github-pages",
-          "term": null
+          "label": "GitHub Pages",
+          "term": "github-pages"
         },
         {
-          "label": "markdown",
-          "term": null
+          "label": "Markdown",
+          "term": "markdown"
         },
         {
-          "label": "cname",
-          "term": null
+          "label": "CNAME",
+          "term": "cname"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/seekdepth.org.webp",
@@ -4975,28 +4975,28 @@
       ],
       "tech": [
         {
-          "label": "python",
-          "term": null
+          "label": "Python",
+          "term": "python"
         },
         {
           "label": "SQLite",
           "term": "sqlite"
         },
         {
-          "label": "fastapi",
-          "term": null
+          "label": "FastAPI",
+          "term": "fastapi"
         },
         {
-          "label": "jinja2",
-          "term": null
+          "label": "Jinja2",
+          "term": "jinja2"
         },
         {
           "label": "TypeScript",
           "term": "typescript"
         },
         {
-          "label": "bash",
-          "term": null
+          "label": "Shell",
+          "term": "bash"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/sm3.webp",
@@ -5048,23 +5048,23 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
-          "label": "jsonschema",
-          "term": null
+          "label": "JSON Schema",
+          "term": "jsonschema"
         },
         {
           "label": "ReportLab",
-          "term": null
+          "term": "reportlab"
         },
         {
           "label": "Pillow",
-          "term": null
+          "term": "pillow"
         },
         {
-          "label": "HTML/CSS",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/snap-cite-livive-net.webp",
@@ -5117,15 +5117,15 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "Snowflake",
-          "term": null
+          "term": "snowflake"
         },
         {
           "label": "SQL",
-          "term": null
+          "term": "sql"
         },
         {
           "label": "SQLite",
@@ -5133,23 +5133,23 @@
         },
         {
           "label": "Faker",
-          "term": null
+          "term": "faker"
         },
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
           "label": "GitHub Pages",
-          "term": null
+          "term": "github-pages"
         },
         {
           "label": "GitHub Actions",
-          "term": null
+          "term": "github-actions"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/snow-compliance-demo.webp",
@@ -5199,31 +5199,31 @@
       "tech": [
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "Snowflake",
-          "term": null
+          "term": "snowflake"
         },
         {
           "label": "Streamlit",
-          "term": null
+          "term": "streamlit"
         },
         {
           "label": "SQL",
-          "term": null
+          "term": "sql"
         },
         {
           "label": "NDJSON",
-          "term": null
+          "term": "ndjson"
         },
         {
           "label": "GitHub Pages",
-          "term": null
+          "term": "github-pages"
         },
         {
           "label": "GitHub Actions",
-          "term": null
+          "term": "github-actions"
         },
         {
           "label": "Docker",
@@ -5277,27 +5277,27 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
           "label": "Three.js",
-          "term": null
+          "term": "threejs"
         },
         {
           "label": "WebGL",
-          "term": null
+          "term": "webgl"
         },
         {
-          "label": "Canvas",
-          "term": null
+          "label": "HTML5 Canvas",
+          "term": "canvas"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/sprites-livive-net.webp",
@@ -5345,19 +5345,19 @@
       "tech": [
         {
           "label": "Markdown",
-          "term": null
+          "term": "markdown"
         },
         {
           "label": "JSON",
-          "term": null
+          "term": "json"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "Git",
-          "term": null
+          "term": "git"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/tbb-livive-net.webp",
@@ -5410,20 +5410,20 @@
       ],
       "tech": [
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "GitHub Pages",
-          "term": null
+          "term": "github-pages"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/tc-livive-org.webp",
@@ -5470,27 +5470,27 @@
       "tech": [
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "JSON",
-          "term": null
+          "term": "json"
         },
         {
           "label": "Pico.css",
-          "term": null
+          "term": "pico-css"
         },
         {
           "label": "GitHub Pages",
-          "term": null
+          "term": "github-pages"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/tech-livive-net.webp",
@@ -5552,15 +5552,15 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         }
       ],
       "thumb": null,
@@ -5614,7 +5614,7 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "React",
@@ -5626,19 +5626,19 @@
         },
         {
           "label": "Bootstrap",
-          "term": null
+          "term": "bootstrap"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         },
         {
           "label": "SQLAlchemy",
-          "term": null
+          "term": "sqlalchemy"
         },
         {
           "label": "SQLite",
@@ -5646,11 +5646,11 @@
         },
         {
           "label": "IndexedDB",
-          "term": null
+          "term": "indexeddb"
         },
         {
-          "label": "Web Audio",
-          "term": null
+          "label": "Web Audio API",
+          "term": "web-audio"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/threat-sweep.webp",
@@ -5706,19 +5706,19 @@
       "tech": [
         {
           "label": "Turbo C",
-          "term": null
+          "term": "turbo-c"
         },
         {
           "label": "DOS",
-          "term": null
+          "term": "dos"
         },
         {
           "label": "PyTorch",
-          "term": null
+          "term": "pytorch"
         },
         {
           "label": "v86",
-          "term": null
+          "term": "v86"
         }
       ],
       "thumb": null,
@@ -5774,19 +5774,19 @@
       "tech": [
         {
           "label": "Markdown",
-          "term": null
+          "term": "markdown"
         },
         {
           "label": "GitHub Pages",
-          "term": null
+          "term": "github-pages"
         },
         {
           "label": "PDF",
-          "term": null
+          "term": "pdf"
         },
         {
-          "label": "MCP",
-          "term": null
+          "label": "Model Context Protocol",
+          "term": "mcp"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/tool-ops-livive-net.webp",
@@ -5847,27 +5847,27 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "ONNX",
-          "term": null
+          "term": "onnx"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/trot-livive-net.webp",
@@ -5918,27 +5918,27 @@
       "tech": [
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "Shell",
-          "term": null
+          "term": "bash"
         },
         {
           "label": "JSONL",
-          "term": null
+          "term": "jsonl"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/umpire-livive-net.webp",
@@ -5985,27 +5985,27 @@
       "tech": [
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Web Speech API",
-          "term": null
+          "term": "web-speech"
         },
         {
           "label": "localStorage",
-          "term": null
+          "term": "localstorage"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/vibe-hindi-language-tutor.webp",
@@ -6053,19 +6053,19 @@
       "tech": [
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/vibe-tic-tac-toe.webp",
@@ -6122,15 +6122,15 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "Python",
-          "term": null
+          "term": "python"
         },
         {
           "label": "FastAPI",
-          "term": null
+          "term": "fastapi"
         },
         {
           "label": "SQLite",
@@ -6142,27 +6142,27 @@
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
-          "label": "kokoro-js",
-          "term": null
+          "label": "Kokoro TTS",
+          "term": "kokoro-tts"
         },
         {
           "label": "OPFS",
-          "term": null
+          "term": "opfs"
         },
         {
           "label": "WebGPU",
-          "term": null
+          "term": "webgpu"
         },
         {
-          "label": "Bootstrap 5",
-          "term": null
+          "label": "Bootstrap",
+          "term": "bootstrap"
         },
         {
-          "label": "HTML/CSS",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/vid-factory.webp",
@@ -6212,15 +6212,15 @@
       "tech": [
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "HTML5 Canvas",
-          "term": null
+          "term": "canvas"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         }
       ],
       "thumb": null,
@@ -6286,27 +6286,27 @@
       "tech": [
         {
           "label": "C",
-          "term": null
+          "term": "c"
         },
         {
           "label": "Rust",
-          "term": null
+          "term": "rust"
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "Emscripten",
-          "term": null
+          "term": "emscripten"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
           "label": "HTML5 Canvas",
-          "term": null
+          "term": "canvas"
         },
         {
           "label": "Docker",
@@ -6366,27 +6366,27 @@
       "tech": [
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         },
         {
-          "label": "HTML5",
-          "term": null
+          "label": "HTML",
+          "term": "html"
         },
         {
-          "label": "CSS3",
-          "term": null
+          "label": "CSS",
+          "term": "css"
         },
         {
           "label": "GitHub Pages",
-          "term": null
+          "term": "github-pages"
         },
         {
-          "label": "WASM Runtimes",
-          "term": null
+          "label": "WebAssembly",
+          "term": "webassembly"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/wasm-livive-net.webp",
@@ -6435,15 +6435,15 @@
       "tech": [
         {
           "label": "HTML",
-          "term": null
+          "term": "html"
         },
         {
           "label": "CSS",
-          "term": null
+          "term": "css"
         },
         {
           "label": "JavaScript",
-          "term": null
+          "term": "javascript"
         }
       ],
       "thumb": null,
@@ -6508,7 +6508,7 @@
         },
         {
           "label": "Preact",
-          "term": null
+          "term": "preact"
         },
         {
           "label": "Vite",
@@ -6516,15 +6516,15 @@
         },
         {
           "label": "WebAssembly",
-          "term": null
+          "term": "webassembly"
         },
         {
           "label": "Supertonic TTS",
-          "term": null
+          "term": "supertonic-tts"
         },
         {
           "label": "OPUS-MT",
-          "term": null
+          "term": "opus-mt"
         }
       ],
       "thumb": "https://www.livive.net/thumbnails/yds-livive-net.webp",
@@ -6543,21 +6543,287 @@
     "liviveLiveCount": 70
   },
   "termCounts": {
+    "ai-edge-litert": 1,
+    "aiosqlite": 1,
+    "alembic": 1,
+    "apertium": 1,
+    "arm": 1,
+    "bash": 5,
+    "beautifulsoup4": 1,
     "better-sqlite3": 1,
+    "bootstrap": 9,
+    "c": 2,
+    "canvas": 12,
+    "chartjs": 1,
+    "chatterbox-tts": 2,
+    "cli": 26,
+    "cname": 1,
+    "colab": 1,
+    "css": 31,
+    "csv": 1,
+    "deepseek-v4-flash": 1,
+    "dicebear": 1,
     "docker": 9,
+    "docker-compose": 2,
+    "dos": 1,
+    "emscripten": 2,
+    "es-modules": 5,
     "express": 3,
+    "faker": 1,
+    "fastapi": 16,
+    "fastapi-users": 1,
+    "ffmpeg": 4,
+    "fpdf2": 1,
+    "gdscript": 1,
+    "gemini-api": 1,
+    "gemini-cli": 1,
+    "git": 5,
+    "github-actions": 4,
+    "github-pages": 10,
+    "godot": 3,
+    "google-genai": 1,
+    "hatchling": 1,
+    "html": 39,
+    "httpx": 1,
+    "indexeddb": 3,
+    "javascript": 66,
+    "jinja2": 2,
+    "json": 7,
+    "jsonl": 1,
+    "jsonschema": 1,
+    "jsqr": 1,
+    "jupyter": 3,
+    "keras": 1,
+    "kivy": 1,
+    "kokoro-tts": 3,
+    "leaflet": 1,
+    "libxml2": 1,
+    "litert-js": 1,
+    "localstorage": 3,
+    "lttoolbox": 1,
+    "lua": 1,
+    "makefile": 1,
+    "markdown": 9,
+    "mcp": 2,
+    "mistune": 1,
+    "mlflow": 1,
+    "mps-metal": 1,
+    "ndjson": 1,
     "nginx": 2,
     "nodejs": 3,
+    "npm-workspaces": 1,
+    "numpy": 2,
+    "onnx": 9,
+    "onnx-runtime-web": 3,
+    "opencode": 2,
+    "openstreetmap": 1,
+    "opfs": 1,
+    "opus-mt": 1,
+    "opus-webm": 1,
+    "pdf": 2,
+    "pdfjs": 1,
+    "pico-css": 1,
+    "pillow": 2,
     "playwright": 1,
+    "postgresql": 2,
+    "preact": 1,
+    "prometheus": 1,
+    "pronouncing": 1,
+    "psutil": 1,
+    "pybox2d": 1,
+    "pydantic": 2,
+    "pygame": 2,
+    "pygbag": 1,
+    "pymupdf": 1,
+    "pyodide": 7,
+    "pypdf": 1,
     "pytest": 5,
+    "python": 60,
+    "pytorch": 4,
+    "pyyaml": 1,
+    "qrcode-generator": 1,
+    "quarto": 1,
     "react": 6,
+    "react-leaflet": 1,
+    "reportlab": 1,
+    "rust": 18,
+    "scikit-learn": 2,
+    "sentence-transformers": 1,
+    "sha-256": 1,
+    "sheetjs": 1,
+    "snowflake": 2,
+    "socketio": 1,
+    "spacy": 1,
+    "sql": 2,
+    "sqlalchemy": 7,
     "sqlite": 27,
+    "stable-baselines3": 2,
+    "streamlit": 1,
+    "supertonic-tts": 1,
+    "tailwindcss": 3,
+    "tensorflow": 1,
+    "tflite": 1,
+    "threejs": 4,
+    "transformersjs": 1,
+    "turbo-c": 1,
     "typescript": 14,
-    "vite": 9
+    "uvicorn": 5,
+    "v86": 1,
+    "vite": 9,
+    "vitest": 1,
+    "weasyprint": 1,
+    "web-audio": 5,
+    "web-speech": 2,
+    "web-workers": 4,
+    "webassembly": 37,
+    "webgl": 2,
+    "webgpu": 7,
+    "webllm": 6,
+    "webrtc": 1,
+    "xtermjs": 1,
+    "yaml": 1,
+    "zip": 2
   },
   "termIndex": {
+    "ai-edge-litert": [
+      "ai_chat_distil_01"
+    ],
+    "aiosqlite": [
+      "company-hub"
+    ],
+    "alembic": [
+      "company-hub"
+    ],
+    "apertium": [
+      "apertiasm-en-es"
+    ],
+    "arm": [
+      "arm-rs-livive-net"
+    ],
+    "bash": [
+      "apertiasm-en-es",
+      "c3pa-sentence-label-parser",
+      "roblox-api-database",
+      "sm3",
+      "umpire-livive-net"
+    ],
+    "beautifulsoup4": [
+      "c3pa-sentence-label-parser"
+    ],
     "better-sqlite3": [
       "cp-livive-net"
+    ],
+    "bootstrap": [
+      "c3pa-explorer",
+      "company-hub",
+      "hebrew-language-tutor",
+      "executive-assistant",
+      "kpi-livive-net",
+      "open-code-workflows",
+      "robot-motion-studio",
+      "threat-sweep",
+      "vid-factory"
+    ],
+    "c": [
+      "arm-rs-livive-net",
+      "wasm-fb-livive-net"
+    ],
+    "canvas": [
+      "ckpe-livive-net",
+      "game-pending",
+      "herons-fountain",
+      "lokarta",
+      "lumentera",
+      "oblique-livive-net",
+      "pp-livive-net",
+      "rigd-livive-net",
+      "rj-livive-net",
+      "sprites-livive-net",
+      "wasm-fb-livive-net",
+      "vt-livive-net"
+    ],
+    "chartjs": [
+      "kpi-livive-net"
+    ],
+    "chatterbox-tts": [
+      "chtbx-livive-net",
+      "loombench-livive-net"
+    ],
+    "cli": [
+      "arm-rs-livive-net",
+      "c3pa-sentence-label-parser",
+      "cde-book-workflow",
+      "ai_chat_distil_01",
+      "cc-livive-net",
+      "cde",
+      "docker-sql-lessons",
+      "EuchreGame",
+      "fast-ttt",
+      "gemini_bootstrap",
+      "grail-livive-net",
+      "ll-padr-livive-net",
+      "lodalite-sql-livive-net",
+      "lokarta",
+      "mines-sm",
+      "mo-lab-livive-net",
+      "nexttext",
+      "ocr-livive-net",
+      "qsbc",
+      "reflections",
+      "roblox-api-database",
+      "sm3",
+      "wasm-fb-livive-net",
+      "threat-sweep",
+      "tool-ops-livive-net",
+      "umpire-livive-net"
+    ],
+    "cname": [
+      "seekdepth.org"
+    ],
+    "colab": [
+      "lexd-livive-net"
+    ],
+    "css": [
+      "cupcake-livive-net",
+      "apertiasm-en-es",
+      "ckpe-livive-net",
+      "chk-livive-net",
+      "chs-livive-net",
+      "cc-livive-net",
+      "hebrew-language-tutor",
+      "vibe-hindi-language-tutor",
+      "kor-livive-net",
+      "kpi-livive-net",
+      "llw-livive-net",
+      "rl-livive-net",
+      "mines-livive-net",
+      "oblique-livive-net",
+      "ocr-livive-net",
+      "p2p-ttt",
+      "pp-livive-net",
+      "pri-livive-net",
+      "rasp-livive-net",
+      "rigd-livive-net",
+      "rj-livive-net",
+      "seekdepth-game",
+      "snow-compliance-demo",
+      "sprites-livive-net",
+      "tech-livive-net",
+      "tc-livive-org",
+      "trot-livive-net",
+      "vt-livive-net",
+      "vibe-tic-tac-toe",
+      "wasm-livive-net",
+      "wwyd-livive-net"
+    ],
+    "csv": [
+      "c3pa-sentence-label-parser"
+    ],
+    "deepseek-v4-flash": [
+      "open-code-workflows"
+    ],
+    "dicebear": [
+      "pp-livive-net"
     ],
     "docker": [
       "cp-livive-net",
@@ -6570,10 +6836,311 @@
       "snow-cuad",
       "wasm-fb-livive-net"
     ],
+    "docker-compose": [
+      "docker-sql-lessons",
+      "mo-lab-livive-net"
+    ],
+    "dos": [
+      "tiny-rs-livive-net"
+    ],
+    "emscripten": [
+      "apertiasm-en-es",
+      "wasm-fb-livive-net"
+    ],
+    "es-modules": [
+      "ckpe-livive-net",
+      "game-pending",
+      "lokarta",
+      "pp-livive-net",
+      "rigd-livive-net"
+    ],
     "express": [
       "cp-livive-net",
       "driver-hub-prototype",
       "gemini-chess"
+    ],
+    "faker": [
+      "snow-compliance-demo"
+    ],
+    "fastapi": [
+      "c3pa-explorer",
+      "company-hub",
+      "cde",
+      "docker-sql-lessons",
+      "hebrew-language-tutor",
+      "EuchreGame",
+      "executive-assistant",
+      "fast-ttt",
+      "lokarta",
+      "mo-lab-livive-net",
+      "open-code-workflows",
+      "qsbc",
+      "robot-motion-studio",
+      "sm3",
+      "threat-sweep",
+      "vid-factory"
+    ],
+    "fastapi-users": [
+      "company-hub"
+    ],
+    "ffmpeg": [
+      "chtbx-livive-net",
+      "dgen-livive-net",
+      "lexd-livive-net",
+      "loombench-livive-net"
+    ],
+    "fpdf2": [
+      "company-hub"
+    ],
+    "gdscript": [
+      "gm-livive-net"
+    ],
+    "gemini-api": [
+      "gemini-chess"
+    ],
+    "gemini-cli": [
+      "gemini_bootstrap"
+    ],
+    "git": [
+      "gemini_bootstrap",
+      "grail-livive-net",
+      "reflections",
+      "roblox-api-database",
+      "tbb-livive-net"
+    ],
+    "github-actions": [
+      "aom",
+      "dgen-livive-net",
+      "snow-cuad",
+      "snow-compliance-demo"
+    ],
+    "github-pages": [
+      "aom",
+      "chtbx-livive-net",
+      "lexd-livive-net",
+      "seekdepth.org",
+      "snow-cuad",
+      "snow-compliance-demo",
+      "tech-livive-net",
+      "tool-ops-livive-net",
+      "tc-livive-org",
+      "wasm-livive-net"
+    ],
+    "godot": [
+      "chk-livive-net",
+      "gm-livive-net",
+      "wasm-fb-livive-net"
+    ],
+    "google-genai": [
+      "gemini-chess"
+    ],
+    "hatchling": [
+      "nexttext"
+    ],
+    "html": [
+      "cupcake-livive-net",
+      "apertiasm-en-es",
+      "chtbx-livive-net",
+      "ckpe-livive-net",
+      "chk-livive-net",
+      "chs-livive-net",
+      "ai_chat_distil_01",
+      "cc-livive-net",
+      "dgen-livive-net",
+      "hebrew-language-tutor",
+      "vibe-hindi-language-tutor",
+      "game-pending",
+      "herons-fountain",
+      "kor-livive-net",
+      "kpi-livive-net",
+      "llw-livive-net",
+      "rl-livive-net",
+      "mines-sm",
+      "mines-livive-net",
+      "oblique-livive-net",
+      "ocr-livive-net",
+      "p2p-ttt",
+      "pp-livive-net",
+      "pri-livive-net",
+      "rasp-livive-net",
+      "rigd-livive-net",
+      "robot-motion-studio",
+      "seekdepth-game",
+      "snap-cite-livive-net",
+      "snow-compliance-demo",
+      "sprites-livive-net",
+      "tech-livive-net",
+      "tc-livive-org",
+      "trot-livive-net",
+      "vibe-tic-tac-toe",
+      "vid-factory",
+      "wasm-livive-net",
+      "app-livive-net",
+      "wwyd-livive-net"
+    ],
+    "httpx": [
+      "fast-ttt"
+    ],
+    "indexeddb": [
+      "lokarta",
+      "lokarta-classic",
+      "threat-sweep"
+    ],
+    "javascript": [
+      "cupcake-livive-net",
+      "aom",
+      "apertiasm-en-es",
+      "arm-rs-livive-net",
+      "c3pa-explorer",
+      "ckpe-livive-net",
+      "chk-livive-net",
+      "chs-livive-net",
+      "cp-livive-net",
+      "ai_chat_distil_01",
+      "cc-livive-net",
+      "company-hub",
+      "cde",
+      "dgen-livive-net",
+      "driver-hub-prototype",
+      "hebrew-language-tutor",
+      "vibe-hindi-language-tutor",
+      "EuchreGame",
+      "executive-assistant",
+      "fast-ttt",
+      "fourcast-livive-net",
+      "game-pending",
+      "gemini-chess",
+      "grail-livive-net",
+      "herons-fountain",
+      "kor-livive-net",
+      "kpi-livive-net",
+      "ll-pact-livive-net",
+      "lodalite-sql-livive-net",
+      "llw-livive-net",
+      "lodolite-livive-net",
+      "lokarta",
+      "lokarta-classic",
+      "lumentera",
+      "rl-livive-net",
+      "mines-sm",
+      "mines-livive-net",
+      "nexttext",
+      "rag-poc",
+      "oblique-livive-net",
+      "ocr-livive-net",
+      "p2p-ttt",
+      "pp-livive-net",
+      "pri-livive-net",
+      "rasp-livive-net",
+      "rigd-livive-net",
+      "robot-motion-studio",
+      "rj-livive-net",
+      "seekdepth-game",
+      "sprites-livive-net",
+      "sm3",
+      "tech-livive-net",
+      "wasm-fb-livive-net",
+      "theseus-livive-net",
+      "threat-sweep",
+      "tiny-rs-livive-net",
+      "tool-ops-livive-net",
+      "tc-livive-org",
+      "trot-livive-net",
+      "umpire-livive-net",
+      "vt-livive-net",
+      "vibe-tic-tac-toe",
+      "vid-factory",
+      "wasm-livive-net",
+      "wwyd-livive-net",
+      "yds-livive-net"
+    ],
+    "jinja2": [
+      "executive-assistant",
+      "sm3"
+    ],
+    "json": [
+      "kor-livive-net",
+      "lokarta-classic",
+      "loombench-livive-net",
+      "rigd-livive-net",
+      "roblox-api-database",
+      "tech-livive-net",
+      "tbb-livive-net"
+    ],
+    "jsonl": [
+      "umpire-livive-net"
+    ],
+    "jsonschema": [
+      "snap-cite-livive-net"
+    ],
+    "jsqr": [
+      "p2p-ttt"
+    ],
+    "jupyter": [
+      "c3pa-explorer",
+      "lexd-livive-net",
+      "qsbc"
+    ],
+    "keras": [
+      "ai_chat_distil_01"
+    ],
+    "kivy": [
+      "seekdepth-game"
+    ],
+    "kokoro-tts": [
+      "dgen-livive-net",
+      "gemini-chess",
+      "vid-factory"
+    ],
+    "leaflet": [
+      "driver-hub-prototype"
+    ],
+    "libxml2": [
+      "apertiasm-en-es"
+    ],
+    "litert-js": [
+      "ai_chat_distil_01"
+    ],
+    "localstorage": [
+      "vibe-hindi-language-tutor",
+      "kpi-livive-net",
+      "rj-livive-net"
+    ],
+    "lttoolbox": [
+      "apertiasm-en-es"
+    ],
+    "lua": [
+      "roblox-api-database"
+    ],
+    "makefile": [
+      "loombench-livive-net"
+    ],
+    "markdown": [
+      "cde-book-workflow",
+      "gemini_bootstrap",
+      "loombench-livive-net",
+      "open-code-workflows",
+      "reflections",
+      "seekdepth.org",
+      "cm-livive-net",
+      "tbb-livive-net",
+      "tool-ops-livive-net"
+    ],
+    "mcp": [
+      "cm-livive-net",
+      "tool-ops-livive-net"
+    ],
+    "mistune": [
+      "rag-data-synthesizer"
+    ],
+    "mlflow": [
+      "mo-lab-livive-net"
+    ],
+    "mps-metal": [
+      "chtbx-livive-net"
+    ],
+    "ndjson": [
+      "snow-cuad"
     ],
     "nginx": [
       "cp-livive-net",
@@ -6584,8 +7151,106 @@
       "driver-hub-prototype",
       "gemini-chess"
     ],
+    "npm-workspaces": [
+      "driver-hub-prototype"
+    ],
+    "numpy": [
+      "ai_chat_distil_01",
+      "rl-livive-net"
+    ],
+    "onnx": [
+      "fourcast-livive-net",
+      "rl-livive-net",
+      "mines-sm",
+      "mines-livive-net",
+      "rag-poc",
+      "tc-livive-org",
+      "trot-livive-net",
+      "wasm-livive-net",
+      "yds-livive-net"
+    ],
+    "onnx-runtime-web": [
+      "fourcast-livive-net",
+      "rl-livive-net",
+      "mines-livive-net"
+    ],
+    "opencode": [
+      "open-code-workflows",
+      "cm-livive-net"
+    ],
+    "openstreetmap": [
+      "driver-hub-prototype"
+    ],
+    "opfs": [
+      "vid-factory"
+    ],
+    "opus-mt": [
+      "yds-livive-net"
+    ],
+    "opus-webm": [
+      "dgen-livive-net"
+    ],
+    "pdf": [
+      "cm-livive-net",
+      "tool-ops-livive-net"
+    ],
+    "pdfjs": [
+      "rag-poc"
+    ],
+    "pico-css": [
+      "tech-livive-net"
+    ],
+    "pillow": [
+      "rag-data-synthesizer",
+      "snap-cite-livive-net"
+    ],
     "playwright": [
       "cp-livive-net"
+    ],
+    "postgresql": [
+      "mo-lab-livive-net",
+      "qsbc"
+    ],
+    "preact": [
+      "yds-livive-net"
+    ],
+    "prometheus": [
+      "mo-lab-livive-net"
+    ],
+    "pronouncing": [
+      "ai_chat_distil_01"
+    ],
+    "psutil": [
+      "docker-sql-lessons"
+    ],
+    "pybox2d": [
+      "rl-livive-net"
+    ],
+    "pydantic": [
+      "docker-sql-lessons",
+      "fast-ttt"
+    ],
+    "pygame": [
+      "aom",
+      "rl-livive-net"
+    ],
+    "pygbag": [
+      "aom"
+    ],
+    "pymupdf": [
+      "cde"
+    ],
+    "pyodide": [
+      "aom",
+      "EuchreGame",
+      "lokarta",
+      "lokarta-classic",
+      "rl-livive-net",
+      "nexttext",
+      "wasm-livive-net"
+    ],
+    "pypdf": [
+      "rag-data-synthesizer"
     ],
     "pytest": [
       "cp-livive-net",
@@ -6594,12 +7259,151 @@
       "lokarta",
       "nexttext"
     ],
+    "python": [
+      "aom",
+      "arm-rs-livive-net",
+      "c3pa-explorer",
+      "c3pa-sentence-label-parser",
+      "cde-book-workflow",
+      "chtbx-livive-net",
+      "cp-livive-net",
+      "ai_chat_distil_01",
+      "company-hub",
+      "cde",
+      "dgen-livive-net",
+      "docker-sql-lessons",
+      "hebrew-language-tutor",
+      "vibe-hindi-language-tutor",
+      "EuchreGame",
+      "executive-assistant",
+      "fast-ttt",
+      "fourcast-livive-net",
+      "game-pending",
+      "grail-livive-net",
+      "lexd-livive-net",
+      "ll-pact-livive-net",
+      "ll-padr-livive-net",
+      "llw-livive-net",
+      "lokarta",
+      "lokarta-classic",
+      "loombench-livive-net",
+      "lumentera",
+      "rl-livive-net",
+      "mines-livive-net",
+      "mo-lab-livive-net",
+      "nexttext",
+      "ocr-livive-net",
+      "p2p-ttt",
+      "pp-livive-net",
+      "python_classes",
+      "qsbc",
+      "rag-data-synthesizer",
+      "rasp-livive-net",
+      "rigd-livive-net",
+      "roblox-api-database",
+      "robot-motion-studio",
+      "seekdepth-game",
+      "snap-cite-livive-net",
+      "snow-cuad",
+      "snow-compliance-demo",
+      "sm3",
+      "cm-livive-net",
+      "tech-livive-net",
+      "wasm-fb-livive-net",
+      "tbb-livive-net",
+      "theseus-livive-net",
+      "threat-sweep",
+      "tiny-rs-livive-net",
+      "tool-ops-livive-net",
+      "tc-livive-org",
+      "trot-livive-net",
+      "umpire-livive-net",
+      "vibe-tic-tac-toe",
+      "vid-factory"
+    ],
+    "pytorch": [
+      "chtbx-livive-net",
+      "rl-livive-net",
+      "mines-livive-net",
+      "tiny-rs-livive-net"
+    ],
+    "pyyaml": [
+      "rag-data-synthesizer"
+    ],
+    "qrcode-generator": [
+      "p2p-ttt"
+    ],
+    "quarto": [
+      "cde-book-workflow"
+    ],
     "react": [
       "cp-livive-net",
       "cde",
       "driver-hub-prototype",
       "gemini-chess",
       "rag-poc",
+      "threat-sweep"
+    ],
+    "react-leaflet": [
+      "driver-hub-prototype"
+    ],
+    "reportlab": [
+      "snap-cite-livive-net"
+    ],
+    "rust": [
+      "arm-rs-livive-net",
+      "bym-livive-net",
+      "cc-livive-net",
+      "fourcast-livive-net",
+      "grail-livive-net",
+      "ll-pact-livive-net",
+      "lodalite-sql-livive-net",
+      "llw-livive-net",
+      "lodolite-livive-net",
+      "lumentera",
+      "mines-sm",
+      "ocr-livive-net",
+      "rasp-livive-net",
+      "wasm-fb-livive-net",
+      "theseus-livive-net",
+      "trot-livive-net",
+      "umpire-livive-net",
+      "app-livive-net"
+    ],
+    "scikit-learn": [
+      "mo-lab-livive-net",
+      "qsbc"
+    ],
+    "sentence-transformers": [
+      "qsbc"
+    ],
+    "sha-256": [
+      "lexd-livive-net"
+    ],
+    "sheetjs": [
+      "kpi-livive-net"
+    ],
+    "snowflake": [
+      "snow-cuad",
+      "snow-compliance-demo"
+    ],
+    "socketio": [
+      "driver-hub-prototype"
+    ],
+    "spacy": [
+      "c3pa-sentence-label-parser"
+    ],
+    "sql": [
+      "snow-cuad",
+      "snow-compliance-demo"
+    ],
+    "sqlalchemy": [
+      "company-hub",
+      "cde",
+      "docker-sql-lessons",
+      "executive-assistant",
+      "fast-ttt",
+      "mo-lab-livive-net",
       "threat-sweep"
     ],
     "sqlite": [
@@ -6631,6 +7435,39 @@
       "vid-factory",
       "wasm-livive-net"
     ],
+    "stable-baselines3": [
+      "rl-livive-net",
+      "mines-livive-net"
+    ],
+    "streamlit": [
+      "snow-cuad"
+    ],
+    "supertonic-tts": [
+      "yds-livive-net"
+    ],
+    "tailwindcss": [
+      "cde",
+      "driver-hub-prototype",
+      "rag-poc"
+    ],
+    "tensorflow": [
+      "ai_chat_distil_01"
+    ],
+    "tflite": [
+      "ai_chat_distil_01"
+    ],
+    "threejs": [
+      "gemini-chess",
+      "grail-livive-net",
+      "seekdepth-game",
+      "sprites-livive-net"
+    ],
+    "transformersjs": [
+      "rag-poc"
+    ],
+    "turbo-c": [
+      "tiny-rs-livive-net"
+    ],
     "typescript": [
       "cp-livive-net",
       "company-hub",
@@ -6647,6 +7484,16 @@
       "theseus-livive-net",
       "yds-livive-net"
     ],
+    "uvicorn": [
+      "hebrew-language-tutor",
+      "EuchreGame",
+      "executive-assistant",
+      "fast-ttt",
+      "qsbc"
+    ],
+    "v86": [
+      "tiny-rs-livive-net"
+    ],
     "vite": [
       "cp-livive-net",
       "cde",
@@ -6657,6 +7504,102 @@
       "seekdepth-game",
       "threat-sweep",
       "yds-livive-net"
+    ],
+    "vitest": [
+      "lokarta"
+    ],
+    "weasyprint": [
+      "rag-data-synthesizer"
+    ],
+    "web-audio": [
+      "lokarta",
+      "lokarta-classic",
+      "lumentera",
+      "rasp-livive-net",
+      "threat-sweep"
+    ],
+    "web-speech": [
+      "vibe-hindi-language-tutor",
+      "kor-livive-net"
+    ],
+    "web-workers": [
+      "chk-livive-net",
+      "lokarta",
+      "ocr-livive-net",
+      "p2p-ttt"
+    ],
+    "webassembly": [
+      "apertiasm-en-es",
+      "arm-rs-livive-net",
+      "bym-livive-net",
+      "c3pa-explorer",
+      "chs-livive-net",
+      "ai_chat_distil_01",
+      "cc-livive-net",
+      "EuchreGame",
+      "executive-assistant",
+      "fast-ttt",
+      "fourcast-livive-net",
+      "gm-livive-net",
+      "gemini-chess",
+      "ll-pact-livive-net",
+      "ll-padr-livive-net",
+      "lodalite-sql-livive-net",
+      "llw-livive-net",
+      "lodolite-livive-net",
+      "lumentera",
+      "mines-sm",
+      "ocr-livive-net",
+      "p2p-ttt",
+      "pp-livive-net",
+      "rasp-livive-net",
+      "reflections",
+      "robot-motion-studio",
+      "wasm-fb-livive-net",
+      "theseus-livive-net",
+      "tiny-rs-livive-net",
+      "tc-livive-org",
+      "trot-livive-net",
+      "umpire-livive-net",
+      "vibe-tic-tac-toe",
+      "vid-factory",
+      "wasm-livive-net",
+      "app-livive-net",
+      "yds-livive-net"
+    ],
+    "webgl": [
+      "gm-livive-net",
+      "sprites-livive-net"
+    ],
+    "webgpu": [
+      "chk-livive-net",
+      "chs-livive-net",
+      "fourcast-livive-net",
+      "rag-poc",
+      "vid-factory",
+      "wasm-livive-net",
+      "yds-livive-net"
+    ],
+    "webllm": [
+      "chk-livive-net",
+      "chs-livive-net",
+      "EuchreGame",
+      "rag-poc",
+      "vid-factory",
+      "wasm-livive-net"
+    ],
+    "webrtc": [
+      "p2p-ttt"
+    ],
+    "xtermjs": [
+      "lokarta-classic"
+    ],
+    "yaml": [
+      "cm-livive-net"
+    ],
+    "zip": [
+      "ll-pact-livive-net",
+      "ll-padr-livive-net"
     ]
   },
   "topics": [

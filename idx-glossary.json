@@ -1,46 +1,41 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-10",
   "terms": {
-    "react": {
-      "label": "React",
+    "aiosqlite": {
+      "label": "aiosqlite",
       "kind": "library",
-      "summary": "JavaScript library for building component-based user interfaces and single-page applications.",
-      "url": "https://react.dev/",
-      "source": "React docs",
-      "related": ["vite", "typescript", "nodejs"]
+      "summary": "A Python library that wraps SQLite in an asyncio-friendly interface, allowing non-blocking database calls in async code.",
+      "url": "https://aiosqlite.omnilib.dev/",
+      "source": "aiosqlite docs"
     },
-    "vite": {
-      "label": "Vite",
-      "kind": "build-tool",
-      "summary": "Frontend build tool and dev server with native ES modules and fast hot module replacement.",
-      "url": "https://vite.dev/",
-      "source": "Vite docs",
-      "related": ["react", "typescript", "nodejs"]
+    "alembic": {
+      "label": "Alembic",
+      "kind": "tool",
+      "summary": "A database migration tool for SQLAlchemy that manages schema changes over time.",
+      "url": "https://alembic.sqlalchemy.org/",
+      "source": "Alembic docs"
     },
-    "typescript": {
-      "label": "TypeScript",
-      "kind": "language",
-      "summary": "Strongly typed superset of JavaScript that compiles to plain JavaScript.",
-      "url": "https://www.typescriptlang.org/",
-      "source": "TypeScript docs",
-      "related": ["react", "vite", "nodejs"]
+    "apertium": {
+      "label": "Apertium",
+      "kind": "platform",
+      "summary": "A free and open-source rule-based machine translation platform supporting many language pairs, especially related languages.",
+      "url": "https://apertium.org/",
+      "source": "Apertium"
     },
-    "express": {
-      "label": "Express",
-      "kind": "framework",
-      "summary": "Minimal Node.js web framework for building HTTP servers, APIs, and middleware pipelines.",
-      "url": "https://expressjs.com/",
-      "source": "Express docs",
-      "related": ["nodejs", "better-sqlite3", "sqlite"]
+    "arm": {
+      "label": "ARM",
+      "kind": "hardware",
+      "summary": "A family of reduced instruction set computing architectures widely used in mobile, embedded, and increasingly server processors.",
+      "url": "https://developer.arm.com/documentation",
+      "source": "Arm Developer"
     },
-    "nodejs": {
-      "label": "Node.js",
-      "kind": "runtime",
-      "summary": "JavaScript runtime built on V8 for executing JavaScript outside the browser.",
-      "url": "https://nodejs.org/",
-      "source": "Node.js docs",
-      "related": ["express", "typescript", "vite"]
+    "beautifulsoup4": {
+      "label": "BeautifulSoup4",
+      "kind": "library",
+      "summary": "A Python library for parsing HTML and XML documents and extracting data from them with flexible tree navigation.",
+      "url": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/",
+      "source": "Beautiful Soup Docs"
     },
     "better-sqlite3": {
       "label": "better-sqlite3",
@@ -48,23 +43,81 @@
       "summary": "Synchronous SQLite3 bindings for Node.js focused on speed and a simple API.",
       "url": "https://github.com/WiseLibs/better-sqlite3",
       "source": "WiseLibs/better-sqlite3",
-      "related": ["sqlite", "nodejs", "express"]
+      "related": [
+        "sqlite",
+        "nodejs",
+        "express"
+      ]
     },
-    "sqlite": {
-      "label": "SQLite",
-      "kind": "database",
-      "summary": "Embedded serverless SQL database engine stored in a single cross-platform file.",
-      "url": "https://sqlite.org/",
-      "source": "SQLite docs",
-      "related": ["better-sqlite3", "docker", "nginx"]
+    "bootstrap": {
+      "label": "Bootstrap",
+      "kind": "framework",
+      "summary": "A CSS and JavaScript framework providing prebuilt components and a responsive grid system.",
+      "url": "https://getbootstrap.com/docs/5.3/",
+      "source": "Bootstrap docs"
     },
-    "nginx": {
-      "label": "nginx",
-      "kind": "web-server",
-      "summary": "High-performance web server, reverse proxy, and load balancer.",
-      "url": "https://nginx.org/",
-      "source": "nginx docs",
-      "related": ["docker", "express", "nodejs"]
+    "c": {
+      "label": "C",
+      "kind": "language",
+      "summary": "A low-level procedural language that provides direct control over memory and hardware.",
+      "url": "https://en.cppreference.com/w/c",
+      "source": "cppreference"
+    },
+    "chartjs": {
+      "label": "Chart.js",
+      "kind": "library",
+      "summary": "A JavaScript library for drawing simple, responsive charts on HTML canvas elements.",
+      "url": "https://www.chartjs.org/docs/latest/",
+      "source": "Chart.js docs"
+    },
+    "chatterbox-tts": {
+      "label": "Chatterbox TTS",
+      "kind": "model",
+      "summary": "An open-source text-to-speech model from Resemble AI that generates expressive, natural-sounding speech from text.",
+      "url": "https://github.com/resemble-ai/chatterbox",
+      "source": "GitHub"
+    },
+    "cname": {
+      "label": "CNAME",
+      "kind": "standard",
+      "summary": "A DNS record type that maps one domain name to another canonical name, commonly used to point custom domains at hosting providers.",
+      "url": "https://www.rfc-editor.org/rfc/rfc1035.html",
+      "source": "RFC Editor"
+    },
+    "cli": {
+      "label": "Command-line interface",
+      "kind": "standard",
+      "summary": "A text-based interface where users interact with a program by typing commands and reading text output.",
+      "url": "https://en.wikipedia.org/wiki/Command-line_interface",
+      "source": "Wikipedia"
+    },
+    "css": {
+      "label": "CSS",
+      "kind": "language",
+      "summary": "A stylesheet language used to control the layout, colors, and presentation of web pages.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      "source": "MDN Web Docs"
+    },
+    "csv": {
+      "label": "CSV",
+      "kind": "format",
+      "summary": "A plain-text format that stores tabular data as rows of comma-separated values.",
+      "url": "https://www.rfc-editor.org/rfc/rfc4180",
+      "source": "RFC Editor"
+    },
+    "deepseek-v4-flash": {
+      "label": "DeepSeek V4 Flash",
+      "kind": "model",
+      "summary": "A fast, low-cost large language model from DeepSeek offered through its developer API for text generation.",
+      "url": "https://api-docs.deepseek.com/",
+      "source": "DeepSeek API Docs"
+    },
+    "dicebear": {
+      "label": "DiceBear",
+      "kind": "library",
+      "summary": "An open-source library that generates deterministic avatar images from seeds in many styles.",
+      "url": "https://www.dicebear.com/",
+      "source": "DiceBear"
     },
     "docker": {
       "label": "Docker",
@@ -72,15 +125,466 @@
       "summary": "Platform for packaging and running applications in portable containers.",
       "url": "https://docs.docker.com/",
       "source": "Docker docs",
-      "related": ["nginx", "sqlite"]
+      "related": [
+        "nginx",
+        "sqlite"
+      ]
     },
-    "pytest": {
-      "label": "pytest",
-      "kind": "testing",
-      "summary": "Python testing framework for writing small, readable tests with fixtures and rich assertions.",
-      "url": "https://docs.pytest.org/",
-      "source": "pytest docs",
-      "related": ["playwright"]
+    "docker-compose": {
+      "label": "Docker Compose",
+      "kind": "tool",
+      "summary": "A tool for defining and running multi-container Docker applications using a declarative YAML configuration file.",
+      "url": "https://docs.docker.com/compose/",
+      "source": "Docker docs"
+    },
+    "dos": {
+      "label": "DOS",
+      "kind": "platform",
+      "summary": "An early operating system for IBM-compatible PCs that provided a command-line environment.",
+      "url": "https://en.wikipedia.org/wiki/DOS",
+      "source": "Wikipedia"
+    },
+    "emscripten": {
+      "label": "Emscripten",
+      "kind": "tool",
+      "summary": "A toolchain that compiles C and C++ code into WebAssembly for running in browsers and Node.js.",
+      "url": "https://emscripten.org/",
+      "source": "Emscripten"
+    },
+    "es-modules": {
+      "label": "ES Modules",
+      "kind": "standard",
+      "summary": "The standard JavaScript module system for splitting code into importable files with explicit dependencies.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "source": "MDN Web Docs"
+    },
+    "express": {
+      "label": "Express",
+      "kind": "framework",
+      "summary": "Minimal Node.js web framework for building HTTP servers, APIs, and middleware pipelines.",
+      "url": "https://expressjs.com/",
+      "source": "Express docs",
+      "related": [
+        "nodejs",
+        "better-sqlite3",
+        "sqlite"
+      ]
+    },
+    "faker": {
+      "label": "Faker",
+      "kind": "library",
+      "summary": "A Python package that generates realistic fake data such as names, addresses, and dates for testing and seeding.",
+      "url": "https://faker.readthedocs.io/",
+      "source": "Faker Docs"
+    },
+    "fastapi": {
+      "label": "FastAPI",
+      "kind": "framework",
+      "summary": "A Python web framework for building APIs quickly with automatic OpenAPI documentation.",
+      "url": "https://fastapi.tiangolo.com/",
+      "source": "FastAPI docs"
+    },
+    "fastapi-users": {
+      "label": "FastAPI Users",
+      "kind": "library",
+      "summary": "A ready-made authentication and user management library for FastAPI, handling registration, login, and password recovery.",
+      "url": "https://fastapi-users.github.io/fastapi-users/",
+      "source": "FastAPI Users Docs"
+    },
+    "ffmpeg": {
+      "label": "FFmpeg",
+      "kind": "tool",
+      "summary": "A command-line toolkit for recording, converting, and streaming audio and video across a wide range of formats.",
+      "url": "https://ffmpeg.org/documentation.html",
+      "source": "FFmpeg"
+    },
+    "fpdf2": {
+      "label": "fpdf2",
+      "kind": "library",
+      "summary": "A Python library for generating PDF documents programmatically with support for text, images, tables, and fonts.",
+      "url": "https://py-pdf.github.io/fpdf2/",
+      "source": "fpdf2 docs"
+    },
+    "gdscript": {
+      "label": "GDScript",
+      "kind": "language",
+      "summary": "A Python-like scripting language used to write game logic in the Godot engine.",
+      "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/",
+      "source": "Godot docs"
+    },
+    "git": {
+      "label": "Git",
+      "kind": "tool",
+      "summary": "A distributed version control system for tracking changes in source code and coordinating work across developers.",
+      "url": "https://git-scm.com/doc",
+      "source": "Git docs"
+    },
+    "github-actions": {
+      "label": "GitHub Actions",
+      "kind": "service",
+      "summary": "A CI/CD and automation platform built into GitHub for running workflows triggered by repository events.",
+      "url": "https://docs.github.com/en/actions",
+      "source": "GitHub Docs"
+    },
+    "github-pages": {
+      "label": "GitHub Pages",
+      "kind": "service",
+      "summary": "A static site hosting service that publishes websites directly from a GitHub repository, often for project documentation and demos.",
+      "url": "https://docs.github.com/en/pages",
+      "source": "GitHub Docs"
+    },
+    "godot": {
+      "label": "Godot",
+      "kind": "framework",
+      "summary": "A free, open-source game engine for creating 2D and 3D games with a built-in editor and its own scripting language.",
+      "url": "https://docs.godotengine.org/",
+      "source": "Godot docs"
+    },
+    "colab": {
+      "label": "Google Colab",
+      "kind": "platform",
+      "summary": "Google's hosted notebook service that runs Python code in the cloud with free access to GPUs and common libraries.",
+      "url": "https://colab.research.google.com/",
+      "source": "Google Colab"
+    },
+    "gemini-api": {
+      "label": "Google Gemini API",
+      "kind": "api",
+      "summary": "Google's developer API for accessing Gemini models to generate text, images, and other multimodal outputs.",
+      "url": "https://ai.google.dev/gemini-api/docs",
+      "source": "Google AI for Developers"
+    },
+    "gemini-cli": {
+      "label": "Google Gemini CLI",
+      "kind": "tool",
+      "summary": "Google's open-source command-line tool that brings Gemini models into the terminal for coding and automation.",
+      "url": "https://github.com/google-gemini/gemini-cli",
+      "source": "GitHub"
+    },
+    "google-genai": {
+      "label": "Google Gen AI SDK",
+      "kind": "library",
+      "summary": "Google's official SDK for calling Gemini and other generative AI models from Python and JavaScript applications.",
+      "url": "https://googleapis.github.io/python-genai/",
+      "source": "Google Gen AI SDK Docs"
+    },
+    "hatchling": {
+      "label": "Hatchling",
+      "kind": "tool",
+      "summary": "A standards-compliant Python build backend used by Hatch to package projects and produce distributable wheels and source archives.",
+      "url": "https://hatch.pypa.io/latest/",
+      "source": "Hatch docs"
+    },
+    "html": {
+      "label": "HTML",
+      "kind": "language",
+      "summary": "The markup language that defines the structure and content of web pages.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "source": "MDN Web Docs"
+    },
+    "canvas": {
+      "label": "HTML5 Canvas",
+      "kind": "web-api",
+      "summary": "An HTML element and API for drawing 2D graphics and images programmatically in the browser.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+      "source": "MDN Web Docs"
+    },
+    "httpx": {
+      "label": "HTTPX",
+      "kind": "library",
+      "summary": "A modern Python HTTP client offering synchronous and asynchronous requests, connection pooling, and HTTP/2 support.",
+      "url": "https://www.python-httpx.org/",
+      "source": "HTTPX Docs"
+    },
+    "indexeddb": {
+      "label": "IndexedDB",
+      "kind": "web-api",
+      "summary": "A browser database that stores large amounts of structured data locally with asynchronous, transactional access.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API",
+      "source": "MDN Web Docs"
+    },
+    "javascript": {
+      "label": "JavaScript",
+      "kind": "language",
+      "summary": "A high-level programming language that runs in web browsers and Node.js to make pages interactive.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "source": "MDN Web Docs"
+    },
+    "jinja2": {
+      "label": "Jinja2",
+      "kind": "library",
+      "summary": "A Python templating engine for generating HTML and other text from reusable templates.",
+      "url": "https://jinja.palletsprojects.com/",
+      "source": "Jinja docs"
+    },
+    "json": {
+      "label": "JSON",
+      "kind": "format",
+      "summary": "A lightweight text format for exchanging structured data as key-value pairs and arrays.",
+      "url": "https://www.json.org/json-en.html",
+      "source": "JSON.org"
+    },
+    "jsonschema": {
+      "label": "JSON Schema",
+      "kind": "standard",
+      "summary": "A declarative vocabulary for describing and validating the structure and constraints of JSON documents.",
+      "url": "https://json-schema.org/",
+      "source": "JSON Schema"
+    },
+    "jsonl": {
+      "label": "JSONL",
+      "kind": "format",
+      "summary": "A text format where each line is a separate JSON value, suited to streaming and logs.",
+      "url": "https://jsonlines.org/",
+      "source": "JSON Lines"
+    },
+    "jsqr": {
+      "label": "jsQR",
+      "kind": "library",
+      "summary": "A pure JavaScript library for detecting and decoding QR codes from images and video frames.",
+      "url": "https://github.com/cozmo/jsQR",
+      "source": "GitHub"
+    },
+    "jupyter": {
+      "label": "Jupyter",
+      "kind": "platform",
+      "summary": "An open-source ecosystem for interactive computing, providing notebooks that combine code, output, and narrative text.",
+      "url": "https://jupyter.org/",
+      "source": "Jupyter"
+    },
+    "keras": {
+      "label": "Keras",
+      "kind": "framework",
+      "summary": "A high-level deep learning API for building and training neural networks, running on top of TensorFlow, JAX, or PyTorch.",
+      "url": "https://keras.io/",
+      "source": "Keras"
+    },
+    "kivy": {
+      "label": "Kivy",
+      "kind": "framework",
+      "summary": "An open-source Python framework for building cross-platform multitouch applications with a custom user interface toolkit.",
+      "url": "https://kivy.org/doc/stable/",
+      "source": "Kivy Docs"
+    },
+    "kokoro-tts": {
+      "label": "Kokoro TTS",
+      "kind": "model",
+      "summary": "A lightweight open-source text-to-speech model that produces natural speech with a small, efficient neural network.",
+      "url": "https://github.com/hexgrad/kokoro",
+      "source": "GitHub"
+    },
+    "leaflet": {
+      "label": "Leaflet",
+      "kind": "library",
+      "summary": "An open-source JavaScript library for building interactive maps with tile layers.",
+      "url": "https://leafletjs.com/",
+      "source": "Leaflet docs"
+    },
+    "libxml2": {
+      "label": "libxml2",
+      "kind": "library",
+      "summary": "A C library for parsing and manipulating XML and HTML documents, providing the foundation for many language bindings.",
+      "url": "https://gitlab.gnome.org/GNOME/libxml2",
+      "source": "GNOME GitLab"
+    },
+    "ai-edge-litert": {
+      "label": "LiteRT",
+      "kind": "runtime",
+      "summary": "Google's successor runtime to TensorFlow Lite for running optimized machine learning models on edge and mobile hardware.",
+      "url": "https://ai.google.dev/edge/litert",
+      "source": "Google AI Edge"
+    },
+    "litert-js": {
+      "label": "LiteRT.js",
+      "kind": "library",
+      "summary": "A JavaScript binding of Google's LiteRT runtime that executes optimized models directly in the browser.",
+      "url": "https://ai.google.dev/edge/litert",
+      "source": "LiteRT docs"
+    },
+    "localstorage": {
+      "label": "localStorage",
+      "kind": "web-api",
+      "summary": "A browser API that stores small amounts of key-value string data persistently for a website.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+      "source": "MDN Web Docs"
+    },
+    "lttoolbox": {
+      "label": "lttoolbox",
+      "kind": "tool",
+      "summary": "Apertium's toolkit for compiling and applying finite-state lexical transducers used in rule-based machine translation.",
+      "url": "https://github.com/apertium/lttoolbox",
+      "source": "GitHub"
+    },
+    "lua": {
+      "label": "Lua",
+      "kind": "language",
+      "summary": "A small, embeddable scripting language often used for game logic, plugins, and configuration.",
+      "url": "https://www.lua.org/docs.html",
+      "source": "Lua docs"
+    },
+    "makefile": {
+      "label": "Makefile",
+      "kind": "format",
+      "summary": "A file describing build rules that the Make tool uses to compile and rebuild project targets.",
+      "url": "https://www.gnu.org/software/make/manual/",
+      "source": "GNU Make manual"
+    },
+    "markdown": {
+      "label": "Markdown",
+      "kind": "format",
+      "summary": "A plain-text formatting syntax that converts to HTML and is common in documentation and READMEs.",
+      "url": "https://www.markdownguide.org/",
+      "source": "Markdown Guide"
+    },
+    "mps-metal": {
+      "label": "Metal / MPS",
+      "kind": "api",
+      "summary": "Apple's Metal graphics and compute API, exposed through PyTorch's MPS backend for GPU acceleration on Apple silicon.",
+      "url": "https://developer.apple.com/documentation/metal",
+      "source": "Apple Developer"
+    },
+    "mistune": {
+      "label": "mistune",
+      "kind": "library",
+      "summary": "A fast, pure-Python Markdown parser and renderer with a plugin system and support for common extensions.",
+      "url": "https://mistune.lepture.com/",
+      "source": "mistune docs"
+    },
+    "mlflow": {
+      "label": "MLflow",
+      "kind": "platform",
+      "summary": "An open-source platform for managing the machine learning lifecycle, including experiment tracking, model packaging, and deployment.",
+      "url": "https://mlflow.org/docs/latest/index.html",
+      "source": "MLflow Docs"
+    },
+    "mcp": {
+      "label": "Model Context Protocol",
+      "kind": "standard",
+      "summary": "An open standard that lets AI applications connect to external tools, data sources, and services through a common protocol.",
+      "url": "https://modelcontextprotocol.io/",
+      "source": "Model Context Protocol"
+    },
+    "ndjson": {
+      "label": "NDJSON",
+      "kind": "format",
+      "summary": "A newline-delimited JSON format for streaming records, with one JSON object per line.",
+      "url": "https://github.com/ndjson/ndjson-spec",
+      "source": "GitHub"
+    },
+    "nginx": {
+      "label": "nginx",
+      "kind": "web-server",
+      "summary": "High-performance web server, reverse proxy, and load balancer.",
+      "url": "https://nginx.org/",
+      "source": "nginx docs",
+      "related": [
+        "docker",
+        "express",
+        "nodejs"
+      ]
+    },
+    "nodejs": {
+      "label": "Node.js",
+      "kind": "runtime",
+      "summary": "JavaScript runtime built on V8 for executing JavaScript outside the browser.",
+      "url": "https://nodejs.org/",
+      "source": "Node.js docs",
+      "related": [
+        "express",
+        "typescript",
+        "vite"
+      ]
+    },
+    "npm-workspaces": {
+      "label": "npm workspaces",
+      "kind": "tool",
+      "summary": "A feature of the npm package manager for managing multiple related packages within a single top-level repository.",
+      "url": "https://docs.npmjs.com/cli/v10/using-npm/workspaces",
+      "source": "npm Docs"
+    },
+    "numpy": {
+      "label": "NumPy",
+      "kind": "library",
+      "summary": "The core Python library for large multidimensional arrays and fast numerical operations used across scientific computing.",
+      "url": "https://numpy.org/doc/",
+      "source": "NumPy Docs"
+    },
+    "onnx": {
+      "label": "ONNX",
+      "kind": "format",
+      "summary": "An open format for representing machine learning models so they can be exchanged and run across different frameworks and tools.",
+      "url": "https://onnx.ai/",
+      "source": "ONNX"
+    },
+    "onnx-runtime-web": {
+      "label": "ONNX Runtime Web",
+      "kind": "runtime",
+      "summary": "A JavaScript build of ONNX Runtime that executes ONNX models in web browsers using WebAssembly or WebGPU.",
+      "url": "https://onnxruntime.ai/docs/tutorials/web/",
+      "source": "ONNX Runtime Docs"
+    },
+    "opencode": {
+      "label": "OpenCode",
+      "kind": "tool",
+      "summary": "An open-source AI coding agent that runs in the terminal and connects to multiple language model providers.",
+      "url": "https://opencode.ai/docs/",
+      "source": "OpenCode Docs"
+    },
+    "openstreetmap": {
+      "label": "OpenStreetMap",
+      "kind": "platform",
+      "summary": "A collaborative open map project providing freely usable geographic data and map tiles.",
+      "url": "https://www.openstreetmap.org/",
+      "source": "OpenStreetMap"
+    },
+    "opfs": {
+      "label": "OPFS",
+      "kind": "web-api",
+      "summary": "A browser storage API that gives web apps a private, high-performance file system sandboxed per origin.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system",
+      "source": "MDN Web Docs"
+    },
+    "opus-mt": {
+      "label": "OPUS-MT",
+      "kind": "model",
+      "summary": "A family of open neural machine translation models from Helsinki-NLP covering many language pairs for offline translation.",
+      "url": "https://huggingface.co/Helsinki-NLP",
+      "source": "Hugging Face"
+    },
+    "opus-webm": {
+      "label": "Opus/WebM",
+      "kind": "format",
+      "summary": "A combination of the Opus audio codec and WebM container format commonly used for efficient web audio playback.",
+      "url": "https://www.webmproject.org/",
+      "source": "WebM Project"
+    },
+    "pdf": {
+      "label": "PDF",
+      "kind": "format",
+      "summary": "A portable document format that preserves text, images, and layout consistently across devices and platforms.",
+      "url": "https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf",
+      "source": "PDF 1.7 specification"
+    },
+    "pdfjs": {
+      "label": "PDF.js",
+      "kind": "library",
+      "summary": "Mozilla's open-source JavaScript library for parsing and rendering PDF files in the browser.",
+      "url": "https://mozilla.github.io/pdf.js/",
+      "source": "Mozilla PDF.js"
+    },
+    "pico-css": {
+      "label": "Pico.css",
+      "kind": "framework",
+      "summary": "A minimal CSS framework for semantic HTML that ships responsive styling in a single tiny stylesheet.",
+      "url": "https://picocss.com/",
+      "source": "Pico CSS docs"
+    },
+    "pillow": {
+      "label": "Pillow",
+      "kind": "library",
+      "summary": "A Python imaging library for opening, manipulating, and saving many image file formats programmatically.",
+      "url": "https://pillow.readthedocs.io/",
+      "source": "Pillow Docs"
     },
     "playwright": {
       "label": "Playwright",
@@ -88,27 +592,484 @@
       "summary": "Framework for end-to-end browser testing and automation across Chromium, Firefox, and WebKit.",
       "url": "https://playwright.dev/",
       "source": "Playwright docs",
-      "related": ["pytest"]
+      "related": [
+        "pytest"
+      ]
+    },
+    "postgresql": {
+      "label": "PostgreSQL",
+      "kind": "database",
+      "summary": "A powerful open-source relational database system known for standards compliance, extensibility, and advanced SQL features.",
+      "url": "https://www.postgresql.org/docs/",
+      "source": "PostgreSQL docs"
+    },
+    "preact": {
+      "label": "Preact",
+      "kind": "library",
+      "summary": "A lightweight alternative to React with a similar component API and a very small footprint.",
+      "url": "https://preactjs.com/",
+      "source": "Preact docs"
+    },
+    "prometheus": {
+      "label": "Prometheus",
+      "kind": "tool",
+      "summary": "An open-source monitoring and alerting toolkit that collects time-series metrics by scraping instrumented targets over HTTP.",
+      "url": "https://prometheus.io/docs/",
+      "source": "Prometheus docs"
+    },
+    "pronouncing": {
+      "label": "pronouncing",
+      "kind": "library",
+      "summary": "A small Python library that looks up word pronunciations and rhyme data using the CMU pronouncing dictionary.",
+      "url": "https://pronouncing.readthedocs.io/",
+      "source": "pronouncing Docs"
+    },
+    "psutil": {
+      "label": "psutil",
+      "kind": "library",
+      "summary": "A cross-platform Python library for retrieving information on running processes and system resource usage.",
+      "url": "https://psutil.readthedocs.io/",
+      "source": "psutil Docs"
+    },
+    "pydantic": {
+      "label": "Pydantic",
+      "kind": "library",
+      "summary": "A Python library for data validation and settings management using type hints.",
+      "url": "https://docs.pydantic.dev/",
+      "source": "Pydantic docs"
+    },
+    "pygame": {
+      "label": "Pygame",
+      "kind": "library",
+      "summary": "A Python library built on SDL for writing 2D games and multimedia applications, handling graphics, sound, and input.",
+      "url": "https://www.pygame.org/docs/",
+      "source": "Pygame Docs"
+    },
+    "pygbag": {
+      "label": "pygbag",
+      "kind": "tool",
+      "summary": "A tool that packages Python games built with pygame into WebAssembly for running in the browser.",
+      "url": "https://pygame-web.github.io/",
+      "source": "pygbag"
+    },
+    "pymupdf": {
+      "label": "PyMuPDF",
+      "kind": "library",
+      "summary": "A Python library for reading, rendering, editing, and extracting text and images from PDF and related document formats.",
+      "url": "https://pymupdf.readthedocs.io/",
+      "source": "PyMuPDF docs"
+    },
+    "pyodide": {
+      "label": "Pyodide",
+      "kind": "runtime",
+      "summary": "A WebAssembly port of CPython that runs Python and many packages directly in the browser.",
+      "url": "https://pyodide.org/",
+      "source": "Pyodide"
+    },
+    "pypdf": {
+      "label": "pypdf",
+      "kind": "library",
+      "summary": "A pure-Python library for reading, writing, splitting, merging, and transforming PDF documents.",
+      "url": "https://pypdf.readthedocs.io/",
+      "source": "pypdf docs"
+    },
+    "pybox2d": {
+      "label": "PyPyBox2D",
+      "kind": "library",
+      "summary": "A Python binding to the Box2D physics engine, used to simulate rigid-body dynamics in games and simulations.",
+      "url": "https://github.com/pybox2d/pybox2d",
+      "source": "GitHub"
+    },
+    "pytest": {
+      "label": "pytest",
+      "kind": "testing",
+      "summary": "Python testing framework for writing small, readable tests with fixtures and rich assertions.",
+      "url": "https://docs.pytest.org/",
+      "source": "pytest docs",
+      "related": [
+        "playwright"
+      ]
+    },
+    "python": {
+      "label": "Python",
+      "kind": "language",
+      "summary": "A readable general-purpose programming language widely used for scripting, data work, and web backends.",
+      "url": "https://docs.python.org/3/",
+      "source": "Python docs"
+    },
+    "pytorch": {
+      "label": "PyTorch",
+      "kind": "framework",
+      "summary": "An open-source deep learning framework providing tensor computation and automatic differentiation for building neural networks.",
+      "url": "https://pytorch.org/docs/stable/index.html",
+      "source": "PyTorch Docs"
+    },
+    "pyyaml": {
+      "label": "PyYAML",
+      "kind": "library",
+      "summary": "A Python library for parsing and emitting YAML, a human-readable data serialization format used in configuration files.",
+      "url": "https://pyyaml.org/wiki/PyYAMLDocumentation",
+      "source": "PyYAML"
+    },
+    "qrcode-generator": {
+      "label": "qrcode-generator",
+      "kind": "library",
+      "summary": "A small JavaScript library that generates QR code images with no external dependencies.",
+      "url": "https://github.com/kazuhikoarase/qrcode-generator",
+      "source": "GitHub"
+    },
+    "quarto": {
+      "label": "Quarto",
+      "kind": "tool",
+      "summary": "An open-source publishing system that turns notebooks and markdown into reports, websites, and presentations.",
+      "url": "https://quarto.org/docs/get-started/",
+      "source": "Quarto docs"
+    },
+    "react": {
+      "label": "React",
+      "kind": "library",
+      "summary": "JavaScript library for building component-based user interfaces and single-page applications.",
+      "url": "https://react.dev/",
+      "source": "React docs",
+      "related": [
+        "vite",
+        "typescript",
+        "nodejs"
+      ]
+    },
+    "react-leaflet": {
+      "label": "React-Leaflet",
+      "kind": "library",
+      "summary": "A set of React components that wrap Leaflet to build maps declaratively.",
+      "url": "https://react-leaflet.js.org/",
+      "source": "React-Leaflet docs"
+    },
+    "reportlab": {
+      "label": "ReportLab",
+      "kind": "library",
+      "summary": "A Python library for creating complex, data-driven PDF documents and reports with precise layout control.",
+      "url": "https://docs.reportlab.com/",
+      "source": "ReportLab docs"
+    },
+    "rust": {
+      "label": "Rust",
+      "kind": "language",
+      "summary": "A systems programming language focused on memory safety and performance without a garbage collector.",
+      "url": "https://doc.rust-lang.org/book/",
+      "source": "The Rust Programming Language"
+    },
+    "scikit-learn": {
+      "label": "scikit-learn",
+      "kind": "library",
+      "summary": "A Python machine learning library providing simple tools for classification, regression, clustering, and model evaluation.",
+      "url": "https://scikit-learn.org/stable/",
+      "source": "scikit-learn Docs"
+    },
+    "sentence-transformers": {
+      "label": "Sentence Transformers",
+      "kind": "library",
+      "summary": "A Python library for generating dense vector embeddings of sentences and text, commonly used for semantic search and similarity.",
+      "url": "https://sbert.net/",
+      "source": "SBERT Docs"
+    },
+    "sha-256": {
+      "label": "SHA-256",
+      "kind": "standard",
+      "summary": "A cryptographic hash standard that produces a fixed 256-bit digest used for integrity and security.",
+      "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "source": "NIST"
+    },
+    "sheetjs": {
+      "label": "SheetJS",
+      "kind": "library",
+      "summary": "A JavaScript library for reading and writing spreadsheet files such as XLSX, CSV, and ODS.",
+      "url": "https://docs.sheetjs.com/",
+      "source": "SheetJS Docs"
+    },
+    "bash": {
+      "label": "Shell",
+      "kind": "tool",
+      "summary": "A Unix command-line shell and scripting language for automating tasks and running commands.",
+      "url": "https://www.gnu.org/software/bash/manual/",
+      "source": "GNU Bash manual"
+    },
+    "snowflake": {
+      "label": "Snowflake",
+      "kind": "platform",
+      "summary": "A cloud-based data warehouse platform that separates storage and compute for scalable analytics and SQL workloads.",
+      "url": "https://docs.snowflake.com/",
+      "source": "Snowflake docs"
+    },
+    "socketio": {
+      "label": "Socket.io",
+      "kind": "library",
+      "summary": "A library for real-time, bidirectional event-based communication between web clients and servers, with automatic reconnection and fallback transports.",
+      "url": "https://socket.io/docs/v4/",
+      "source": "Socket.IO Docs"
+    },
+    "spacy": {
+      "label": "spaCy",
+      "kind": "library",
+      "summary": "An industrial-strength Python library for natural language processing tasks like tokenization, entity recognition, and parsing.",
+      "url": "https://spacy.io/usage",
+      "source": "spaCy Docs"
+    },
+    "sql": {
+      "label": "SQL",
+      "kind": "language",
+      "summary": "A declarative query language for creating, reading, updating, and deleting data in relational databases.",
+      "url": "https://en.wikipedia.org/wiki/SQL",
+      "source": "Wikipedia"
+    },
+    "sqlalchemy": {
+      "label": "SQLAlchemy",
+      "kind": "library",
+      "summary": "A Python library that provides SQL database access and an object-relational mapper.",
+      "url": "https://docs.sqlalchemy.org/",
+      "source": "SQLAlchemy docs"
+    },
+    "sqlite": {
+      "label": "SQLite",
+      "kind": "database",
+      "summary": "Embedded serverless SQL database engine stored in a single cross-platform file.",
+      "url": "https://sqlite.org/",
+      "source": "SQLite docs",
+      "related": [
+        "better-sqlite3",
+        "docker",
+        "nginx"
+      ]
+    },
+    "stable-baselines3": {
+      "label": "Stable-Baselines3",
+      "kind": "library",
+      "summary": "A set of reliable PyTorch implementations of reinforcement learning algorithms with a consistent, easy-to-use interface.",
+      "url": "https://stable-baselines3.readthedocs.io/",
+      "source": "SB3 Docs"
+    },
+    "streamlit": {
+      "label": "Streamlit",
+      "kind": "framework",
+      "summary": "A Python framework for quickly turning data scripts into interactive web apps without writing front-end code.",
+      "url": "https://docs.streamlit.io/",
+      "source": "Streamlit Docs"
+    },
+    "supertonic-tts": {
+      "label": "Supertonic TTS",
+      "kind": "model",
+      "summary": "An open-source text-to-speech system from Supertone focused on fast, high-quality speech synthesis.",
+      "url": "https://github.com/supertone-inc/supertonic",
+      "source": "GitHub"
+    },
+    "tailwindcss": {
+      "label": "Tailwind CSS",
+      "kind": "framework",
+      "summary": "A utility-first CSS framework that styles elements with small, composable class names.",
+      "url": "https://tailwindcss.com/docs",
+      "source": "Tailwind CSS docs"
+    },
+    "tensorflow": {
+      "label": "TensorFlow",
+      "kind": "framework",
+      "summary": "Google's open-source platform for building, training, and deploying machine learning and deep learning models at scale.",
+      "url": "https://www.tensorflow.org/",
+      "source": "TensorFlow"
+    },
+    "tflite": {
+      "label": "TensorFlow Lite",
+      "kind": "runtime",
+      "summary": "A lightweight runtime from Google for deploying machine learning models on mobile, embedded, and edge devices.",
+      "url": "https://ai.google.dev/edge/litert",
+      "source": "Google AI Edge"
+    },
+    "threejs": {
+      "label": "Three.js",
+      "kind": "library",
+      "summary": "A JavaScript library for creating 3D graphics and animations in the browser using WebGL.",
+      "url": "https://threejs.org/docs/",
+      "source": "Three.js docs"
+    },
+    "transformersjs": {
+      "label": "Transformers.js",
+      "kind": "library",
+      "summary": "A JavaScript library that runs Hugging Face transformer models directly in the browser or Node.js without a server.",
+      "url": "https://huggingface.co/docs/transformers.js/",
+      "source": "Transformers.js Docs"
+    },
+    "turbo-c": {
+      "label": "Turbo C",
+      "kind": "tool",
+      "summary": "A classic integrated development environment and C compiler for DOS from the late 1980s.",
+      "url": "https://en.wikipedia.org/wiki/Turbo_C",
+      "source": "Wikipedia"
+    },
+    "typescript": {
+      "label": "TypeScript",
+      "kind": "language",
+      "summary": "Strongly typed superset of JavaScript that compiles to plain JavaScript.",
+      "url": "https://www.typescriptlang.org/",
+      "source": "TypeScript docs",
+      "related": [
+        "react",
+        "vite",
+        "nodejs"
+      ]
+    },
+    "uvicorn": {
+      "label": "Uvicorn",
+      "kind": "runtime",
+      "summary": "A fast ASGI web server for running Python applications such as FastAPI.",
+      "url": "https://uvicorn.dev/",
+      "source": "Uvicorn docs"
+    },
+    "v86": {
+      "label": "v86",
+      "kind": "tool",
+      "summary": "An x86 emulator written in JavaScript and WebAssembly that runs operating systems inside the browser.",
+      "url": "https://github.com/copy/v86",
+      "source": "GitHub"
+    },
+    "vite": {
+      "label": "Vite",
+      "kind": "build-tool",
+      "summary": "Frontend build tool and dev server with native ES modules and fast hot module replacement.",
+      "url": "https://vite.dev/",
+      "source": "Vite docs",
+      "related": [
+        "react",
+        "typescript",
+        "nodejs"
+      ]
+    },
+    "vitest": {
+      "label": "Vitest",
+      "kind": "framework",
+      "summary": "A fast unit testing framework for JavaScript and TypeScript projects, built on Vite with a Jest-compatible API.",
+      "url": "https://vitest.dev/",
+      "source": "Vitest docs"
+    },
+    "weasyprint": {
+      "label": "WeasyPrint",
+      "kind": "library",
+      "summary": "A Python library that renders HTML and CSS into PDF documents, useful for generating styled reports and invoices.",
+      "url": "https://weasyprint.org/",
+      "source": "WeasyPrint"
+    },
+    "web-audio": {
+      "label": "Web Audio API",
+      "kind": "web-api",
+      "summary": "A browser API for processing and synthesizing audio with high precision inside web applications.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API",
+      "source": "MDN Web Docs"
+    },
+    "web-speech": {
+      "label": "Web Speech API",
+      "kind": "web-api",
+      "summary": "A browser API that provides speech recognition and speech synthesis for voice-enabled web applications.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API",
+      "source": "MDN Web Docs"
+    },
+    "web-workers": {
+      "label": "Web Workers",
+      "kind": "web-api",
+      "summary": "A browser feature that runs JavaScript in background threads so heavy work does not block the page.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
+      "source": "MDN Web Docs"
+    },
+    "webassembly": {
+      "label": "WebAssembly",
+      "kind": "standard",
+      "summary": "A binary instruction format that runs compiled code near-native speed inside web browsers.",
+      "url": "https://webassembly.org/",
+      "source": "WebAssembly.org"
+    },
+    "webgl": {
+      "label": "WebGL",
+      "kind": "web-api",
+      "summary": "A JavaScript API for rendering interactive 2D and 3D graphics in browsers using the GPU.",
+      "url": "https://www.khronos.org/webgl/",
+      "source": "Khronos Group"
+    },
+    "webgpu": {
+      "label": "WebGPU",
+      "kind": "web-api",
+      "summary": "A browser API that gives web applications low-level access to GPU hardware for rendering and computation.",
+      "url": "https://www.w3.org/TR/webgpu/",
+      "source": "W3C"
+    },
+    "webllm": {
+      "label": "WebLLM",
+      "kind": "library",
+      "summary": "An open-source engine that runs large language models entirely in the browser using WebGPU acceleration.",
+      "url": "https://webllm.mlc.ai/",
+      "source": "WebLLM"
+    },
+    "webrtc": {
+      "label": "WebRTC",
+      "kind": "standard",
+      "summary": "An open standard that enables real-time audio, video, and data communication directly between browsers.",
+      "url": "https://webrtc.org/",
+      "source": "WebRTC"
+    },
+    "xtermjs": {
+      "label": "xterm.js",
+      "kind": "library",
+      "summary": "A JavaScript library that renders a full terminal emulator inside the browser, used for web-based shells and log viewers.",
+      "url": "https://xtermjs.org/",
+      "source": "xterm.js"
+    },
+    "yaml": {
+      "label": "YAML",
+      "kind": "format",
+      "summary": "A human-readable text format for configuration and data serialization using indentation.",
+      "url": "https://yaml.org/",
+      "source": "YAML.org"
+    },
+    "zip": {
+      "label": "ZIP",
+      "kind": "format",
+      "summary": "A widely used archive format that compresses files and bundles many of them into one container.",
+      "url": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+      "source": "PKWARE"
     }
   },
   "aliases": {
-    "react.js": "react",
-    "reactjs": "react",
-    "react 19": "react",
-    "vitejs": "vite",
-    "vite.js": "vite",
+    "@google/genai": "google-genai",
+    "AudioWorklet": "web-audio",
+    "better sqlite3": "better-sqlite3",
+    "bettersqlite3": "better-sqlite3",
+    "Bootstrap 5": "bootstrap",
+    "Browser Speech Synthesis": "web-speech",
+    "Canvas 2D": "canvas",
+    "CSS3": "css",
     "express.js": "express",
     "expressjs": "express",
+    "Godot 4": "godot",
+    "Godot 4.7": "godot",
+    "HTML/CSS": "html",
+    "HTML5": "html",
+    "Jupyter Notebook": "jupyter",
+    "kokoro-js": "kokoro-tts",
+    "MPS/Metal": "mps-metal",
     "node": "nodejs",
-    "node.js": "nodejs",
     "node js": "nodejs",
-    "bettersqlite3": "better-sqlite3",
-    "better sqlite3": "better-sqlite3",
-    "sqlite3": "sqlite",
-    "sql.js": "sqlite",
-    "sqljs": "sqlite",
-    "sqlite 3": "sqlite",
+    "node.js": "nodejs",
+    "py-test": "pytest",
     "py.test": "pytest",
-    "py-test": "pytest"
+    "pygame-ce": "pygame",
+    "Python 3.12": "python",
+    "react 19": "react",
+    "react.js": "react",
+    "reactjs": "react",
+    "sql.js": "sqlite",
+    "SQLite (sql.js/WASM)": "sqlite",
+    "sqlite 3": "sqlite",
+    "sqlite3": "sqlite",
+    "sqljs": "sqlite",
+    "vite.js": "vite",
+    "vitejs": "vite",
+    "WASM": "webassembly",
+    "WASM Runtimes": "webassembly",
+    "Web Audio": "web-audio"
   }
 }

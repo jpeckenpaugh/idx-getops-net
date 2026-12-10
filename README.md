@@ -35,15 +35,17 @@ generated pages. It adds an INDEX mascot in the bottom-right corner and
 shows a one-time session greeting unless the visitor arrived from another
 network site. The mascot wears a small SVG accessory for the selected topic and
 uses subtle eye expressions for blinking, looking around, thinking during view
-changes, and idle gestures.
+changes, and idle gestures. Topic buttons carry plain-language tooltips, and
+each topic page repeats its summary above the project list.
 Project listings use Livive thumbnails and hover-play demo previews; opening a
 project autoplays its demo video. TLDR views use Live, GitHub, Livive, and GRAIL
 links. Technology chips in the TLDR view use `idx-glossary.json` for hover/focus
-definitions and official documentation links; clicking one opens a term view
-with related projects ranked by similarity to the current project. View changes
-fade the bubble content, tween the window size, then reveal the new content in
-staggered sections. The script tag carries a cache-busting version query; bump
-it when `idx.js` changes.
+definitions and official documentation links; the glossary covers every
+technology label in the catalog. Clicking a chip opens a term view with related
+projects ranked by similarity to the current project. View changes fade the
+bubble content, tween the window size, then reveal the new content in staggered
+sections. The script tag carries a cache-busting version query; bump it when
+`idx.js` changes.
 
 The topic catalog at `https://idx.getops.net/idx-assistant.json` is generated
 from GRAIL's repository index and Livive's project metadata. Regenerate it with:

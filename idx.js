@@ -18,8 +18,8 @@
   ]);
   const SESSION_KEY = "idx-agent-greeted-v1";
   const PITCH_KEY = "idx-pitch-seen-v1";
-  const CATALOG_URL = "https://idx.getops.net/idx-assistant.json?v=4";
-  const GLOSSARY_URL = "https://idx.getops.net/idx-glossary.json?v=1";
+  const CATALOG_URL = "https://idx.getops.net/idx-assistant.json?v=5";
+  const GLOSSARY_URL = "https://idx.getops.net/idx-glossary.json?v=2";
   const HINT_COLOR = "#b45309";
   const HINT_RING = "rgba(180, 83, 9, .32)";
   const HINT_BG = "rgba(180, 83, 9, .08)";
@@ -124,11 +124,11 @@
       )
       .catch(() => null);
 
-  const chip = (attributes, label) => {
+  const chip = (attributes, label, className = "chip") => {
     const attrs = Object.entries(attributes)
       .map(([name, value]) => `data-${name}="${escapeHtml(value)}"`)
       .join(" ");
-    return `<button type="button" class="chip" ${attrs}>${escapeHtml(label)}</button>`;
+    return `<button type="button" class="${className}" ${attrs}>${escapeHtml(label)}</button>`;
   };
 
   const normalizeTech = (item) => {
@@ -318,6 +318,41 @@
           border-color: #2563eb;
           color: #2563eb;
           outline: none;
+        }
+        .chip-topic {
+          padding: .58rem .95rem;
+          border-color: #c7d2e5;
+          border-radius: .65rem;
+          background: linear-gradient(#ffffff, #eef3fb);
+          box-shadow:
+            0 1px 2px rgba(15, 23, 42, .08),
+            inset 0 1px 0 #fff;
+          font-size: 1rem;
+          font-weight: 600;
+          transition:
+            transform 120ms ease,
+            border-color 120ms ease,
+            box-shadow 120ms ease,
+            color 120ms ease;
+        }
+        .chip-topic:hover,
+        .chip-topic:focus-visible {
+          transform: translateY(-1px);
+          box-shadow:
+            0 4px 10px rgba(37, 99, 235, .16),
+            inset 0 1px 0 #fff;
+        }
+        .chip-topic:active {
+          transform: translateY(0);
+          box-shadow:
+            0 1px 2px rgba(15, 23, 42, .12),
+            inset 0 1px 2px rgba(15, 23, 42, .08);
+        }
+        .topic-summary {
+          margin: 0 0 .7rem;
+          color: #4b5563;
+          font-size: .95rem;
+          line-height: 1.45;
         }
         .back {
           margin: 0 0 .45rem;
@@ -1312,10 +1347,25 @@
     };
 
     const showTip = (chip, pinned = false) => {
-      if (!chip || !chip.dataset || !chip.dataset.term) {
+      if (!chip || !chip.dataset) {
+        return;
+      }
+      const plain =
+        chip.dataset.tipSummary || chip.dataset.tipLabel
+          ? {
+              label: chip.dataset.tipLabel || chip.textContent.trim(),
+              summary: chip.dataset.tipSummary || "",
+              url: chip.dataset.tipUrl || "",
+            }
+          : null;
+      if (!plain && !chip.dataset.term) {
         return;
       }
       cancelTipHide();
+      if (plain) {
+        renderTip(chip, plain, pinned);
+        return;
+      }
       const term = chip.dataset.term;
       const token = ++tipToken;
       const cached = glossaryEntry(glossaryData, term);
@@ -1337,8 +1387,13 @@
     const chipFrom = (node) =>
       node && node.closest ? node.closest(".tag-tip") : null;
 
+    const tipTargetFrom = (node) =>
+      node && node.closest
+        ? node.closest(".tag-tip, .chip[data-tip-summary]")
+        : null;
+
     bubble.addEventListener("pointerover", (event) => {
-      const chip = chipFrom(event.target);
+      const chip = tipTargetFrom(event.target);
       if (!chip) {
         return;
       }
@@ -1350,7 +1405,7 @@
     });
 
     bubble.addEventListener("pointerout", (event) => {
-      const chip = chipFrom(event.target);
+      const chip = tipTargetFrom(event.target);
       if (!chip) {
         return;
       }
@@ -1362,14 +1417,14 @@
     });
 
     bubble.addEventListener("focusin", (event) => {
-      const chip = chipFrom(event.target);
+      const chip = tipTargetFrom(event.target);
       if (chip) {
         showTip(chip, false);
       }
     });
 
     bubble.addEventListener("focusout", (event) => {
-      const chip = chipFrom(event.target);
+      const chip = tipTargetFrom(event.target);
       if (!chip) {
         return;
       }
@@ -1429,7 +1484,11 @@
           path.includes(tip) ||
           path.some(
             (node) =>
-              node && node.classList && node.classList.contains("tag-tip"),
+              node &&
+              node.classList &&
+              (node.classList.contains("tag-tip") ||
+                (node.classList.contains("chip") &&
+                  node.dataset.tipSummary)),
           )
         ) {
           return;
@@ -1448,7 +1507,16 @@
         <div class="chips">
           ${catalogData.topics
             .map((topic) =>
-              chip({ topic: topic.id }, topic.label),
+              chip(
+                {
+                  topic: topic.id,
+                  "tip-label": topic.label,
+                  "tip-summary":
+                    topic.description || "",
+                },
+                topic.label,
+                "chip chip-topic",
+              ),
             )
             .join("")}
         </div>
@@ -1479,6 +1547,11 @@
       return `
         <button type="button" class="back" data-action="back">← All topics</button>
         <div class="prompt">${escapeHtml(topic.label)}</div>
+        ${
+          topic.description
+            ? `<p class="topic-summary">${escapeHtml(topic.description)}</p>`
+            : ""
+        }
         <div class="chips">${subtopics}</div>
         ${
           featured
