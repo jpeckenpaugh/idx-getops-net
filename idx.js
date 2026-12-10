@@ -166,7 +166,7 @@
       media.thumb || poster
         ? `<span class="project-media">
             ${media.thumb ? `<img src="${escapeHtml(media.thumb)}" alt="" loading="lazy" decoding="async">` : ""}
-            ${media.video ? `<video muted loop playsinline autoplay preload="none" poster="${escapeHtml(poster)}" data-src="${escapeHtml(media.video)}" aria-hidden="true"></video>` : ""}
+            ${media.video ? `<video muted loop playsinline preload="none" poster="${escapeHtml(poster)}" data-src="${escapeHtml(media.video)}" aria-hidden="true"></video>` : ""}
           </span>`
         : `<span class="project-media project-media-empty" aria-hidden="true"></span>`;
     const attrs = [
@@ -192,7 +192,7 @@
     const media = project.media || {};
     const poster = media.poster || media.thumb;
     const mediaHtml = media.video
-      ? `<div class="detail-media"><video controls playsinline preload="none" poster="${escapeHtml(poster || "")}" src="${escapeHtml(media.video)}"></video></div>`
+      ? `<div class="detail-media"><video controls autoplay muted loop playsinline preload="none" poster="${escapeHtml(poster || "")}" src="${escapeHtml(media.video)}"></video></div>`
       : poster
         ? `<div class="detail-media"><img src="${escapeHtml(poster)}" alt="" loading="lazy"></div>`
         : "";
@@ -264,8 +264,8 @@
           gap: .5rem;
         }
         .bubble {
-          max-width: min(22rem, calc(100vw - 2rem));
-          max-height: min(70vh, 32rem);
+          max-width: min(34rem, calc(100vw - 2rem));
+          max-height: min(82vh, 46rem);
           overflow: auto;
           overscroll-behavior: contain;
           padding: .7rem .9rem;
@@ -590,8 +590,8 @@
           opacity: 1;
         }
         .mascot {
-          width: 52px;
-          height: 52px;
+          width: 104px;
+          height: 104px;
           padding: 0;
           border: 0;
           background: transparent;
@@ -1450,10 +1450,8 @@
       `;
     };
 
-    let projectObserver = null;
     let activateProjectVideos = () => {};
     let stopAllProjectVideos = () => {};
-
     const contentSize = (element) => {
       const style = window.getComputedStyle(element);
       return {
@@ -1935,43 +1933,48 @@
     };
 
     activateProjectVideos = () => {
-      if (projectObserver) {
-        projectObserver.disconnect();
-        projectObserver = null;
-      }
-      const cards = Array.from(bubble.querySelectorAll(".project")).filter(
-        (card) => card.querySelector("video[data-src]"),
-      );
-      if (!cards.length) {
+      const detailVideo = bubble.querySelector(".detail-media video");
+      if (!detailVideo) {
         return;
       }
-      if (typeof IntersectionObserver !== "function") {
-        cards.forEach(startProjectVideo);
-        return;
+      detailVideo.muted = true;
+      const playing = detailVideo.play();
+      if (playing && playing.catch) {
+        playing.catch(() => {});
       }
-      projectObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              startProjectVideo(entry.target);
-            } else {
-              stopProjectVideo(entry.target);
-            }
-          });
-        },
-        { root: bubble, threshold: 0.25 },
-      );
-      cards.forEach((card) => projectObserver.observe(card));
-      cards.forEach(startProjectVideo);
     };
 
     stopAllProjectVideos = () => {
-      if (projectObserver) {
-        projectObserver.disconnect();
-        projectObserver = null;
-      }
       bubble.querySelectorAll(".project").forEach(stopProjectVideo);
+      bubble.querySelectorAll(".detail-media video").forEach((video) => {
+        video.pause();
+        try {
+          video.currentTime = 0;
+        } catch (error) {}
+      });
     };
+
+    bubble.addEventListener("pointerover", (event) => {
+      if (event.pointerType === "touch") {
+        return;
+      }
+      const card = event.target.closest(".project");
+      if (!card || (event.relatedTarget && card.contains(event.relatedTarget))) {
+        return;
+      }
+      startProjectVideo(card);
+    });
+
+    bubble.addEventListener("pointerout", (event) => {
+      if (event.pointerType === "touch") {
+        return;
+      }
+      const card = event.target.closest(".project");
+      if (!card || (event.relatedTarget && card.contains(event.relatedTarget))) {
+        return;
+      }
+      stopProjectVideo(card);
+    });
 
     if (seen || fromNetwork) {
       return;
