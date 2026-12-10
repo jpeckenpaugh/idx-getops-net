@@ -28,6 +28,13 @@ from `https://idx.getops.net/<domain>/`. It allows `/`, `/index.html`, and
 `/favicon.ico`, redirects `www` to the apex host, and returns the icon MIME type
 for favicons.
 
+## Network agent
+
+[`idx.js`](idx.js) is served at `https://idx.getops.net/idx.js` and included on
+generated pages. It adds a small INDEX mascot in the bottom-right corner and
+shows a one-time session greeting unless the visitor arrived from another
+network site.
+
 ## Usage
 
 ```sh
