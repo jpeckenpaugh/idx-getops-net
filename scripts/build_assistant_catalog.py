@@ -192,7 +192,7 @@ def project_sort_key(project):
     )
 
 
-def build_project(livive, grail_by_slug):
+def build_project(livive, grail_by_slug, livive_root):
     key = livive.get("key")
     grail = grail_by_slug.get(key, {})
     fallback_category = LIVIVE_TO_GRAIL.get(livive.get("category"), "uncategorized")
@@ -215,23 +215,68 @@ def build_project(livive, grail_by_slug):
         and livive.get("live_url")
         and livive.get("live_ok") is not False
     )
+
+    def livive_url(relative):
+        return "https://www.livive.net/" + str(relative).lstrip("/")
+
     thumb = livive.get("thumb")
     if thumb and not thumb.startswith("http"):
-        thumb = "https://www.livive.net/" + thumb.lstrip("/")
+        thumb = livive_url(thumb)
+
+    poster_file = livive_root / "previews" / ("%s.webp" % key)
+    video_file = livive_root / "previews" / ("%s.webm" % key)
+    preview_dir = livive_root / "previews" / key
+    previews = []
+    if preview_dir.is_dir():
+        previews = [
+            livive_url("previews/%s/%s" % (key, path.name))
+            for path in sorted(preview_dir.glob("*.png"))[:5]
+        ]
+
+    poster = (
+        livive_url("previews/%s.webp" % key)
+        if poster_file.is_file()
+        else thumb
+    )
+    video = livive_url("previews/%s.webm" % key) if video_file.is_file() else None
+
+    links = {
+        "livive": "https://www.livive.net/p/%s/" % key,
+        "github": livive.get("repo_url") or grail.get("url"),
+    }
+    if live and livive.get("live_url"):
+        links["live"] = livive.get("live_url")
+    if key in grail_by_slug:
+        links["grail"] = (
+            "https://grail.livive.net/?view=timeline&repo=%s" % key
+        )
 
     return {
         "id": key,
         "title": livive.get("display_title") or key,
         "tagline": short(livive.get("tagline") or livive.get("short_description") or ""),
+        "tldr": short(
+            livive.get("short_description") or livive.get("tagline") or "",
+            260,
+        ),
+        "about": short(livive.get("long_description") or "", 560),
         "url": "https://www.livive.net/p/%s/" % key,
         "repo": livive.get("repo_url") or grail.get("url"),
         "demo": livive.get("live_url") if live else None,
         "thumb": thumb or None,
+        "media": {
+            "thumb": thumb or None,
+            "poster": poster or None,
+            "video": video,
+            "previews": previews,
+        },
         "live": live,
         "featured": bool(livive.get("featured")),
         "category": category,
         "categories": sorted(set((grail.get("categories") or []) + [category])),
         "tags": sorted(tags),
+        "tech": list(livive.get("tech") or []),
+        "links": links,
     }
 
 
@@ -293,6 +338,11 @@ def main():
         type=Path,
         default=ROOT.parent / "www-livive-net/projects.json",
     )
+    parser.add_argument(
+        "--livive-root",
+        type=Path,
+        default=ROOT.parent / "www-livive-net",
+    )
     parser.add_argument("--out", type=Path, default=ROOT / "idx-assistant.json")
     args = parser.parse_args()
 
@@ -305,7 +355,7 @@ def main():
 
     projects = {}
     for livive_project in livive.get("projects", []):
-        project = build_project(livive_project, grail_by_slug)
+        project = build_project(livive_project, grail_by_slug, args.livive_root)
         if project["id"]:
             projects[project["id"]] = project
 

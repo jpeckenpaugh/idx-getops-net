@@ -18,7 +18,7 @@
   ]);
   const SESSION_KEY = "idx-agent-greeted-v1";
   const PITCH_KEY = "idx-pitch-seen-v1";
-  const CATALOG_URL = "https://idx.getops.net/idx-assistant.json?v=1";
+  const CATALOG_URL = "https://idx.getops.net/idx-assistant.json?v=2";
   const HINT_COLOR = "#b45309";
   const HINT_RING = "rgba(180, 83, 9, .32)";
   const HINT_BG = "rgba(180, 83, 9, .08)";
@@ -120,13 +120,77 @@
     return `<button type="button" class="chip" ${attrs}>${escapeHtml(label)}</button>`;
   };
 
-  const projectHtml = (project) => `
-    <a class="project" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">
-      <span class="project-title">${escapeHtml(project.title)}</span>
-      ${project.live ? '<span class="live">Live</span>' : ""}
-      <span class="project-desc">${escapeHtml(project.tagline)}</span>
-    </a>
-  `;
+  const projectHtml = (project, context = {}) => {
+    const media = project.media || {};
+    const poster = media.poster || media.thumb || "";
+    const mediaHtml =
+      media.thumb || poster
+        ? `<span class="project-media">
+            ${media.thumb ? `<img src="${escapeHtml(media.thumb)}" alt="" loading="lazy" decoding="async">` : ""}
+            ${media.video ? `<video muted loop playsinline preload="none" poster="${escapeHtml(poster)}" data-src="${escapeHtml(media.video)}" aria-hidden="true"></video>` : ""}
+          </span>`
+        : `<span class="project-media project-media-empty" aria-hidden="true"></span>`;
+    const attrs = [
+      `data-project="${escapeHtml(project.id)}"`,
+      context.topic ? `data-topic="${escapeHtml(context.topic)}"` : "",
+      context.subtopic ? `data-subtopic="${escapeHtml(context.subtopic)}"` : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    return `
+      <button type="button" class="project" ${attrs}>
+        ${mediaHtml}
+        <span class="project-body">
+          <span class="project-title">${escapeHtml(project.title)}${project.live ? ' <span class="live">Live</span>' : ""}</span>
+          <span class="project-desc">${escapeHtml(project.tagline)}</span>
+        </span>
+      </button>
+    `;
+  };
+
+  const projectDetailHtml = (project, context = {}) => {
+    const links = project.links || {};
+    const media = project.media || {};
+    const poster = media.poster || media.thumb;
+    const mediaHtml = media.video
+      ? `<div class="detail-media"><video controls playsinline preload="none" poster="${escapeHtml(poster || "")}" src="${escapeHtml(media.video)}"></video></div>`
+      : poster
+        ? `<div class="detail-media"><img src="${escapeHtml(poster)}" alt="" loading="lazy"></div>`
+        : "";
+    const backAttrs = context.subtopic
+      ? `data-action="subtopic" data-topic="${escapeHtml(context.topic)}" data-subtopic="${escapeHtml(context.subtopic)}"`
+      : context.topic
+        ? `data-action="topic" data-topic="${escapeHtml(context.topic)}"`
+        : `data-action="topics"`;
+    const tech = (project.tech || [])
+      .map((item) => `<span class="tag">${escapeHtml(item)}</span>`)
+      .join("");
+    const linkHtml = [
+      links.live
+        ? `<a class="detail-link primary" href="${escapeHtml(links.live)}" target="_blank" rel="noopener noreferrer">Open live demo</a>`
+        : "",
+      links.github
+        ? `<a class="detail-link" href="${escapeHtml(links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>`
+        : "",
+      links.livive
+        ? `<a class="detail-link" href="${escapeHtml(links.livive)}" target="_blank" rel="noopener noreferrer">Livive</a>`
+        : "",
+      links.grail
+        ? `<a class="detail-link" href="${escapeHtml(links.grail)}" target="_blank" rel="noopener noreferrer">GRAIL</a>`
+        : "",
+    ]
+      .filter(Boolean)
+      .join("");
+    return `
+      <button type="button" class="back" ${backAttrs}>← Back</button>
+      ${mediaHtml}
+      <div class="prompt detail-title">${escapeHtml(project.title)}</div>
+      <p class="detail-tagline">${escapeHtml(project.tagline)}</p>
+      <p class="detail-tldr">${escapeHtml(project.tldr || project.tagline)}</p>
+      ${tech ? `<div class="tech">${tech}</div>` : ""}
+      ${linkHtml ? `<div class="detail-links">${linkHtml}</div>` : ""}
+    `;
+  };
 
   const start = () => {
     if (document.getElementById("idx-agent")) {
@@ -240,18 +304,54 @@
           margin-top: .5rem;
         }
         .project {
-          display: block;
-          padding: .45rem .55rem;
+          display: flex;
+          align-items: flex-start;
+          gap: .55rem;
+          width: 100%;
+          padding: .45rem;
           border: 1px solid #e5e7eb;
           border-radius: .55rem;
           background: #fff;
           color: inherit;
-          text-decoration: none;
+          font: inherit;
+          text-align: left;
+          cursor: pointer;
         }
         .project:hover,
         .project:focus-visible {
           border-color: #2563eb;
           outline: none;
+        }
+        .project-media {
+          position: relative;
+          flex: 0 0 72px;
+          width: 72px;
+          height: 48px;
+          overflow: hidden;
+          border-radius: .35rem;
+          background: #e5e7eb;
+        }
+        .project-media img,
+        .project-media video {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: opacity 150ms ease;
+        }
+        .project-media video {
+          opacity: 0;
+        }
+        .project.is-playing .project-media video {
+          opacity: 1;
+        }
+        .project.is-playing .project-media img {
+          opacity: 0;
+        }
+        .project-body {
+          min-width: 0;
+          flex: 1;
         }
         .project-title {
           display: block;
@@ -264,6 +364,75 @@
           color: #6b7280;
           font-size: .78rem;
           line-height: 1.35;
+        }
+        .detail-media {
+          position: relative;
+          aspect-ratio: 16 / 10;
+          margin: .35rem 0 .6rem;
+          overflow: hidden;
+          border-radius: .5rem;
+          background: #000;
+        }
+        .detail-media img,
+        .detail-media video {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .detail-title {
+          margin-bottom: .2rem;
+          font-size: 1rem;
+        }
+        .detail-tagline {
+          margin: 0 0 .45rem;
+          color: #4b5563;
+          font-size: .85rem;
+          font-weight: 600;
+        }
+        .detail-tldr {
+          margin: 0 0 .45rem;
+          font-size: .85rem;
+        }
+        .tech {
+          display: flex;
+          flex-wrap: wrap;
+          gap: .25rem;
+          margin: .45rem 0;
+        }
+        .tag {
+          padding: .12rem .4rem;
+          border: 1px solid #e5e7eb;
+          border-radius: 999px;
+          background: #f9fafb;
+          color: #4b5563;
+          font-size: .68rem;
+        }
+        .detail-links {
+          display: flex;
+          flex-wrap: wrap;
+          gap: .35rem;
+          margin-top: .55rem;
+        }
+        .detail-link {
+          padding: .3rem .55rem;
+          border: 1px solid #d1d5db;
+          border-radius: 999px;
+          color: #2563eb;
+          font-size: .78rem;
+          font-weight: 600;
+          text-decoration: none;
+        }
+        .detail-link:hover,
+        .detail-link:focus-visible {
+          border-color: #2563eb;
+          outline: none;
+        }
+        .detail-link.primary {
+          background: #2563eb;
+          border-color: #2563eb;
+          color: #fff;
         }
         .live {
           display: inline-block;
@@ -636,7 +805,7 @@
       const featured = topic.projects
         .map((id) => catalogData.projects[id])
         .filter(Boolean)
-        .map(projectHtml)
+        .map((project) => projectHtml(project, { topic: topic.id }))
         .join("");
       return `
         <button type="button" class="back" data-action="topics">← All topics</button>
@@ -664,7 +833,12 @@
       const projects = subtopic.projects
         .map((id) => catalogData.projects[id])
         .filter(Boolean)
-        .map(projectHtml)
+        .map((project) =>
+          projectHtml(project, {
+            topic: topic.id,
+            subtopic: subtopic.id,
+          }),
+        )
         .join("");
       return `
         <button type="button" class="back" data-action="topic" data-topic="${escapeHtml(topic.id)}">← ${escapeHtml(topic.label)}</button>
@@ -672,6 +846,10 @@
         <div class="projects">${projects}</div>
       `;
     };
+
+    let projectObserver = null;
+    let activateProjectVideos = () => {};
+    let stopAllProjectVideos = () => {};
 
     const showBubble = (html) => {
       if (hideFadeTimer) {
@@ -682,6 +860,7 @@
       bubble.hidden = false;
       void bubble.offsetWidth;
       bubble.classList.add("is-visible");
+      activateProjectVideos();
     };
 
     const swapBubble = (html, after) => {
@@ -695,6 +874,7 @@
         bubble.innerHTML = html;
         void bubble.offsetWidth;
         bubble.classList.add("is-visible");
+        activateProjectVideos();
         if (after) {
           after();
         }
@@ -750,6 +930,7 @@
       }
       settlePulse();
       clearAccessory();
+      stopAllProjectVideos();
       bubble.classList.remove("is-visible");
       hideFadeTimer = window.setTimeout(() => {
         bubble.hidden = true;
@@ -834,10 +1015,29 @@
       if (!button || !catalogData) {
         return;
       }
+      if (button.dataset.project) {
+        const project = catalogData.projects[button.dataset.project];
+        if (project) {
+          swapBubble(
+            projectDetailHtml(project, {
+              topic: button.dataset.topic,
+              subtopic: button.dataset.subtopic,
+            }),
+          );
+        }
+        return;
+      }
       const action = button.dataset.action;
       if (action === "topics") {
         clearAccessory();
         swapBubble(topicMenuHtml());
+        return;
+      }
+      if (action === "subtopic") {
+        setAccessory(button.dataset.topic);
+        swapBubble(
+          subtopicHtml(button.dataset.topic, button.dataset.subtopic),
+        );
         return;
       }
       if (action === "topic") {
@@ -857,6 +1057,81 @@
         swapBubble(topicHtml(button.dataset.topic));
       }
     });
+
+    const startProjectVideo = (card) => {
+      if (reduceMotion) {
+        return;
+      }
+      const video = card.querySelector("video[data-src]");
+      if (!video) {
+        return;
+      }
+      if (!video.getAttribute("src")) {
+        video.src = video.dataset.src;
+        video.addEventListener(
+          "error",
+          () => card.classList.remove("is-playing"),
+          { once: true },
+        );
+      }
+      const playing = video.play();
+      if (playing && playing.catch) {
+        playing.catch(() => card.classList.remove("is-playing"));
+      }
+      card.classList.add("is-playing");
+    };
+
+    const stopProjectVideo = (card) => {
+      const video = card.querySelector("video");
+      if (video) {
+        video.pause();
+        try {
+          video.currentTime = 0;
+        } catch (error) {}
+      }
+      card.classList.remove("is-playing");
+    };
+
+    activateProjectVideos = () => {
+      if (projectObserver) {
+        projectObserver.disconnect();
+        projectObserver = null;
+      }
+      if (reduceMotion) {
+        return;
+      }
+      const cards = Array.from(bubble.querySelectorAll(".project")).filter(
+        (card) => card.querySelector("video[data-src]"),
+      );
+      if (!cards.length) {
+        return;
+      }
+      if (typeof IntersectionObserver !== "function") {
+        cards.forEach(startProjectVideo);
+        return;
+      }
+      projectObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              startProjectVideo(entry.target);
+            } else {
+              stopProjectVideo(entry.target);
+            }
+          });
+        },
+        { root: bubble, threshold: 0.25 },
+      );
+      cards.forEach((card) => projectObserver.observe(card));
+    };
+
+    stopAllProjectVideos = () => {
+      if (projectObserver) {
+        projectObserver.disconnect();
+        projectObserver = null;
+      }
+      bubble.querySelectorAll(".project").forEach(stopProjectVideo);
+    };
 
     if (seen || fromNetwork) {
       return;
