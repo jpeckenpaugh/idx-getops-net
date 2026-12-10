@@ -2,6 +2,7 @@
   "network": "SeekDepth",
   "properties": [
     {
+      "mark": "GO",
       "name": "GetOps",
       "sites": [
         {
@@ -25,6 +26,7 @@
       ]
     },
     {
+      "mark": "LB",
       "name": "Livibe",
       "sites": [
         {
@@ -48,6 +50,7 @@
       ]
     },
     {
+      "mark": "LV",
       "name": "Livive",
       "sites": [
         {
@@ -71,6 +74,7 @@
       ]
     },
     {
+      "mark": "LL",
       "name": "Lodolite",
       "sites": [
         {
@@ -94,6 +98,7 @@
       ]
     },
     {
+      "mark": "SD",
       "name": "SeekDepth",
       "sites": [
         {
@@ -126,5 +131,5 @@
       ]
     }
   ],
-  "schema_version": 1
+  "schema_version": 2
 }

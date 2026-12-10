@@ -11,7 +11,7 @@ use crate::model::{validate_domain, Property, Site, SiteStatus, TldRole};
 use crate::sha256;
 
 /// Current on-disk schema version.
-pub const SCHEMA_VERSION: u32 = 1;
+pub const SCHEMA_VERSION: u32 = 2;
 
 /// The network that owns every property in the initial index.
 pub const NETWORK_NAME: &str = "SeekDepth";
@@ -55,6 +55,7 @@ impl Manifest {
                 .as_object()
                 .ok_or_else(|| Error::new("each property must be a JSON object"))?;
             let name = required_string(property_object, "name")?;
+            let mark = required_string(property_object, "mark")?;
             let site_values = property_object
                 .get("sites")
                 .and_then(JsonValue::as_array)
@@ -64,7 +65,7 @@ impl Manifest {
             for site_value in site_values {
                 sites.push(parse_site(site_value)?);
             }
-            properties.push(Property { name, sites });
+            properties.push(Property { name, mark, sites });
         }
 
         let manifest = Self {
@@ -133,6 +134,7 @@ impl Manifest {
         }
 
         let mut property_names = BTreeSet::new();
+        let mut property_marks = BTreeSet::new();
         let mut domains = BTreeSet::new();
 
         for property in &self.properties {
@@ -143,6 +145,20 @@ impl Manifest {
                 return Err(Error::new(format!(
                     "duplicate property name {:?}",
                     property.name
+                )));
+            }
+            if property.mark.len() != 2
+                || !property.mark.bytes().all(|byte| byte.is_ascii_uppercase())
+            {
+                return Err(Error::new(format!(
+                    "property {:?} mark {:?} must be exactly two uppercase ASCII letters",
+                    property.name, property.mark
+                )));
+            }
+            if !property_marks.insert(property.mark.as_str()) {
+                return Err(Error::new(format!(
+                    "duplicate property mark {:?}",
+                    property.mark
                 )));
             }
             if property.sites.is_empty() {
@@ -184,6 +200,12 @@ impl Manifest {
 
     pub fn site(&self, domain: &str) -> Option<&Site> {
         self.sites().find(|site| site.domain == domain)
+    }
+
+    pub fn property(&self, name: &str) -> Option<&Property> {
+        self.properties
+            .iter()
+            .find(|property| property.name == name)
     }
 
     pub fn site_mut(&mut self, domain: &str) -> Option<&mut Site> {
@@ -271,6 +293,13 @@ mod tests {
             ]
         );
 
+        let marks: Vec<_> = manifest
+            .properties
+            .iter()
+            .map(|property| property.mark.as_str())
+            .collect();
+        assert_eq!(marks, vec!["GO", "LB", "LV", "LL", "SD"]);
+
         assert_eq!(
             manifest.site("getops.net").unwrap().tld_role,
             TldRole::Enterprise
@@ -314,5 +343,13 @@ mod tests {
         let mut wrong_role = Manifest::from_json(SEED).unwrap();
         wrong_role.properties[0].sites[0].tld_role = TldRole::Studio;
         assert!(wrong_role.validate().is_err());
+
+        let mut bad_mark = Manifest::from_json(SEED).unwrap();
+        bad_mark.properties[0].mark = "G".to_string();
+        assert!(bad_mark.validate().is_err());
+
+        let mut duplicate_mark = Manifest::from_json(SEED).unwrap();
+        duplicate_mark.properties[1].mark = "GO".to_string();
+        assert!(duplicate_mark.validate().is_err());
     }
 }

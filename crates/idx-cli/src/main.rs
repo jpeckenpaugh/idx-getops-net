@@ -235,6 +235,23 @@ fn build_into(manifest: &Manifest, output_dir: &Path) -> Result<usize, String> {
             idx_core::render_network_page(manifest, &site.domain),
         )
         .map_err(|error| format!("failed to write {}/index.html: {error}", site_dir.display()))?;
+        let mark = manifest
+            .property(&site.property)
+            .map(|property| property.mark.as_str())
+            .ok_or_else(|| {
+                format!(
+                    "site {} belongs to unknown property {}",
+                    site.domain, site.property
+                )
+            })?;
+        let favicon = idx_core::render_favicon(mark)
+            .map_err(|error| format!("failed to render favicon for {}: {error}", site.domain))?;
+        fs::write(site_dir.join("favicon.ico"), favicon).map_err(|error| {
+            format!(
+                "failed to write {}/favicon.ico: {error}",
+                site_dir.display()
+            )
+        })?;
         fs::write(
             site_dir.join("CNAME"),
             idx_core::cname_contents(&site.domain),
@@ -321,7 +338,7 @@ fn usage_text() -> &'static str {
        list      List properties, domains, roles, and statuses\n\
        set       Update a site field and rewrite the manifest\n\
        export    Emit canonical manifest JSON\n\
-       build     Generate deterministic HTML + CNAME files\n\
+       build     Generate deterministic HTML, favicon, and CNAME files\n\
        verify    Validate the manifest and check its SHA-256\n\
      \n\
      OPTIONS:\n\
@@ -362,10 +379,22 @@ mod tests {
         let count = build_into(&manifest, &dir).unwrap();
         assert_eq!(count, 10);
         assert!(dir.join("getops.net/index.html").is_file());
+        assert!(dir.join("getops.net/favicon.ico").is_file());
         assert_eq!(
             fs::read_to_string(dir.join("getops.net/CNAME")).unwrap(),
             "getops.net\n"
         );
+
+        let favicon = fs::read(dir.join("getops.net/favicon.ico")).unwrap();
+        assert_eq!(&favicon[0..4], &[0, 0, 1, 0]);
+
+        for site in manifest.sites().filter(|site| site.domain != MATURE_DOMAIN) {
+            assert!(
+                dir.join(&site.domain).join("favicon.ico").is_file(),
+                "missing favicon for {}",
+                site.domain
+            );
+        }
 
         // The mature Livive site keeps its own established content.
         assert!(!dir.join("livive.net").exists());
@@ -376,13 +405,16 @@ mod tests {
         let first = fs::read_to_string(dir.join("getops.net/index.html")).unwrap();
         assert!(first.contains("SeekDepth Network"));
         assert!(first.contains("getops.net"));
+        assert!(first.contains("<link rel=\"icon\" href=\"favicon.ico\" sizes=\"any\">"));
         assert!(first.contains("https://www.livive.net/"));
         assert!(first.contains("https://seekdepth.net/"));
         assert!(first.contains("https://seekdepth.org/"));
 
         build_into(&manifest, &dir).unwrap();
         let second = fs::read_to_string(dir.join("getops.net/index.html")).unwrap();
+        let second_favicon = fs::read(dir.join("getops.net/favicon.ico")).unwrap();
         assert_eq!(first, second);
+        assert_eq!(favicon, second_favicon);
 
         fs::remove_dir_all(&dir).unwrap();
     }

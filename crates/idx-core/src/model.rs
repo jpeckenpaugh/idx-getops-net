@@ -239,19 +239,22 @@ impl Site {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Property {
     pub name: String,
+    pub mark: String,
     pub sites: Vec<Site>,
 }
 
 impl Property {
-    pub fn new(name: impl Into<String>, sites: Vec<Site>) -> Self {
+    pub fn new(name: impl Into<String>, mark: impl Into<String>, sites: Vec<Site>) -> Self {
         Self {
             name: name.into(),
+            mark: mark.into(),
             sites,
         }
     }
 
     pub fn to_value(&self) -> JsonValue {
         let mut object = BTreeMap::new();
+        object.insert("mark".to_string(), JsonValue::String(self.mark.clone()));
         object.insert("name".to_string(), JsonValue::String(self.name.clone()));
         object.insert(
             "sites".to_string(),

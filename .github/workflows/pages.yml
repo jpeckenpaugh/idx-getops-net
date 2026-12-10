@@ -24,8 +24,9 @@ jobs:
         run: cargo run -p idx-cli -- build --out dist/
       - name: Generate preview index
         run: |
+          cp dist/getops.net/favicon.ico dist/favicon.ico
           {
-            echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>idx.getops.net — Generated Previews</title></head><body>'
+            echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="any"><title>idx.getops.net — Generated Previews</title></head><body>'
             echo '<h1>idx.getops.net — Generated Site Previews</h1><ul>'
             for d in dist/*/; do
               name=$(basename "$d")

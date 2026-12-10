@@ -9,6 +9,7 @@
 extern crate alloc;
 
 pub mod error;
+pub mod favicon;
 pub mod html;
 pub mod json;
 pub mod manifest;
@@ -16,6 +17,7 @@ pub mod model;
 pub mod sha256;
 
 pub use error::{Error, Result};
+pub use favicon::render_favicon;
 pub use html::{cname_contents, render_network_page};
 pub use json::JsonValue;
 pub use manifest::{Manifest, SCHEMA_VERSION};

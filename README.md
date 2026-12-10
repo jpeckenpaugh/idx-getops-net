@@ -7,12 +7,12 @@ The initial manifest tracks the 11 domains from the first-browser index.
 
 | Crate | Purpose |
 | --- | --- |
-| `idx-core` | `#![no_std]` + `alloc` schema types, deterministic JSON, SHA-256, and HTML/CNAME generation. No external dependencies. |
+| `idx-core` | `#![no_std]` + `alloc` schema types, deterministic JSON, SHA-256, and HTML/favicon/CNAME generation. No external dependencies. |
 | `idx-cli` | `std` binary (`idx`) for inspecting, editing, exporting, building, and verifying the manifest. |
 
 `idx-core` models:
 
-- `Property` — a brand that owns one or more sites (e.g. `GetOps`)
+- `Property` — a brand that owns one or more sites, with a two-letter favicon mark (e.g. `GetOps` → `GO`)
 - `Site` — one domain belonging to a property
 - `TldRole` — `.net` = enterprise, `.org` = education, `.studio` = studio
 - `SiteStatus` — `live`, `coming-soon`, `offline`, `tls-error`, or `parked`
@@ -20,6 +20,13 @@ The initial manifest tracks the 11 domains from the first-browser index.
 The initial manifest lives in [`sites.json`](sites.json) and is organized under
 the parent network **SeekDepth** across five properties: `GetOps`, `Livibe`,
 `Livive`, `Lodolite`, and `SeekDepth`.
+
+## Cloudflare Worker
+
+[`worker.js`](worker.js) is the edge router that serves the published domains
+from `https://idx.getops.net/<domain>/`. It allows `/`, `/index.html`, and
+`/favicon.ico`, redirects `www` to the apex host, and returns the icon MIME type
+for favicons.
 
 ## Usage
 
@@ -35,7 +42,7 @@ cargo run -p idx-cli -- set getops.org title "GetOps Education"
 cargo run -p idx-cli -- export
 cargo run -p idx-cli -- export exported.json
 
-# Generate deterministic network pages and CNAME files
+# Generate deterministic network pages, favicons, and CNAME files
 cargo run -p idx-cli -- build              # every domain except livive.net -> dist/
 cargo run -p idx-cli -- build --out public
 
@@ -50,14 +57,16 @@ All commands accept `-f, --manifest <path>` (default: `sites.json`).
 
 ```text
 dist/<domain>/index.html
+dist/<domain>/favicon.ico
 dist/<domain>/CNAME
 ```
 
 Each `index.html` is the unified SeekDepth Network "Coming Soon" page. It names
 the current domain, lists all five properties with their roles and links to
-every site, and intentionally omits per-site diagnostics. The mature
-`livive.net` site is never overwritten by the generator, so `build` produces 10
-domains.
+every site, and intentionally omits per-site diagnostics. Each `favicon.ico` is
+generated deterministically from the property's two-letter `mark` as a silver
+grey rounded square. The mature `livive.net` site is never overwritten by the
+generator, so `build` produces 10 domains.
 
 Output is byte-for-byte deterministic: no timestamps, randomness, or
 environment-specific data are included. The SHA-256 fingerprint is computed
