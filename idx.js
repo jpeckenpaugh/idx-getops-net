@@ -216,6 +216,7 @@
     let pitchTimer = 0;
     let hideFadeTimer = 0;
     let messageTimer = 0;
+    let swapAnimation = null;
     let dismissed = false;
 
     const hide = () => {
@@ -234,6 +235,12 @@
       if (messageTimer) {
         window.clearTimeout(messageTimer);
         messageTimer = 0;
+      }
+      if (swapAnimation) {
+        try {
+          swapAnimation.cancel();
+        } catch (error) {}
+        swapAnimation = null;
       }
       settlePulse();
       bubble.classList.remove("is-visible");
@@ -260,8 +267,8 @@
         if (dismissed) {
           return;
         }
-        bubble.classList.remove("is-visible");
-        messageTimer = window.setTimeout(() => {
+
+        const showPitch = () => {
           if (dismissed) {
             return;
           }
@@ -273,7 +280,21 @@
           } catch (error) {}
           highlightLiveSite(true);
           scheduleHide();
-        }, transitionMs);
+        };
+
+        if (
+          reduceMotion ||
+          typeof bubble.animate !== "function"
+        ) {
+          showPitch();
+          return;
+        }
+
+        swapAnimation = bubble.animate(
+          [{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }],
+          { duration: 1000, easing: "steps(5, end)" },
+        );
+        messageTimer = window.setTimeout(showPitch, 500);
       }, 2500);
     }
 
