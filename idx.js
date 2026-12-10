@@ -29,6 +29,69 @@
     'Most of the Network is still taking shape, but <span class="idx-hint">livive.net</span> is live now with lots of apps, games, and learning experiences.';
   const TOPIC_PROMPT = "Hi there — which topic piques your interest?";
 
+  const ACCESSORIES = {
+    games: `
+      <g transform="translate(32 34) rotate(-10)">
+        <rect x="0" y="0" width="16" height="9" rx="4" fill="#0a0b0e"></rect>
+        <rect x="2.5" y="2.5" width="2.5" height="4" rx=".8" fill="#c6cfdb"></rect>
+        <rect x="1.25" y="3.75" width="5" height="1.5" rx=".7" fill="#c6cfdb"></rect>
+        <circle cx="12" cy="3.5" r="1.5" fill="#c6cfdb"></circle>
+        <circle cx="14.5" cy="6" r="1.5" fill="#c6cfdb"></circle>
+      </g>
+    `,
+    "ai-ml": `
+      <g transform="translate(14 1)">
+        <polygon points="12,0 24,5 12,10 0,5" fill="#0a0b0e"></polygon>
+        <path d="M5 7 v4 c0 2 14 2 14 0 V7" fill="#0a0b0e" opacity=".85"></path>
+        <line x1="23" y1="5" x2="23" y2="11" stroke="#0a0b0e" stroke-width="1.2"></line>
+        <circle cx="23" cy="12" r="1.2" fill="#b45309"></circle>
+      </g>
+    `,
+    "vision-kinematics": `
+      <g transform="translate(12 22)">
+        <rect x="0" y="0" width="28" height="8" rx="4" fill="none" stroke="#0a0b0e" stroke-width="1.8"></rect>
+        <circle cx="8" cy="4" r="3" fill="rgba(37,99,235,.15)" stroke="#0a0b0e" stroke-width="1.2"></circle>
+        <circle cx="20" cy="4" r="3" fill="rgba(37,99,235,.15)" stroke="#0a0b0e" stroke-width="1.2"></circle>
+        <line x1="11" y1="4" x2="17" y2="4" stroke="#0a0b0e" stroke-width="1.2"></line>
+      </g>
+    `,
+    "language-learning": `
+      <g transform="translate(14 2)">
+        <path d="M2 12 v-2 a10 10 0 0 1 20 0 v2" fill="none" stroke="#0a0b0e" stroke-width="2"></path>
+        <rect x="0" y="10" width="5" height="9" rx="2" fill="#0a0b0e"></rect>
+        <rect x="19" y="10" width="5" height="9" rx="2" fill="#0a0b0e"></rect>
+      </g>
+    `,
+    "dev-tools": `
+      <g transform="translate(31 34)">
+        <rect x="0" y="0" width="17" height="12" rx="2" fill="#0a0b0e"></rect>
+        <rect x="0" y="0" width="17" height="3" rx="2" fill="#374151"></rect>
+        <path d="M4 7 l2 2 -2 2" fill="none" stroke="#c6cfdb" stroke-width="1.4"></path>
+        <line x1="8" y1="11" x2="12" y2="11" stroke="#c6cfdb" stroke-width="1.4"></line>
+      </g>
+    `,
+    education: `
+      <g transform="translate(31 34)">
+        <path d="M0 2 C4 0 7 0 9 2 V12 C7 10 4 10 0 12 Z" fill="#0a0b0e"></path>
+        <path d="M18 2 C14 0 11 0 9 2 V12 C11 10 14 10 18 12 Z" fill="#0a0b0e"></path>
+      </g>
+    `,
+    "web-apps": `
+      <g transform="translate(32 33)">
+        <rect x="0" y="0" width="16" height="12" rx="2" fill="#fff" stroke="#0a0b0e" stroke-width="1.4"></rect>
+        <line x1="0" y1="4" x2="16" y2="4" stroke="#0a0b0e" stroke-width="1.2"></line>
+        <circle cx="3" cy="2" r=".8" fill="#0a0b0e"></circle>
+        <circle cx="6" cy="2" r=".8" fill="#0a0b0e"></circle>
+      </g>
+    `,
+    infrastructure: `
+      <g transform="translate(34 34)">
+        <polygon points="8,0 15,4 15,12 8,16 1,12 1,4" fill="none" stroke="#0a0b0e" stroke-width="1.8"></polygon>
+        <circle cx="8" cy="8" r="3" fill="none" stroke="#0a0b0e" stroke-width="1.5"></circle>
+      </g>
+    `,
+  };
+
   const escapeHtml = (value) =>
     String(value).replace(/[&<>"']/g, (character) => {
       switch (character) {
@@ -213,6 +276,34 @@
           font-weight: 600;
           vertical-align: middle;
         }
+        .eyes {
+          transform: translate(var(--eye-x, 0px), var(--eye-y, 0px));
+          transition: transform 200ms ease;
+        }
+        .eye {
+          transform-box: fill-box;
+          transform-origin: center;
+          transition: transform 120ms ease;
+        }
+        .eye.is-blinking {
+          transform: scaleY(.12);
+        }
+        .eye.is-squint {
+          transform: scaleY(.35);
+        }
+        .eye.is-wink {
+          transform: scaleY(.2);
+        }
+        .eye.is-raised {
+          transform: translateY(-1px) scale(1.18);
+        }
+        .accessory {
+          opacity: 0;
+          transition: opacity 200ms ease;
+        }
+        .accessory.show {
+          opacity: 1;
+        }
         .mascot {
           width: 52px;
           height: 52px;
@@ -236,6 +327,11 @@
           .bubble {
             transition: none;
           }
+          .eyes,
+          .eye,
+          .accessory {
+            transition: none;
+          }
         }
       </style>
       <div class="wrap">
@@ -244,8 +340,11 @@
           <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
             <polygon points="26,2.5 49.5,26 26,49.5 2.5,26" fill="#c6cfdb"
               stroke="#a4b1c3" stroke-width="2" stroke-linejoin="round"></polygon>
-            <circle cx="20" cy="26" r="2.6" fill="#0a0b0e"></circle>
-            <circle cx="32" cy="26" r="2.6" fill="#0a0b0e"></circle>
+            <g class="eyes">
+              <g class="eye eye-left"><circle cx="20" cy="26" r="2.6" fill="#0a0b0e"></circle></g>
+              <g class="eye eye-right"><circle cx="32" cy="26" r="2.6" fill="#0a0b0e"></circle></g>
+            </g>
+            <g id="idx-accessory" class="accessory"></g>
           </svg>
         </button>
       </div>
@@ -258,6 +357,9 @@
 
     const bubble = shadow.querySelector(".bubble");
     const mascot = shadow.querySelector(".mascot");
+    const eyes = shadow.querySelector(".eyes");
+    const accessory = shadow.querySelector("#idx-accessory");
+    const eyeElements = Array.from(shadow.querySelectorAll(".eye"));
 
     let seen = false;
     try {
@@ -293,6 +395,146 @@
     let dismissed = false;
     let catalogPromise = null;
     let catalogData = null;
+
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+    const setLook = (x, y) => {
+      if (!eyes) {
+        return;
+      }
+      eyes.style.setProperty("--eye-x", `${x}px`);
+      eyes.style.setProperty("--eye-y", `${y}px`);
+    };
+
+    const resetEyeClasses = () => {
+      eyeElements.forEach((eye) => {
+        eye.classList.remove("is-blinking", "is-squint", "is-wink", "is-raised");
+      });
+    };
+
+    let eyeTimer = 0;
+    let lookTimer = 0;
+
+    const blink = () => {
+      if (!eyeElements.length) {
+        return;
+      }
+      resetEyeClasses();
+      eyeElements.forEach((eye) => eye.classList.add("is-blinking"));
+      if (eyeTimer) {
+        window.clearTimeout(eyeTimer);
+      }
+      eyeTimer = window.setTimeout(() => {
+        eyeElements.forEach((eye) => eye.classList.remove("is-blinking"));
+      }, 130);
+    };
+
+    const squint = () => {
+      if (!eyeElements.length) {
+        return;
+      }
+      resetEyeClasses();
+      eyeElements.forEach((eye) => eye.classList.add("is-squint"));
+      setLook(0, -0.8);
+      if (eyeTimer) {
+        window.clearTimeout(eyeTimer);
+      }
+      eyeTimer = window.setTimeout(() => {
+        resetEyeClasses();
+        setLook(0, 0);
+      }, 700);
+    };
+
+    const wink = () => {
+      if (eyeElements.length < 2) {
+        return;
+      }
+      resetEyeClasses();
+      eyeElements[0].classList.add("is-wink");
+      eyeElements[1].classList.add("is-raised");
+      setLook(2.2, -0.4);
+      if (eyeTimer) {
+        window.clearTimeout(eyeTimer);
+      }
+      eyeTimer = window.setTimeout(() => {
+        resetEyeClasses();
+        setLook(0, 0);
+      }, 800);
+    };
+
+    const lookAround = () => {
+      setLook((Math.random() * 2 - 1) * 2.5, (Math.random() * 2 - 1) * 1.2);
+      if (lookTimer) {
+        window.clearTimeout(lookTimer);
+      }
+      lookTimer = window.setTimeout(() => setLook(0, 0), 900);
+    };
+
+    const lookAtElement = (element) => {
+      if (!element) {
+        return;
+      }
+      const avatar = mascot.getBoundingClientRect();
+      const box = element.getBoundingClientRect();
+      const dx =
+        box.left + box.width / 2 - (avatar.left + avatar.width / 2);
+      const dy =
+        box.top + box.height / 2 - (avatar.top + avatar.height / 2);
+      setLook(clamp(dx / 55, -2.8, 2.8), clamp(dy / 75, -1.8, 1.8));
+      if (lookTimer) {
+        window.clearTimeout(lookTimer);
+      }
+      lookTimer = window.setTimeout(() => setLook(0, 0), 1400);
+    };
+
+    const setAccessory = (topicId) => {
+      const markup = ACCESSORIES[topicId] || "";
+      accessory.innerHTML = markup;
+      accessory.classList.remove("show");
+      if (!markup) {
+        return;
+      }
+      void accessory.getBoundingClientRect();
+      accessory.classList.add("show");
+      blink();
+    };
+
+    const clearAccessory = () => {
+      accessory.innerHTML = "";
+      accessory.classList.remove("show");
+    };
+
+    if (!reduceMotion) {
+      window.addEventListener(
+        "pointermove",
+        (event) => {
+          if (document.hidden) {
+            return;
+          }
+          const avatar = mascot.getBoundingClientRect();
+          const dx = event.clientX - (avatar.left + avatar.width / 2);
+          const dy = event.clientY - (avatar.top + avatar.height / 2);
+          setLook(clamp(dx / 55, -2.8, 2.8), clamp(dy / 75, -1.8, 1.8));
+        },
+        { passive: true },
+      );
+
+      window.setInterval(() => {
+        if (document.hidden) {
+          return;
+        }
+        const choice = Math.random();
+        if (choice < 0.4) {
+          blink();
+        } else if (choice < 0.7) {
+          lookAround();
+        } else if (choice < 0.88) {
+          squint();
+        } else {
+          wink();
+        }
+      }, 6500);
+    }
 
     const settlePulse = () => {
       if (pulse) {
@@ -337,6 +579,8 @@
           { duration: 900, iterations: 3, easing: "ease-in-out" },
         );
       }
+
+      lookAtElement(target);
     };
 
     if (pitchSeen) {
@@ -505,6 +749,7 @@
         swapAnimation = null;
       }
       settlePulse();
+      clearAccessory();
       bubble.classList.remove("is-visible");
       hideFadeTimer = window.setTimeout(() => {
         bubble.hidden = true;
@@ -530,6 +775,7 @@
         if (dismissed || !catalog) {
           return;
         }
+        clearAccessory();
         swapBubble(topicMenuHtml());
       });
     };
@@ -560,8 +806,10 @@
           return;
         }
         if (catalog) {
+          clearAccessory();
           showBubble(topicMenuHtml());
         } else {
+          clearAccessory();
           showBubble(GREETING);
           scheduleHide();
         }
@@ -588,20 +836,24 @@
       }
       const action = button.dataset.action;
       if (action === "topics") {
+        clearAccessory();
         swapBubble(topicMenuHtml());
         return;
       }
       if (action === "topic") {
+        setAccessory(button.dataset.topic);
         swapBubble(topicHtml(button.dataset.topic));
         return;
       }
       if (button.dataset.subtopic) {
+        setAccessory(button.dataset.topic);
         swapBubble(
           subtopicHtml(button.dataset.topic, button.dataset.subtopic),
         );
         return;
       }
       if (button.dataset.topic) {
+        setAccessory(button.dataset.topic);
         swapBubble(topicHtml(button.dataset.topic));
       }
     });
@@ -611,6 +863,7 @@
     }
 
     showBubble(GREETING);
+    blink();
     scheduleHide();
 
     if (!pitchSeen) {

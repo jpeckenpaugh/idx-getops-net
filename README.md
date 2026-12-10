@@ -33,8 +33,9 @@ for favicons.
 [`idx.js`](idx.js) is served at `https://idx.getops.net/idx.js` and included on
 generated pages. It adds a small INDEX mascot in the bottom-right corner and
 shows a one-time session greeting unless the visitor arrived from another
-network site. The script tag carries a cache-busting version query; bump it when
-`idx.js` changes.
+network site. The mascot wears a small SVG accessory for the selected topic and
+uses subtle eye expressions for blinking, looking around, and idle gestures. The
+script tag carries a cache-busting version query; bump it when `idx.js` changes.
 
 The topic catalog at `https://idx.getops.net/idx-assistant.json` is generated
 from GRAIL's repository index and Livive's project metadata. Regenerate it with:
