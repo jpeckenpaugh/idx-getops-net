@@ -27,7 +27,7 @@
     "Hello! I'm INDEX. Welcome to the SeekDepth Network — five properties across enterprise, education, and studio domains.";
   const PITCH =
     'Most of the Network is still taking shape, but <span class="idx-hint">livive.net</span> is live now with lots of apps, games, and learning experiences.';
-  const TOPIC_PROMPT = "Hi there — which topic piques your interest?";
+  const TOPIC_PROMPT = "So tell me — which topic piques your interest?";
 
   const ACCESSORIES = {
     games: `
