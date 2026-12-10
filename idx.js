@@ -20,6 +20,8 @@
   const PITCH_KEY = "idx-pitch-seen-v1";
   const HINT_COLOR = "#b45309";
   const HINT_RING = "rgba(180, 83, 9, .32)";
+  const HINT_BG = "rgba(180, 83, 9, .08)";
+  const HINT_SHADOW = "0 0 0 3px rgba(180, 83, 9, .12)";
   const GREETING =
     "Hello! I'm INDEX. Welcome to the SeekDepth Network — five properties across enterprise, education, and studio domains.";
   const PITCH =
@@ -132,41 +134,69 @@
       sessionStorage.setItem(SESSION_KEY, "1");
     } catch (error) {}
 
-    if (seen || fromNetwork) {
-      return;
-    }
-
     const reduceMotion =
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let hideTimer = 0;
-    let pitchTimer = 0;
-    let highlightTimer = 0;
     let pulse = null;
     let target = null;
-    let originalStyle = null;
-    let dismissed = false;
 
-    const clearHighlight = () => {
-      if (highlightTimer) {
-        window.clearTimeout(highlightTimer);
-        highlightTimer = 0;
-      }
+    const settlePulse = () => {
       if (pulse) {
         try {
           pulse.cancel();
         } catch (error) {}
         pulse = null;
       }
-      if (target && originalStyle) {
-        target.style.color = originalStyle.color;
-        target.style.borderColor = originalStyle.borderColor;
-        target.style.boxShadow = originalStyle.boxShadow;
-      }
-      target = null;
-      originalStyle = null;
     };
+
+    const highlightLiveSite = (shouldScroll) => {
+      target = document.querySelector(
+        'a.site[href="https://www.livive.net/"]',
+      );
+      if (!target) {
+        return;
+      }
+
+      if (shouldScroll) {
+        const rect = target.getBoundingClientRect();
+        const offscreen = rect.bottom < 0 || rect.top > window.innerHeight;
+        if (offscreen) {
+          target.scrollIntoView({
+            block: "nearest",
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+        }
+      }
+
+      target.style.color = HINT_COLOR;
+      target.style.borderColor = HINT_COLOR;
+      target.style.background = HINT_BG;
+      target.style.boxShadow = HINT_SHADOW;
+
+      if (!reduceMotion && typeof target.animate === "function") {
+        pulse = target.animate(
+          [
+            { boxShadow: HINT_SHADOW },
+            { boxShadow: `0 0 0 7px ${HINT_RING}` },
+            { boxShadow: HINT_SHADOW },
+          ],
+          { duration: 900, iterations: 3, easing: "ease-in-out" },
+        );
+      }
+    };
+
+    if (pitchSeen) {
+      highlightLiveSite(false);
+    }
+
+    if (seen || fromNetwork) {
+      return;
+    }
+
+    let hideTimer = 0;
+    let pitchTimer = 0;
+    let dismissed = false;
 
     const hide = () => {
       if (dismissed) {
@@ -181,7 +211,7 @@
         window.clearTimeout(hideTimer);
         hideTimer = 0;
       }
-      clearHighlight();
+      settlePulse();
       bubble.hidden = true;
     };
 
@@ -190,45 +220,6 @@
         window.clearTimeout(hideTimer);
       }
       hideTimer = window.setTimeout(hide, 12000);
-    };
-
-    const highlightLiveSite = () => {
-      target = document.querySelector(
-        'a.site[href="https://www.livive.net/"]',
-      );
-      if (!target) {
-        return;
-      }
-
-      const rect = target.getBoundingClientRect();
-      const offscreen = rect.bottom < 0 || rect.top > window.innerHeight;
-      if (offscreen) {
-        target.scrollIntoView({
-          block: "nearest",
-          behavior: reduceMotion ? "auto" : "smooth",
-        });
-      }
-
-      originalStyle = {
-        color: target.style.color,
-        borderColor: target.style.borderColor,
-        boxShadow: target.style.boxShadow,
-      };
-      target.style.color = HINT_COLOR;
-      target.style.borderColor = HINT_COLOR;
-
-      if (!reduceMotion && typeof target.animate === "function") {
-        pulse = target.animate(
-          [
-            { boxShadow: "0 0 0 0 rgba(180, 83, 9, 0)" },
-            { boxShadow: `0 0 0 6px ${HINT_RING}` },
-            { boxShadow: "0 0 0 0 rgba(180, 83, 9, 0)" },
-          ],
-          { duration: 900, iterations: 3, easing: "ease-in-out" },
-        );
-      }
-
-      highlightTimer = window.setTimeout(clearHighlight, 3000);
     };
 
     bubble.innerHTML = GREETING;
@@ -244,7 +235,7 @@
         try {
           localStorage.setItem(PITCH_KEY, "1");
         } catch (error) {}
-        highlightLiveSite();
+        highlightLiveSite(true);
         scheduleHide();
       }, 2500);
     }
