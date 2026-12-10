@@ -17,19 +17,16 @@ pub fn cname_contents(domain: &str) -> String {
     out
 }
 
-/// Render the unified SeekDepth Network "Coming Soon" landing page.
+/// Render the unified SeekDepth Network landing page.
 ///
-/// Every generated site receives the same network overview: the current domain
-/// is announced as coming soon, all properties and their roles are listed, and
-/// each property links to every site it owns.
+/// Every generated site receives the same network overview: all properties and
+/// their roles are listed, each property links to every site it owns, and the
+/// current property and domain are marked as active.
 pub fn render_network_page(manifest: &Manifest, current_domain: &str) -> String {
     let network = escape_html(&manifest.network);
-    let domain = escape_html(current_domain);
-    let page_title = escape_html(&format!(
-        "{current_domain} — Coming Soon | {network} Network"
-    ));
+    let page_title = escape_html(&format!("{current_domain} — {network} Network"));
     let description = escape_html(&format!(
-        "{network} Network — {current_domain} is coming soon. Explore the network."
+        "{network} Network — explore {current_domain} and the rest of the network."
     ));
 
     let mut out = String::new();
@@ -44,16 +41,12 @@ pub fn render_network_page(manifest: &Manifest, current_domain: &str) -> String 
     ));
     out.push_str("<style>\n");
     out.push_str(
-        ":root{color-scheme:light dark;--muted:#6b7280;--line:#d1d5db;--accent:#2563eb;--surface:#fff}*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;line-height:1.6;background:#f9fafb;color:#111827}main{max-width:48rem;margin:0 auto;padding:4rem 1.5rem}.network{color:var(--muted);font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;margin:0}h1{margin:.25rem 0;font-size:2.25rem}.domain{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent)}.lead{font-size:1.15rem}.properties{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem}.property{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.25rem 1.5rem}.property h3{margin:0;font-size:1.15rem}.role{display:inline-block;margin:.35rem 0;padding:.15rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.8rem}.links{margin:.35rem 0 0}a{color:var(--accent)}\n",
+        ":root{color-scheme:light dark;--muted:#6b7280;--line:#d1d5db;--accent:#2563eb;--surface:#fff}*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;line-height:1.6;background:#f9fafb;color:#111827}main{max-width:48rem;margin:0 auto;padding:4rem 1.5rem}.network{color:var(--muted);font-size:.875rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin:0}.properties{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem}.property{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.25rem 1.5rem}.property h3{margin:0;font-size:1.15rem}.role{display:inline-block;margin:.35rem 0;padding:.15rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.8rem}.links{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 0}.links a{display:inline-block;padding:.25rem .65rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:.95rem}.links a.is-current{background:var(--accent);border-color:var(--accent);color:#fff}.links a:not(.is-current):hover{border-color:var(--accent)}.property.is-active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.property.is-active h3{color:var(--accent)}a{color:var(--accent)}\n",
     );
     out.push_str("</style>\n</head>\n<body>\n<main>\n");
-    out.push_str(&format!("<p class=\"network\">{network} Network</p>\n"));
-    out.push_str("<h1>Coming Soon</h1>\n");
+    out.push_str(&format!("<h1 class=\"network\">{network} Network</h1>\n"));
     out.push_str(&format!(
-        "<p class=\"lead\"><span class=\"domain\">{domain}</span> is coming soon.</p>\n"
-    ));
-    out.push_str(&format!(
-        "<p>The {network} network brings together {count} properties across enterprise, education, and studio domains. While this site is being prepared, explore the network below.</p>\n",
+        "<p>The {network} network brings together {count} properties across enterprise, education, and studio domains. Explore the network below.</p>\n",
         count = manifest.properties.len()
     ));
     out.push_str("<ul class=\"properties\">\n");
@@ -68,21 +61,34 @@ pub fn render_network_page(manifest: &Manifest, current_domain: &str) -> String 
             }
         }
 
-        out.push_str("<li class=\"property\">\n");
+        let is_active = property
+            .sites
+            .iter()
+            .any(|site| site.domain == current_domain);
+        let property_class = if is_active {
+            "property is-active"
+        } else {
+            "property"
+        };
+
+        out.push_str(&format!("<li class=\"{property_class}\">\n"));
         out.push_str(&format!("<h3>{name}</h3>\n"));
         out.push_str(&format!(
             "<p class=\"role\">{}</p>\n",
             escape_html(&roles.join(" · "))
         ));
 
-        out.push_str("<p class=\"links\">");
-        for (index, site) in property.sites.iter().enumerate() {
-            if index > 0 {
-                out.push_str(" · ");
-            }
+        out.push_str("<p class=\"links\">\n");
+        for site in &property.sites {
             let url = escape_html(&site.final_url);
             let label = escape_html(&site.domain);
-            out.push_str(&format!("<a href=\"{url}\">{label}</a>"));
+            if site.domain == current_domain {
+                out.push_str(&format!(
+                    "<a class=\"site is-current\" href=\"{url}\" aria-current=\"page\">{label}</a>\n"
+                ));
+            } else {
+                out.push_str(&format!("<a class=\"site\" href=\"{url}\">{label}</a>\n"));
+            }
         }
         out.push_str("</p>\n");
         out.push_str("</li>\n");
@@ -129,8 +135,17 @@ mod tests {
         assert!(first.contains("SeekDepth Network"));
         assert!(first.contains("getops.net"));
         assert!(first.contains("<link rel=\"icon\" href=\"favicon.ico\" sizes=\"any\">"));
-        assert!(first.contains("is coming soon"));
-        assert!(first.contains("Coming Soon"));
+        assert!(first.contains("<title>getops.net — SeekDepth Network</title>"));
+        assert!(!first.contains("Coming Soon"));
+        assert!(!first.contains("is coming soon"));
+
+        assert_eq!(first.matches("class=\"property is-active\"").count(), 1);
+        assert_eq!(first.matches("aria-current=\"page\"").count(), 1);
+        assert_eq!(first.matches("class=\"site is-current\"").count(), 1);
+        assert!(first.contains(
+            "<a class=\"site is-current\" href=\"https://getops.net/\" aria-current=\"page\">getops.net</a>"
+        ));
+        assert!(first.contains("<li class=\"property is-active\">\n<h3>GetOps</h3>"));
 
         for property in ["SeekDepth", "Livive", "Lodolite", "Livibe", "GetOps"] {
             assert!(first.contains(property), "missing property {property}");
@@ -170,10 +185,26 @@ mod tests {
     }
 
     #[test]
+    fn network_page_marks_the_current_property_and_site() {
+        let manifest = Manifest::from_json(SEED).unwrap();
+        let page = render_network_page(&manifest, "livibe.org");
+
+        assert!(page.contains("<li class=\"property is-active\">\n<h3>Livibe</h3>"));
+        assert!(page.contains(
+            "<a class=\"site is-current\" href=\"https://livibe.org/\" aria-current=\"page\">livibe.org</a>"
+        ));
+        assert!(page
+            .contains("<a class=\"site\" href=\"https://www.livibe.studio/\">livibe.studio</a>"));
+        assert_eq!(page.matches("class=\"property is-active\"").count(), 1);
+        assert_eq!(page.matches("aria-current=\"page\"").count(), 1);
+    }
+
+    #[test]
     fn network_page_escapes_the_current_domain() {
         let manifest = Manifest::from_json(SEED).unwrap();
         let page = render_network_page(&manifest, "bad<&>.net");
         assert!(page.contains("bad&lt;&amp;&gt;.net"));
         assert!(!page.contains("bad<&>.net"));
+        assert!(!page.contains("aria-current=\"page\""));
     }
 }

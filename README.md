@@ -61,12 +61,13 @@ dist/<domain>/favicon.ico
 dist/<domain>/CNAME
 ```
 
-Each `index.html` is the unified SeekDepth Network "Coming Soon" page. It names
-the current domain, lists all five properties with their roles and links to
-every site, and intentionally omits per-site diagnostics. Each `favicon.ico` is
-generated deterministically from the property's two-letter `mark` as a silver
-grey rounded square. The mature `livive.net` site is never overwritten by the
-generator, so `build` produces 10 domains.
+Each `index.html` is the unified SeekDepth Network landing page. It lists all
+five properties with their roles and links to every site, highlights the
+property and domain currently being viewed, and intentionally omits per-site
+diagnostics. Each `favicon.ico` is generated deterministically from the
+property's two-letter `mark` as a silver grey rounded square. The mature
+`livive.net` site is never overwritten by the generator, so `build` produces 10
+domains.
 
 Output is byte-for-byte deterministic: no timestamps, randomness, or
 environment-specific data are included. The SHA-256 fingerprint is computed
