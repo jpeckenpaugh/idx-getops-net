@@ -18,7 +18,7 @@
   ]);
   const SESSION_KEY = "idx-agent-greeted-v1";
   const PITCH_KEY = "idx-pitch-seen-v1";
-  const CATALOG_URL = "https://idx.getops.net/idx-assistant.json?v=3";
+  const CATALOG_URL = "https://idx.getops.net/idx-assistant.json?v=4";
   const GLOSSARY_URL = "https://idx.getops.net/idx-glossary.json?v=1";
   const HINT_COLOR = "#b45309";
   const HINT_RING = "rgba(180, 83, 9, .32)";
@@ -196,11 +196,6 @@
       : poster
         ? `<div class="detail-media"><img src="${escapeHtml(poster)}" alt="" loading="lazy"></div>`
         : "";
-    const backAttrs = context.subtopic
-      ? `data-action="subtopic" data-topic="${escapeHtml(context.topic)}" data-subtopic="${escapeHtml(context.subtopic)}"`
-      : context.topic
-        ? `data-action="topic" data-topic="${escapeHtml(context.topic)}"`
-        : `data-action="topics"`;
     const tech = (Array.isArray(project.tech) ? project.tech : [])
       .map(techTagHtml)
       .filter(Boolean)
@@ -222,7 +217,7 @@
       .filter(Boolean)
       .join("");
     return `
-      <button type="button" class="back" ${backAttrs}>← Back</button>
+      <button type="button" class="back" data-action="back">← Back</button>
       ${mediaHtml}
       <div class="prompt detail-title">${escapeHtml(project.title)}</div>
       <p class="detail-tagline">${escapeHtml(project.tagline)}</p>
@@ -289,6 +284,10 @@
         }
         .bubble[hidden] {
           display: none;
+        }
+        .bubble-content {
+          display: block;
+          min-width: 0;
         }
         .idx-hint {
           color: ${HINT_COLOR};
@@ -434,6 +433,20 @@
         .detail-tldr {
           margin: 0 0 .45rem;
           font-size: .85rem;
+        }
+        .term-summary {
+          margin: 0 0 .5rem;
+          color: #4b5563;
+          font-size: .84rem;
+        }
+        .term-docs {
+          display: inline-block;
+          margin: .1rem 0 .2rem;
+        }
+        .term-empty {
+          margin: .45rem 0 0;
+          color: #6b7280;
+          font-size: .82rem;
         }
         .tech {
           display: flex;
@@ -607,7 +620,9 @@
         }
       </style>
       <div class="wrap">
-        <div class="bubble" role="status" aria-live="polite" hidden></div>
+        <div class="bubble" role="status" aria-live="polite" hidden>
+          <div class="bubble-content"></div>
+        </div>
         <button class="mascot" type="button" aria-label="INDEX, network assistant">
           <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
             <polygon points="26,2.5 49.5,26 26,49.5 2.5,26" fill="#c6cfdb"
@@ -633,6 +648,7 @@
     });
 
     const bubble = shadow.querySelector(".bubble");
+    const content = shadow.querySelector(".bubble-content");
     const mascot = shadow.querySelector(".mascot");
     const eyes = shadow.querySelector(".eyes");
     const accessory = shadow.querySelector("#idx-accessory");
@@ -672,7 +688,9 @@
     let topicsTimer = 0;
     let hideFadeTimer = 0;
     let messageTimer = 0;
-    let swapAnimation = null;
+    let transitionToken = 0;
+    let transitionAnims = [];
+    const viewStack = [];
     let dismissed = false;
     let catalogPromise = null;
     let catalogData = null;
@@ -875,6 +893,8 @@
         catalogPromise = loadCatalog().then((catalog) => {
           if (catalog) {
             catalogData = catalog;
+            derivedTermIndex = null;
+            tagFrequency = null;
           } else {
             catalogPromise = null;
           }
@@ -889,6 +909,8 @@
         glossaryPromise = loadGlossary().then((glossary) => {
           if (glossary) {
             glossaryData = glossary;
+            aliasIndex = null;
+            derivedTermIndex = null;
           } else {
             glossaryPromise = null;
           }
@@ -980,6 +1002,195 @@
       }
       const aliasKey = String(target).trim().toLowerCase();
       return terms[aliasKey] || terms[target] || null;
+    };
+
+    const normalizeGlossaryKey = (value) =>
+      String(value).trim().toLowerCase().replace(/\s+/g, " ").replace(/_/g, "-");
+
+    let aliasIndex = null;
+    const glossaryAliasIndex = () => {
+      if (aliasIndex) {
+        return aliasIndex;
+      }
+      aliasIndex = new Map();
+      if (glossaryData && glossaryData.terms) {
+        Object.entries(glossaryData.terms).forEach(([id, entry]) => {
+          aliasIndex.set(normalizeGlossaryKey(id), id);
+          if (entry && entry.label) {
+            aliasIndex.set(normalizeGlossaryKey(entry.label), id);
+          }
+        });
+        Object.entries(glossaryData.aliases || {}).forEach(([alias, id]) => {
+          if (glossaryData.terms[id]) {
+            aliasIndex.set(normalizeGlossaryKey(alias), id);
+          }
+        });
+      }
+      return aliasIndex;
+    };
+
+    let derivedTermIndex = null;
+    const termProjectIds = (term) => {
+      if (!catalogData || !term) {
+        return [];
+      }
+      const provided = catalogData.termIndex;
+      if (provided && Array.isArray(provided[term])) {
+        return provided[term];
+      }
+      if (!derivedTermIndex) {
+        derivedTermIndex = new Map();
+        Object.values(catalogData.projects).forEach((project) => {
+          const ids = new Set();
+          (Array.isArray(project.tech) ? project.tech : []).forEach((tech) => {
+            if (tech && tech.term) {
+              ids.add(tech.term);
+            }
+          });
+          (Array.isArray(project.tags) ? project.tags : []).forEach((tag) => {
+            const id = glossaryAliasIndex().get(normalizeGlossaryKey(tag));
+            if (id) {
+              ids.add(id);
+            }
+          });
+          ids.forEach((id) => {
+            if (!derivedTermIndex.has(id)) {
+              derivedTermIndex.set(id, []);
+            }
+            derivedTermIndex.get(id).push(project.id);
+          });
+        });
+      }
+      return derivedTermIndex.get(term) || [];
+    };
+
+    const techTermSet = (project) =>
+      new Set(
+        (Array.isArray(project.tech) ? project.tech : [])
+          .map((tech) => tech && tech.term)
+          .filter(Boolean),
+      );
+
+    const tagIsTerm = (tag, term) => {
+      const key = normalizeGlossaryKey(tag);
+      if (key === term) {
+        return true;
+      }
+      return glossaryAliasIndex().get(key) === term;
+    };
+
+    let tagFrequency = null;
+    const catalogTagFrequency = () => {
+      if (tagFrequency || !catalogData) {
+        return tagFrequency || new Map();
+      }
+      tagFrequency = new Map();
+      Object.values(catalogData.projects).forEach((project) => {
+        (Array.isArray(project.tags) ? project.tags : []).forEach((tag) => {
+          tagFrequency.set(tag, (tagFrequency.get(tag) || 0) + 1);
+        });
+      });
+      return tagFrequency;
+    };
+
+    const rankTermProjects = (term, fromId) => {
+      if (!catalogData) {
+        return [];
+      }
+      const from = fromId ? catalogData.projects[fromId] : null;
+      const candidates = termProjectIds(term)
+        .filter((id) => id !== fromId && catalogData.projects[id])
+        .map((id) => {
+          const project = catalogData.projects[id];
+          let score = 0;
+          if (from) {
+            if (project.category === from.category) {
+              score += 8;
+            }
+            const fromSecondary = new Set(
+              (Array.isArray(from.categories) ? from.categories : []).filter(
+                (category) => category !== from.category,
+              ),
+            );
+            (Array.isArray(project.categories) ? project.categories : [])
+              .filter(
+                (category) =>
+                  category !== project.category && fromSecondary.has(category),
+              )
+              .forEach(() => {
+                score += 2;
+              });
+            const fromTags = new Set(
+              Array.isArray(from.tags) ? from.tags : [],
+            );
+            (Array.isArray(project.tags) ? project.tags : []).forEach((tag) => {
+              if (!fromTags.has(tag) || tagIsTerm(tag, term)) {
+                return;
+              }
+              const frequency = catalogTagFrequency().get(tag) || 1;
+              score += 1 / Math.log(1 + frequency);
+            });
+            const fromTech = techTermSet(from);
+            techTermSet(project).forEach((sharedTerm) => {
+              if (sharedTerm !== term && fromTech.has(sharedTerm)) {
+                score += 1;
+              }
+            });
+          }
+          if (project.live) {
+            score += 1;
+          }
+          if (project.featured) {
+            score += 0.5;
+          }
+          return { project, score };
+        });
+      candidates.sort(
+        (a, b) =>
+          b.score - a.score ||
+          Number(b.project.live) - Number(a.project.live) ||
+          Number(b.project.featured) - Number(a.project.featured) ||
+          a.project.title.localeCompare(b.project.title),
+      );
+      return candidates.map((candidate) => candidate.project);
+    };
+
+    const termHtml = (view) => {
+      const entry = glossaryEntry(glossaryData, view.term) || {};
+      const label =
+        (typeof entry.label === "string" && entry.label.trim()) ||
+        view.label ||
+        view.term;
+      const summary =
+        typeof entry.summary === "string" ? entry.summary.trim() : "";
+      const url = safeUrl(entry.url);
+      const from = view.fromProject
+        ? catalogData && catalogData.projects[view.fromProject]
+        : null;
+      const related = rankTermProjects(view.term, view.fromProject);
+      const cards = related
+        .map((project) =>
+          projectHtml(project, { topic: project.category }),
+        )
+        .join("");
+      let projectsHtml = "";
+      if (cards) {
+        projectsHtml = `
+          <div class="section-label">Projects using ${escapeHtml(label)}</div>
+          <div class="projects">${cards}</div>
+        `;
+      } else if (from) {
+        projectsHtml = `<p class="term-empty">Only ${escapeHtml(from.title)} uses ${escapeHtml(label)} so far.</p>`;
+      } else {
+        projectsHtml = `<p class="term-empty">No projects use ${escapeHtml(label)} yet.</p>`;
+      }
+      return `
+        <button type="button" class="back" data-action="back">← Back</button>
+        <div class="prompt">${escapeHtml(label)}</div>
+        ${summary ? `<p class="term-summary">${escapeHtml(summary)}</p>` : ""}
+        ${url ? `<a class="detail-link term-docs" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Official docs ↗</a>` : ""}
+        ${projectsHtml}
+      `;
     };
 
     const positionTip = (chip) => {
@@ -1109,11 +1320,7 @@
         hideTip();
         return;
       }
-      if (tipChip === chip && !tip.hidden && tipPinned) {
-        hideTip();
-        return;
-      }
-      showTip(chip, true);
+      openTerm(chip);
     });
 
     tip.addEventListener("pointerenter", cancelTipHide);
@@ -1204,7 +1411,7 @@
         .map((project) => projectHtml(project, { topic: topic.id }))
         .join("");
       return `
-        <button type="button" class="back" data-action="topics">← All topics</button>
+        <button type="button" class="back" data-action="back">← All topics</button>
         <div class="prompt">${escapeHtml(topic.label)}</div>
         <div class="chips">${subtopics}</div>
         ${
@@ -1237,7 +1444,7 @@
         )
         .join("");
       return `
-        <button type="button" class="back" data-action="topic" data-topic="${escapeHtml(topic.id)}">← ${escapeHtml(topic.label)}</button>
+        <button type="button" class="back" data-action="back">← ${escapeHtml(topic.label)}</button>
         <div class="prompt">${escapeHtml(topic.label)} · ${escapeHtml(subtopic.label)}</div>
         <div class="projects">${projects}</div>
       `;
@@ -1247,14 +1454,76 @@
     let activateProjectVideos = () => {};
     let stopAllProjectVideos = () => {};
 
+    const contentSize = (element) => {
+      const style = window.getComputedStyle(element);
+      return {
+        width: parseFloat(style.width) || element.offsetWidth || 0,
+        height: parseFloat(style.height) || element.offsetHeight || 0,
+      };
+    };
+
+    const measureBubble = (html) => {
+      const probe = document.createElement("div");
+      probe.className = "bubble";
+      probe.setAttribute("aria-hidden", "true");
+      probe.style.position = "fixed";
+      probe.style.left = "-10000px";
+      probe.style.top = "0";
+      probe.style.visibility = "hidden";
+      probe.style.pointerEvents = "none";
+      probe.style.opacity = "0";
+      probe.innerHTML = `<div class="bubble-content">${html}</div>`;
+      shadow.appendChild(probe);
+      const size = contentSize(probe);
+      probe.remove();
+      return size;
+    };
+
+    const cancelTransition = () => {
+      transitionToken += 1;
+      if (!transitionAnims.length) {
+        return;
+      }
+      const current = bubble.hidden
+        ? null
+        : window.getComputedStyle(bubble);
+      transitionAnims.forEach((animation) => {
+        try {
+          animation.cancel();
+        } catch (error) {}
+      });
+      transitionAnims = [];
+      if (current) {
+        bubble.style.width = current.width;
+        bubble.style.height = current.height;
+      }
+    };
+
+    const playPart = (element, keyframes, options) => {
+      const animation = element.animate(keyframes, options);
+      transitionAnims.push(animation);
+      return animation;
+    };
+
+    const partDone = (animation, token) =>
+      animation.finished.then(
+        () => token === transitionToken && !dismissed,
+        () => false,
+      );
+
     const showBubble = (html) => {
       if (hideFadeTimer) {
         window.clearTimeout(hideFadeTimer);
         hideFadeTimer = 0;
       }
+      cancelTransition();
       hideTip();
-      bubble.innerHTML = html;
+      content.innerHTML = html;
+      content.style.opacity = "1";
+      bubble.style.width = "";
+      bubble.style.height = "";
       bubble.hidden = false;
+      bubble.scrollTop = 0;
       void bubble.offsetWidth;
       bubble.classList.add("is-visible");
       activateProjectVideos();
@@ -1264,39 +1533,219 @@
       if (dismissed) {
         return;
       }
-      hideTip();
-      const finish = () => {
-        if (dismissed) {
-          return;
+      if (bubble.hidden) {
+        showBubble(html);
+        if (after) {
+          after();
         }
-        bubble.innerHTML = html;
-        void bubble.offsetWidth;
+        return;
+      }
+      cancelTransition();
+      const token = transitionToken;
+      hideTip();
+
+      if (
+        reduceMotion ||
+        typeof bubble.animate !== "function" ||
+        typeof content.animate !== "function"
+      ) {
+        bubble.style.width = "";
+        bubble.style.height = "";
+        content.innerHTML = html;
+        content.style.opacity = "1";
         bubble.classList.add("is-visible");
+        bubble.scrollTop = 0;
         activateProjectVideos();
         if (after) {
           after();
         }
-      };
-
-      if (reduceMotion || typeof bubble.animate !== "function") {
-        finish();
         return;
       }
 
-      if (messageTimer) {
-        window.clearTimeout(messageTimer);
-        messageTimer = 0;
-      }
-      if (swapAnimation) {
-        try {
-          swapAnimation.cancel();
-        } catch (error) {}
-      }
-      swapAnimation = bubble.animate(
-        [{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }],
-        { duration: 500, easing: "steps(10, end)" },
+      const startSize = contentSize(bubble);
+      const targetSize = measureBubble(html);
+      const startOpacity = parseFloat(
+        window.getComputedStyle(content).opacity,
       );
-      messageTimer = window.setTimeout(finish, 250);
+      const fadeOut = playPart(
+        content,
+        [
+          { opacity: Number.isFinite(startOpacity) ? startOpacity : 1 },
+          { opacity: 0 },
+        ],
+        { duration: 200, easing: "ease-out" },
+      );
+
+      partDone(fadeOut, token).then((fadedOut) => {
+        if (!fadedOut) {
+          return;
+        }
+        bubble.style.width = `${startSize.width}px`;
+        bubble.style.height = `${startSize.height}px`;
+        content.style.opacity = "0";
+        stopAllProjectVideos();
+        content.innerHTML = html;
+        bubble.scrollTop = 0;
+        activateProjectVideos();
+        const resize = playPart(
+          bubble,
+          [
+            {
+              width: `${startSize.width}px`,
+              height: `${startSize.height}px`,
+            },
+            {
+              width: `${targetSize.width}px`,
+              height: `${targetSize.height}px`,
+            },
+          ],
+          { duration: 300, easing: "cubic-bezier(.2,.7,.2,1)" },
+        );
+
+        partDone(resize, token).then((resized) => {
+          if (!resized) {
+            return;
+          }
+          bubble.style.width = `${targetSize.width}px`;
+          bubble.style.height = `${targetSize.height}px`;
+          const fadeIn = playPart(
+            content,
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: 200, easing: "ease-in" },
+          );
+
+          partDone(fadeIn, token).then((fadedIn) => {
+            if (!fadedIn) {
+              return;
+            }
+            bubble.style.width = "";
+            bubble.style.height = "";
+            content.style.opacity = "1";
+            if (after) {
+              after();
+            }
+          });
+        });
+      });
+    };
+
+    const currentProjectId = () => {
+      for (let index = viewStack.length - 1; index >= 0; index -= 1) {
+        if (viewStack[index].type === "project") {
+          return viewStack[index].projectId;
+        }
+      }
+      return null;
+    };
+
+    const renderView = (view) => {
+      switch (view.type) {
+        case "greeting":
+          return { html: GREETING, accessory: null };
+        case "pitch":
+          return { html: PITCH, accessory: null };
+        case "topics":
+          return { html: topicMenuHtml(), accessory: null };
+        case "topic":
+          return { html: topicHtml(view.topicId), accessory: view.topicId };
+        case "subtopic":
+          return {
+            html: subtopicHtml(view.topicId, view.subtopicId),
+            accessory: view.topicId,
+          };
+        case "project": {
+          const project =
+            catalogData && catalogData.projects[view.projectId];
+          if (!project) {
+            return null;
+          }
+          return {
+            html: projectDetailHtml(project, {
+              topic: view.topicId,
+              subtopic: view.subtopicId,
+            }),
+            accessory: undefined,
+          };
+        }
+        case "term":
+          return { html: termHtml(view), accessory: undefined };
+        default:
+          return null;
+      }
+    };
+
+    const renderAndShow = (view, after) => {
+      const rendered = renderView(view);
+      if (!rendered) {
+        return false;
+      }
+      if (rendered.accessory !== undefined) {
+        if (rendered.accessory) {
+          setAccessory(rendered.accessory);
+        } else {
+          clearAccessory();
+        }
+      }
+      if (bubble.hidden) {
+        showBubble(rendered.html);
+        if (after) {
+          after();
+        }
+      } else {
+        swapBubble(rendered.html, after);
+      }
+      return true;
+    };
+
+    const navigate = (view, options = {}) => {
+      if (dismissed) {
+        return;
+      }
+      const top = viewStack[viewStack.length - 1];
+      if (options.reset) {
+        viewStack.length = 0;
+        viewStack.push(view);
+      } else if (options.replace && viewStack.length) {
+        viewStack[viewStack.length - 1] = view;
+      } else {
+        if (top && top.key === view.key) {
+          return;
+        }
+        viewStack.push(view);
+      }
+      renderAndShow(view, options.after);
+    };
+
+    const back = () => {
+      if (dismissed || viewStack.length < 2) {
+        return;
+      }
+      viewStack.pop();
+      renderAndShow(viewStack[viewStack.length - 1]);
+    };
+
+    let termRequest = 0;
+    const openTerm = (chip) => {
+      if (!chip || !chip.dataset || !chip.dataset.term) {
+        return;
+      }
+      const term = chip.dataset.term;
+      const label = chip.textContent.trim();
+      const fromProject = currentProjectId();
+      const request = (termRequest += 1);
+      hideTip();
+      ensureGlossary().then(() => {
+        if (dismissed || request !== termRequest) {
+          return;
+        }
+        navigate({
+          type: "term",
+          key: `term:${term}:${fromProject || ""}`,
+          term,
+          fromProject,
+          label,
+        });
+      });
     };
 
     const hide = () => {
@@ -1320,12 +1769,10 @@
         window.clearTimeout(messageTimer);
         messageTimer = 0;
       }
-      if (swapAnimation) {
-        try {
-          swapAnimation.cancel();
-        } catch (error) {}
-        swapAnimation = null;
-      }
+      cancelTransition();
+      bubble.style.width = "";
+      bubble.style.height = "";
+      content.style.opacity = "1";
       settlePulse();
       clearAccessory();
       stopAllProjectVideos();
@@ -1355,8 +1802,7 @@
         if (dismissed || !catalog) {
           return;
         }
-        clearAccessory();
-        swapBubble(topicMenuHtml());
+        navigate({ type: "topics", key: "topics" }, { reset: true });
       });
     };
 
@@ -1386,10 +1832,10 @@
           return;
         }
         if (catalog) {
-          clearAccessory();
-          showBubble(topicMenuHtml());
+          navigate({ type: "topics", key: "topics" }, { reset: true });
         } else {
-          clearAccessory();
+          viewStack.length = 0;
+          viewStack.push({ type: "greeting", key: "greeting" });
           showBubble(GREETING);
           scheduleHide();
         }
@@ -1410,50 +1856,50 @@
     mascot.addEventListener("click", toggleAssistant);
 
     bubble.addEventListener("click", (event) => {
+      if (chipFrom(event.target)) {
+        return;
+      }
+      if (!catalogData) {
+        return;
+      }
       const button = event.target.closest("button");
-      if (!button || !catalogData) {
+      if (!button) {
+        return;
+      }
+      if (button.dataset.action === "back") {
+        back();
         return;
       }
       if (button.dataset.project) {
         const project = catalogData.projects[button.dataset.project];
         if (project) {
-          swapBubble(
-            projectDetailHtml(project, {
-              topic: button.dataset.topic,
-              subtopic: button.dataset.subtopic,
-            }),
-          );
+          navigate({
+            type: "project",
+            key: `project:${project.id}`,
+            projectId: project.id,
+            topicId: button.dataset.topic || project.category,
+            subtopicId: button.dataset.subtopic || "",
+          });
         }
         return;
       }
-      const action = button.dataset.action;
-      if (action === "topics") {
-        clearAccessory();
-        swapBubble(topicMenuHtml());
+      const topicId = button.dataset.topic;
+      const subtopicId = button.dataset.subtopic;
+      if (subtopicId && topicId) {
+        navigate({
+          type: "subtopic",
+          key: `subtopic:${topicId}:${subtopicId}`,
+          topicId,
+          subtopicId,
+        });
         return;
       }
-      if (action === "subtopic") {
-        setAccessory(button.dataset.topic);
-        swapBubble(
-          subtopicHtml(button.dataset.topic, button.dataset.subtopic),
-        );
-        return;
-      }
-      if (action === "topic") {
-        setAccessory(button.dataset.topic);
-        swapBubble(topicHtml(button.dataset.topic));
-        return;
-      }
-      if (button.dataset.subtopic) {
-        setAccessory(button.dataset.topic);
-        swapBubble(
-          subtopicHtml(button.dataset.topic, button.dataset.subtopic),
-        );
-        return;
-      }
-      if (button.dataset.topic) {
-        setAccessory(button.dataset.topic);
-        swapBubble(topicHtml(button.dataset.topic));
+      if (topicId) {
+        navigate({
+          type: "topic",
+          key: `topic:${topicId}`,
+          topicId,
+        });
       }
     });
 
@@ -1532,6 +1978,8 @@
     }
 
     showBubble(GREETING);
+    viewStack.length = 0;
+    viewStack.push({ type: "greeting", key: "greeting" });
     blink();
     scheduleHide();
 
@@ -1540,14 +1988,20 @@
         if (dismissed) {
           return;
         }
-        swapBubble(PITCH, () => {
-          try {
-            localStorage.setItem(PITCH_KEY, "1");
-          } catch (error) {}
-          highlightLiveSite(true);
-          scheduleHide();
-          scheduleTopics(1800);
-        });
+        navigate(
+          { type: "pitch", key: "pitch" },
+          {
+            replace: true,
+            after: () => {
+              try {
+                localStorage.setItem(PITCH_KEY, "1");
+              } catch (error) {}
+              highlightLiveSite(true);
+              scheduleHide();
+              scheduleTopics(1800);
+            },
+          },
+        );
       }, 2500);
     } else {
       scheduleTopics(1200);

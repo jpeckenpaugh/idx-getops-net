@@ -350,6 +350,36 @@ def build_topics(projects):
     return topics
 
 
+def build_term_index(projects, terms, alias_index):
+    matched_terms = {term_id: set() for term_id in terms}
+    for project in projects.values():
+        project_terms = set()
+        for tech in project.get("tech") or []:
+            if tech.get("term"):
+                project_terms.add(tech["term"])
+        for tag in project.get("tags") or []:
+            term_id = alias_index.get(normalize_glossary_key(tag))
+            if term_id:
+                project_terms.add(term_id)
+        for term_id in project_terms:
+            if term_id in matched_terms:
+                matched_terms[term_id].add(project["id"])
+
+    term_index = {}
+    term_counts = {}
+    for term_id in terms:
+        ids = sorted(
+            matched_terms[term_id],
+            key=lambda project_id: (
+                projects[project_id]["title"].lower(),
+                project_id,
+            ),
+        )
+        term_index[term_id] = ids
+        term_counts[term_id] = len(ids)
+    return term_index, term_counts
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -411,6 +441,9 @@ def main():
         "topics": build_topics(projects),
         "projects": projects,
     }
+    term_index, term_counts = build_term_index(projects, terms, alias_index)
+    catalog["termIndex"] = term_index
+    catalog["termCounts"] = term_counts
 
     args.out.write_text(
         json.dumps(catalog, indent=2, ensure_ascii=False, sort_keys=True) + "\n",

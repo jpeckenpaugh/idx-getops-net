@@ -6542,6 +6542,123 @@
     "liviveFeaturedCount": 17,
     "liviveLiveCount": 70
   },
+  "termCounts": {
+    "better-sqlite3": 1,
+    "docker": 9,
+    "express": 3,
+    "nginx": 2,
+    "nodejs": 3,
+    "playwright": 1,
+    "pytest": 5,
+    "react": 6,
+    "sqlite": 27,
+    "typescript": 14,
+    "vite": 9
+  },
+  "termIndex": {
+    "better-sqlite3": [
+      "cp-livive-net"
+    ],
+    "docker": [
+      "cp-livive-net",
+      "company-hub",
+      "dgen-livive-net",
+      "docker-sql-lessons",
+      "game-pending",
+      "mo-lab-livive-net",
+      "qsbc",
+      "snow-cuad",
+      "wasm-fb-livive-net"
+    ],
+    "express": [
+      "cp-livive-net",
+      "driver-hub-prototype",
+      "gemini-chess"
+    ],
+    "nginx": [
+      "cp-livive-net",
+      "game-pending"
+    ],
+    "nodejs": [
+      "cp-livive-net",
+      "driver-hub-prototype",
+      "gemini-chess"
+    ],
+    "playwright": [
+      "cp-livive-net"
+    ],
+    "pytest": [
+      "cp-livive-net",
+      "EuchreGame",
+      "fast-ttt",
+      "lokarta",
+      "nexttext"
+    ],
+    "react": [
+      "cp-livive-net",
+      "cde",
+      "driver-hub-prototype",
+      "gemini-chess",
+      "rag-poc",
+      "threat-sweep"
+    ],
+    "sqlite": [
+      "c3pa-explorer",
+      "cde-book-workflow",
+      "cp-livive-net",
+      "company-hub",
+      "docker-sql-lessons",
+      "hebrew-language-tutor",
+      "EuchreGame",
+      "executive-assistant",
+      "fast-ttt",
+      "game-pending",
+      "grail-livive-net",
+      "lexd-livive-net",
+      "ll-padr-livive-net",
+      "lodalite-sql-livive-net",
+      "lokarta",
+      "mo-lab-livive-net",
+      "open-code-workflows",
+      "p2p-ttt",
+      "robot-motion-studio",
+      "snow-compliance-demo",
+      "sm3",
+      "wasm-fb-livive-net",
+      "threat-sweep",
+      "tool-ops-livive-net",
+      "vibe-tic-tac-toe",
+      "vid-factory",
+      "wasm-livive-net"
+    ],
+    "typescript": [
+      "cp-livive-net",
+      "company-hub",
+      "cde",
+      "driver-hub-prototype",
+      "EuchreGame",
+      "gemini-chess",
+      "lokarta",
+      "rag-poc",
+      "ocr-livive-net",
+      "seekdepth-game",
+      "sm3",
+      "wasm-fb-livive-net",
+      "theseus-livive-net",
+      "yds-livive-net"
+    ],
+    "vite": [
+      "cp-livive-net",
+      "cde",
+      "driver-hub-prototype",
+      "gemini-chess",
+      "lokarta",
+      "rag-poc",
+      "seekdepth-game",
+      "threat-sweep",
+      "yds-livive-net"
+    ]
+  },
   "topics": [
     {
       "count": 23,
