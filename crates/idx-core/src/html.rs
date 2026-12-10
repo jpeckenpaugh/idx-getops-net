@@ -8,7 +8,6 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::manifest::Manifest;
-use crate::model::{Site, SiteStatus};
 
 /// Contents of a GitHub Pages style `CNAME` file.
 pub fn cname_contents(domain: &str) -> String {
@@ -22,7 +21,7 @@ pub fn cname_contents(domain: &str) -> String {
 ///
 /// Every generated site receives the same network overview: the current domain
 /// is announced as coming soon, all properties and their roles are listed, and
-/// each property links to its live sites.
+/// each property links to every site it owns.
 pub fn render_network_page(manifest: &Manifest, current_domain: &str) -> String {
     let network = escape_html(&manifest.network);
     let domain = escape_html(current_domain);
@@ -30,7 +29,7 @@ pub fn render_network_page(manifest: &Manifest, current_domain: &str) -> String 
         "{current_domain} — Coming Soon | {network} Network"
     ));
     let description = escape_html(&format!(
-        "{network} Network — {current_domain} is coming soon. Explore the network and its live sites."
+        "{network} Network — {current_domain} is coming soon. Explore the network."
     ));
 
     let mut out = String::new();
@@ -44,7 +43,7 @@ pub fn render_network_page(manifest: &Manifest, current_domain: &str) -> String 
     ));
     out.push_str("<style>\n");
     out.push_str(
-        ":root{color-scheme:light dark;--muted:#6b7280;--line:#d1d5db;--accent:#2563eb;--surface:#fff}*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;line-height:1.6;background:#f9fafb;color:#111827}main{max-width:48rem;margin:0 auto;padding:4rem 1.5rem}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem}.network{color:var(--muted);font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;margin:0}h1{margin:.25rem 0;font-size:2.25rem}.domain{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent)}.lead{font-size:1.15rem}.properties{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem}.property{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.25rem 1.5rem}.property h3{margin:0;font-size:1.15rem}.role{display:inline-block;margin:.35rem 0;padding:.15rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.8rem}.links{margin:.35rem 0 0}.coming-soon{margin:.35rem 0 0;color:var(--muted);font-size:.95rem}a{color:var(--accent)}\n",
+        ":root{color-scheme:light dark;--muted:#6b7280;--line:#d1d5db;--accent:#2563eb;--surface:#fff}*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;line-height:1.6;background:#f9fafb;color:#111827}main{max-width:48rem;margin:0 auto;padding:4rem 1.5rem}.network{color:var(--muted);font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;margin:0}h1{margin:.25rem 0;font-size:2.25rem}.domain{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent)}.lead{font-size:1.15rem}.properties{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem}.property{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.25rem 1.5rem}.property h3{margin:0;font-size:1.15rem}.role{display:inline-block;margin:.35rem 0;padding:.15rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.8rem}.links{margin:.35rem 0 0}a{color:var(--accent)}\n",
     );
     out.push_str("</style>\n</head>\n<body>\n<main>\n");
     out.push_str(&format!("<p class=\"network\">{network} Network</p>\n"));
@@ -53,10 +52,9 @@ pub fn render_network_page(manifest: &Manifest, current_domain: &str) -> String 
         "<p class=\"lead\"><span class=\"domain\">{domain}</span> is coming soon.</p>\n"
     ));
     out.push_str(&format!(
-        "<p>The {network} network brings together {count} properties across enterprise, education, and studio domains. While this site is being prepared, explore the network and its live sites below.</p>\n",
+        "<p>The {network} network brings together {count} properties across enterprise, education, and studio domains. While this site is being prepared, explore the network below.</p>\n",
         count = manifest.properties.len()
     ));
-    out.push_str("<h2>Network properties</h2>\n");
     out.push_str("<ul class=\"properties\">\n");
 
     for property in &manifest.properties {
@@ -76,33 +74,20 @@ pub fn render_network_page(manifest: &Manifest, current_domain: &str) -> String 
             escape_html(&roles.join(" · "))
         ));
 
-        let live_sites: Vec<&Site> = property
-            .sites
-            .iter()
-            .filter(|site| site.status == SiteStatus::Live)
-            .collect();
-        if live_sites.is_empty() {
-            out.push_str("<p class=\"coming-soon\">Coming soon</p>\n");
-        } else {
-            out.push_str("<p class=\"links\">");
-            for (index, site) in live_sites.iter().enumerate() {
-                if index > 0 {
-                    out.push_str(" · ");
-                }
-                let url = escape_html(&site.final_url);
-                let label = escape_html(&site.domain);
-                out.push_str(&format!("<a href=\"{url}\">{label}</a>"));
+        out.push_str("<p class=\"links\">");
+        for (index, site) in property.sites.iter().enumerate() {
+            if index > 0 {
+                out.push_str(" · ");
             }
-            out.push_str("</p>\n");
+            let url = escape_html(&site.final_url);
+            let label = escape_html(&site.domain);
+            out.push_str(&format!("<a href=\"{url}\">{label}</a>"));
         }
+        out.push_str("</p>\n");
         out.push_str("</li>\n");
     }
 
-    out.push_str("</ul>\n<footer>\n");
-    out.push_str(&format!(
-        "<p>Managed by the {network} network domain index. This page is intentionally deterministic and contains no tracking.</p>\n"
-    ));
-    out.push_str("</footer>\n</main>\n</body>\n</html>\n");
+    out.push_str("</ul>\n</main>\n</body>\n</html>\n");
     out
 }
 
@@ -152,11 +137,27 @@ mod tests {
             assert!(first.contains(role), "missing role {role}");
         }
         for url in [
+            "https://getops.net/",
+            "https://getops.org/",
+            "https://livibe.org/",
+            "https://www.livibe.studio/",
             "https://www.livive.net/",
+            "https://livive.org/",
+            "https://lodolite.net/",
+            "https://lodolite.studio/",
+            "https://seek-depth.net/",
             "https://seekdepth.net/",
             "https://seekdepth.org/",
         ] {
-            assert!(first.contains(url), "missing live link {url}");
+            assert!(first.contains(url), "missing site link {url}");
+        }
+
+        for removed in [
+            "Network properties",
+            "Managed by the SeekDepth network domain index",
+            "contains no tracking",
+        ] {
+            assert!(!first.contains(removed), "unexpected text {removed}");
         }
 
         // The network page must not leak per-site diagnostics.
