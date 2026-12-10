@@ -83,7 +83,7 @@
       <div class="wrap">
         <div class="bubble" role="status" aria-live="polite" hidden>
           Hello! I'm INDEX. Welcome to the SeekDepth Network — five properties across
-          enterprise, education, and studio domains. Explore below.
+          enterprise, education, and studio domains.
         </div>
         <button class="mascot" type="button" aria-label="INDEX, network assistant">
           <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
