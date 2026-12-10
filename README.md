@@ -46,8 +46,9 @@ chat keeps its current view in memory during the page session, so closing and
 reopening resumes where the visitor left off; a Start over button in the chat
 header returns to the topic menu.
 Project listings use Livive thumbnails and hover-play demo previews; opening a
-project autoplays its demo video. TLDR views use Live, GitHub, Livive, and GRAIL
-links. Technology chips in the TLDR view use `idx-glossary.json` for hover/focus
+project autoplays its demo video. Touch devices keep the still thumbnail instead
+of preloading listing video, and detail views show the poster image until video
+playback actually starts. TLDR views use Live, GitHub, Livive, and GRAIL links. Technology chips in the TLDR view use `idx-glossary.json` for hover/focus
 definitions and official documentation links; the glossary covers every
 technology label in the catalog. Clicking a chip opens a term view with related
 projects ranked by similarity to the current project. View changes fade the

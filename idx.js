@@ -142,6 +142,10 @@
     glow: "rgba(15, 23, 42, .2)",
   };
 
+  const canHover =
+    !window.matchMedia ||
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
   const escapeHtml = (value) =>
     String(value).replace(/[&<>"']/g, (character) => {
       switch (character) {
@@ -210,14 +214,17 @@
 
   const projectHtml = (project, context = {}) => {
     const media = project.media || {};
-    const poster = media.poster || media.thumb || "";
-    const mediaHtml =
-      media.thumb || poster
-        ? `<span class="project-media">
-            ${media.thumb ? `<img src="${escapeHtml(media.thumb)}" alt="" loading="lazy" decoding="async">` : ""}
-            ${media.video ? `<video muted loop playsinline preload="none" poster="${escapeHtml(poster)}" data-src="${escapeHtml(media.video)}" aria-hidden="true"></video>` : ""}
+    const image = media.thumb || media.poster || "";
+    const mediaHtml = image
+      ? `<span class="project-media">
+            <img src="${escapeHtml(image)}" alt="" loading="lazy" decoding="async">
+            ${
+              media.video && canHover
+                ? `<video muted loop playsinline preload="none" poster="${escapeHtml(image)}" data-src="${escapeHtml(media.video)}" aria-hidden="true"></video>`
+                : ""
+            }
           </span>`
-        : `<span class="project-media project-media-empty" aria-hidden="true"></span>`;
+      : `<span class="project-media project-media-empty" aria-hidden="true"></span>`;
     const attrs = [
       `data-project="${escapeHtml(project.id)}"`,
       context.topic ? `data-topic="${escapeHtml(context.topic)}"` : "",
@@ -241,7 +248,10 @@
     const media = project.media || {};
     const poster = media.poster || media.thumb;
     const mediaHtml = media.video
-      ? `<div class="detail-media"><video controls autoplay muted loop playsinline preload="none" poster="${escapeHtml(poster || "")}" src="${escapeHtml(media.video)}"></video></div>`
+      ? `<div class="detail-media">
+          ${poster ? `<img class="detail-poster" src="${escapeHtml(poster)}" alt="" loading="lazy" decoding="async">` : ""}
+          <video controls autoplay muted loop playsinline preload="none" poster="${escapeHtml(poster || "")}" src="${escapeHtml(media.video)}"></video>
+        </div>`
       : poster
         ? `<div class="detail-media"><img src="${escapeHtml(poster)}" alt="" loading="lazy"></div>`
         : "";
@@ -399,6 +409,7 @@
           display: none;
         }
         .bubble {
+          box-sizing: border-box;
           max-width: min(34rem, calc(100vw - 2rem));
           max-height: min(82vh, 46rem);
           overflow: auto;
@@ -676,6 +687,13 @@
           width: 100%;
           height: 100%;
           object-fit: cover;
+        }
+        .detail-media video {
+          opacity: 0;
+          transition: opacity 180ms ease;
+        }
+        .detail-media.is-playing video {
+          opacity: 1;
         }
         .detail-title {
           margin-bottom: .25rem;
@@ -2503,10 +2521,26 @@
       if (!detailVideo) {
         return;
       }
+      const media = detailVideo.closest(".detail-media");
+      const showVideo = () => {
+        if (media) {
+          media.classList.add("is-playing");
+        }
+      };
+      detailVideo.addEventListener("playing", showVideo, { once: true });
+      detailVideo.addEventListener(
+        "error",
+        () => {
+          if (media) {
+            media.classList.remove("is-playing");
+          }
+        },
+        { once: true },
+      );
       detailVideo.muted = true;
       const playing = detailVideo.play();
-      if (playing && playing.catch) {
-        playing.catch(() => {});
+      if (playing && typeof playing.then === "function") {
+        playing.then(showVideo).catch(() => {});
       }
     };
 
@@ -2518,6 +2552,9 @@
           video.currentTime = 0;
         } catch (error) {}
       });
+      bubble
+        .querySelectorAll(".detail-media")
+        .forEach((media) => media.classList.remove("is-playing"));
     };
 
     bubble.addEventListener("pointerover", (event) => {
