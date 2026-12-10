@@ -127,7 +127,7 @@
       media.thumb || poster
         ? `<span class="project-media">
             ${media.thumb ? `<img src="${escapeHtml(media.thumb)}" alt="" loading="lazy" decoding="async">` : ""}
-            ${media.video ? `<video muted loop playsinline preload="none" poster="${escapeHtml(poster)}" data-src="${escapeHtml(media.video)}" aria-hidden="true"></video>` : ""}
+            ${media.video ? `<video muted loop playsinline autoplay preload="none" poster="${escapeHtml(poster)}" data-src="${escapeHtml(media.video)}" aria-hidden="true"></video>` : ""}
           </span>`
         : `<span class="project-media project-media-empty" aria-hidden="true"></span>`;
     const attrs = [
@@ -1059,9 +1059,6 @@
     });
 
     const startProjectVideo = (card) => {
-      if (reduceMotion) {
-        return;
-      }
       const video = card.querySelector("video[data-src]");
       if (!video) {
         return;
@@ -1097,9 +1094,6 @@
         projectObserver.disconnect();
         projectObserver = null;
       }
-      if (reduceMotion) {
-        return;
-      }
       const cards = Array.from(bubble.querySelectorAll(".project")).filter(
         (card) => card.querySelector("video[data-src]"),
       );
@@ -1123,6 +1117,7 @@
         { root: bubble, threshold: 0.25 },
       );
       cards.forEach((card) => projectObserver.observe(card));
+      cards.forEach(startProjectVideo);
     };
 
     stopAllProjectVideos = () => {
