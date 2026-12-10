@@ -36,14 +36,14 @@
     const reduceMotion =
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const transitionMs = reduceMotion ? 0 : 1000;
+    const transitionMs = reduceMotion ? 0 : 500;
 
     const host = document.createElement("div");
     host.id = "idx-agent";
     host.style.opacity = "0";
     host.style.transition = reduceMotion
       ? "none"
-      : "opacity 1000ms steps(5, end)";
+      : "opacity 500ms steps(10, end)";
     const shadow = host.attachShadow({ mode: "open" });
     shadow.innerHTML = `
       <style>
@@ -75,7 +75,7 @@
           line-height: 1.4;
           cursor: pointer;
           opacity: 0;
-          transition: opacity 1000ms steps(5, end);
+          transition: opacity 500ms steps(10, end);
         }
         .bubble.is-visible {
           opacity: 1;
@@ -292,9 +292,9 @@
 
         swapAnimation = bubble.animate(
           [{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }],
-          { duration: 1000, easing: "steps(5, end)" },
+          { duration: 500, easing: "steps(10, end)" },
         );
-        messageTimer = window.setTimeout(showPitch, 500);
+        messageTimer = window.setTimeout(showPitch, 250);
       }, 2500);
     }
 
