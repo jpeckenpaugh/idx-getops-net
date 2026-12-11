@@ -20,8 +20,8 @@ INDEX does not render the games or replace their normal UI.
 Central implementation:
 
 - `idx-getops-net` commit: `ff8ffb8` — Point modern Lokarta integration at lok-v2
-- Current central script: `https://idx.getops.net/idx.js?v=54`
-- Game pages generally load `idx.js?v=53`; modern Lokarta uses `v54`.
+- Current central script: `https://idx.getops.net/idx.js?v=58`
+- Most game pages load `idx.js?v=53`; modern Lokarta uses `v54`; Gemini Chess uses `v58`.
 
 ## Status
 
@@ -113,3 +113,37 @@ For each game:
 6. On mobile, check haptics on games that emit win/lose/turn events.
 
 Use `?v=53` or a unique query if the page is serving a cached HTML shell.
+
+
+## Bonus integration — Gemini Chess
+
+- Live: https://gemini-chess.livibe.studio/
+- Repo: `/Users/jarad/git/gemini-chess`
+- Game commit: `cf559b0` (INDEX API, takeover demo, bundled dialogue manifest)
+- Pages: GitHub Actions build of the Vite `dist/`
+
+API:
+
+```js
+window.wizardChess.control = {
+  getState(),
+  startDemo(), // Take the wheel: INDEX plays both sides
+  stopDemo(),
+  restart()
+};
+```
+
+Index behavior:
+
+- **Take the wheel** plays valid moves for both colors using the game's existing
+  smart-move heuristic.
+- Any real user input stops the demo and returns control.
+- Win/lose events drive the shared haptics.
+- The home panel includes **How this was made** with the AI Studio remix and
+  TTS evidence: AI Studio README, `metadata.json` ("Remix Wizard Chess 3D"),
+  32 dialogue lines, British/American voices, Gemini 3.8 Flash TTS, Kokoro,
+  RASP WASM, and the `test_bow_*` pronunciation experiments.
+
+Caveat: the static Pages build does not provide the Express API, so
+multiplayer rooms, screenshot upload, and server-side dialogue baking are not
+available on the public site. Pre-baked voice playback is bundled and works.
