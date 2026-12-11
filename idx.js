@@ -947,6 +947,80 @@
         stopMethod: "stopDemo",
       }),
     },
+    {
+      id: "lumentera",
+      defaultAvatar: "game",
+      match: ({ host, path }) =>
+        /^lum\.livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "lumentera",
+        api: "lumentera",
+        eventName: "lumentera:event",
+        title: "Lumentera",
+        blurb:
+          "A four-world elemental platformer: run, jump, and use each hero's ability to restore the kingdoms.",
+        controls:
+          "Arrow keys or A/D move, Space jumps, Down pounds or rains, Up uses the air ability, Ctrl fires. INDEX can run a short demo.",
+        demoLabel: "Run a demo",
+        welcome:
+          "I'm INDEX. I can run a short platforming demo through Lume.",
+        playingNote:
+          "INDEX is running through Lume — press a key or click to take over.",
+        avatar: "game",
+        startMethod: "startDemo",
+        stopMethod: "stopDemo",
+      }),
+    },
+    {
+      id: "gemminer",
+      defaultAvatar: "game",
+      match: ({ host, path }) =>
+        /^gm\.livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "gemminer",
+        api: "gemminer",
+        eventName: "gemminer:event",
+        title: "Gem Miner",
+        blurb:
+          "A 3D geode minesweeper: rotate the cube, read scanner numbers, and stake every gem.",
+        controls:
+          "Arrow keys rotate the geode, left-click excavates, right-click stakes. INDEX can start a scripted survey.",
+        demoLabel: "Start a survey",
+        welcome: "I'm INDEX. I can start a scripted survey of the geode.",
+        playingNote:
+          "INDEX is surveying the geode — click or press a key to take over.",
+        avatar: "game",
+        startMethod: "startDemo",
+        stopMethod: "stopDemo",
+      }),
+    },
+    {
+      id: "lokarta",
+      defaultAvatar: "game",
+      match: ({ host, path }) =>
+        /^lk\.livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "lokarta",
+        api: "lokarta",
+        eventName: "lokarta:event",
+        title: "Lokarta",
+        blurb:
+          "A full dungeon RPG: explore the crypt, claim starter gear, and fight your way down.",
+        controls:
+          "WASD or arrows move, attack with your weapon and spell slots. INDEX can run a scripted delve.",
+        demoLabel: "Start a delve",
+        welcome:
+          "I'm INDEX. I can run a scripted delve into the crypt for you.",
+        playingNote:
+          "INDEX is delving into the crypt — press a key or click to take over.",
+        avatar: "game",
+        startMethod: "startDemo",
+        stopMethod: "stopDemo",
+      }),
+    },
   ];
 
   function createSeekDepthExperience(ctx) {
