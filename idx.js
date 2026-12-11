@@ -987,6 +987,10 @@
       panel,
     });
 
+    const reduceMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const ensureProjects = () => {
       if (projects) {
         return Promise.resolve(projects);
@@ -1007,129 +1011,207 @@
       return projectsPromise;
     };
 
-    const live = (project) =>
-      Boolean(
-        project &&
-          project.has_live_demo &&
-          project.live_ok !== false &&
-          project.live_url,
+    const findCard = (key) => {
+      const cards = document.querySelectorAll(
+        ".card-item[data-project-key]",
       );
-    const featuredFirst = (a, b) =>
-      (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-    const updatedFirst = (a, b) =>
-      new Date(b.updated_at || 0) - new Date(a.updated_at || 0);
-    const categoryOf = (project) => String(project.category || "");
-    const pickLabels = {
-      play: "Something to play",
-      new: "What's new",
-      ai: "AI/ML experiments",
-      games: "Games",
-      surprise: "A few surprises",
+      for (const card of cards) {
+        if (card.dataset.projectKey === key) {
+          return card;
+        }
+      }
+      return null;
     };
 
-    const pickFor = (kind, list) => {
-      const available = list.filter(
-        (project) => project && project.key && project.display_title,
+    const revealCard = (card, open) => {
+      card.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "center",
+        inline: "center",
+      });
+      card.classList.add("idx-page-highlight");
+      window.setTimeout(
+        () => {
+          card.classList.remove("idx-page-highlight");
+          if (open) {
+            card.click();
+          }
+        },
+        reduceMotion ? 80 : 750,
       );
-      if (kind === "play") {
-        return available.filter(live).sort(featuredFirst).slice(0, 3);
-      }
-      if (kind === "new") {
-        return [...available].sort(updatedFirst).slice(0, 3);
-      }
-      if (kind === "ai") {
-        return available
-          .filter((project) => /ai\/ml/i.test(categoryOf(project)))
-          .sort(featuredFirst)
-          .slice(0, 3);
-      }
-      if (kind === "games") {
-        return available
-          .filter((project) => /games/i.test(categoryOf(project)))
-          .sort(featuredFirst)
-          .slice(0, 3);
-      }
-      if (kind === "surprise") {
-        return [...available].sort(() => Math.random() - 0.5).slice(0, 3);
-      }
-      return [];
     };
 
-    const projectLine = (project) => {
-      const title = escapeHtml(
-        project.display_title || project.repo || project.key || "Project",
-      );
-      const tagline = escapeHtml(
-        project.tagline || project.short_description || "",
-      );
-      const detail = `/p/${encodeURIComponent(project.key)}/`;
-      const primary = live(project) ? project.live_url : detail;
-      const external = /^https?:\/\//i.test(primary);
-      const tech = Array.isArray(project.tech)
-        ? project.tech.slice(0, 3).join(" · ")
-        : "";
-      const meta = [categoryOf(project), tech].filter(Boolean).join(" · ");
-      return `
-        <p class="experience-copy">
-          <a class="detail-link primary" href="${escapeHtml(primary)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${title}</a>
-          ${meta ? `<br><span class="tag">${escapeHtml(meta)}</span>` : ""}
-          ${tagline ? `<br>${tagline}` : ""}
-        </p>
-      `;
+    const findRail = (title) => {
+      const wanted = String(title).toLowerCase();
+      const rows = document.querySelectorAll(".category-row");
+      for (const row of rows) {
+        const heading = row.querySelector(".category-title");
+        if (
+          heading &&
+          heading.textContent.trim().toLowerCase() === wanted
+        ) {
+          return row;
+        }
+      }
+      return null;
     };
+
+    const revealRail = (title) => {
+      const rail = findRail(title);
+      if (!rail) {
+        return false;
+      }
+      rail.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+      const first = rail.querySelector(".card-item");
+      if (first) {
+        first.classList.add("idx-page-highlight");
+        window.setTimeout(
+          () => first.classList.remove("idx-page-highlight"),
+          1600,
+        );
+      }
+      return true;
+    };
+
+    const resetBrowse = () => {
+      const search = document.getElementById("search-input");
+      if (search && search.value) {
+        search.value = "";
+        search.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      const home = document.querySelector(
+        '.nav-links button[data-filter="all"]',
+      );
+      if (home) {
+        home.click();
+      }
+    };
+
+    const clickFilter = (filter) => {
+      const button =
+        document.querySelector(
+          `.nav-links button[data-filter="${filter}"]`,
+        ) ||
+        document.querySelector(
+          `.accordion-cat-btn[data-filter="${filter}"]`,
+        );
+      if (button) {
+        button.click();
+        return true;
+      }
+      return false;
+    };
+
+    const withPage = (action) => {
+      ctx.hideAssistant();
+      window.setTimeout(action, 80);
+    };
+
+    const openProject = (query) => {
+      const needle = String(query || "").trim().toLowerCase();
+      if (!needle) {
+        return Promise.resolve(false);
+      }
+      return ensureProjects().then((list) => {
+        const project = list.find((item) => {
+          const title = String(item.display_title || "").toLowerCase();
+          const key = String(item.key || "").toLowerCase();
+          const repo = String(item.repo || "").toLowerCase();
+          return (
+            title === needle ||
+            key === needle ||
+            repo === needle ||
+            title.includes(needle) ||
+            repo.includes(needle)
+          );
+        });
+        if (!project) {
+          return false;
+        }
+        resetBrowse();
+        const attempt = (tries) => {
+          const card = findCard(project.key);
+          if (card) {
+            withPage(() => revealCard(card, true));
+            return;
+          }
+          if (tries > 0) {
+            window.setTimeout(() => attempt(tries - 1), 220);
+          }
+        };
+        window.setTimeout(() => attempt(5), 120);
+        return true;
+      });
+    };
+
+    const openRandom = () =>
+      ensureProjects().then((list) => {
+        const candidates = list.filter(
+          (item) =>
+            item &&
+            item.key &&
+            item.has_live_demo &&
+            item.live_ok !== false,
+        );
+        if (!candidates.length) {
+          return false;
+        }
+        const pick =
+          candidates[Math.floor(Math.random() * candidates.length)];
+        return openProject(pick.key);
+      });
 
     const homePanel = () => `
       <div class="prompt">Ask INDEX</div>
-      <p class="experience-copy">Livive is a Netflix-style portfolio of live projects, experiments, and tools. I can help you find something to play, learn from, or inspect.</p>
-      <p class="experience-copy">Or use the search and rails — I'm here if you want a recommendation.</p>
+      <p class="experience-copy">Livive is a catalog of live projects, experiments, and tools. I can take you to a rail, a category, or a specific project — and I'll open the card on the page for you.</p>
+      <form class="experience-form" data-experience-form="find">
+        <input class="experience-input" name="project" placeholder="Project name, e.g. Lumentera" autocomplete="off" aria-label="Project name" />
+        <button class="chip experience-action" type="submit">Open it</button>
+      </form>
       <div class="chips">
-        <button type="button" class="chip experience-action" data-experience-action="pick:play">Something to play</button>
-        <button type="button" class="chip experience-action" data-experience-action="pick:new">What's new</button>
-        <button type="button" class="chip experience-action" data-experience-action="pick:ai">AI/ML</button>
-        <button type="button" class="chip experience-action" data-experience-action="pick:games">Games</button>
-        <button type="button" class="chip experience-action" data-experience-action="pick:surprise">Surprise me</button>
+        <button type="button" class="chip experience-action" data-experience-action="rail:play">Something to play</button>
+        <button type="button" class="chip experience-action" data-experience-action="rail:new">What's new</button>
+        <button type="button" class="chip experience-action" data-experience-action="filter:games">Games</button>
+        <button type="button" class="chip experience-action" data-experience-action="filter:ai">AI/ML</button>
+        <button type="button" class="chip experience-action" data-experience-action="surprise">Surprise me</button>
         <button type="button" class="chip experience-action" data-experience-action="network">Other sites</button>
       </div>
     `;
 
-    const pickPanel = (kind) => {
-      const label = pickLabels[kind] || "Picks";
-      const picks = pickFor(kind, projects || []);
-      const intro =
-        kind === "play"
-          ? "Three live projects to start with:"
-          : kind === "new"
-            ? "The most recently updated projects:"
-            : kind === "surprise"
-              ? "Three from across the catalog:"
-              : "Three from this category:";
-      const body = picks.length
-        ? picks.map(projectLine).join("")
-        : '<p class="experience-copy">I could not find a match just now. The search and rails are still the best way to browse.</p>';
-      return `
-        <button type="button" class="back" data-action="back">← Back</button>
-        <div class="prompt">${label}</div>
-        <p class="experience-copy">${intro}</p>
-        ${body}
-        <div class="chips">
-          <button type="button" class="chip experience-action" data-experience-action="home">Start over</button>
-          <button type="button" class="chip experience-action" data-experience-action="network">Other sites</button>
-        </div>
-      `;
-    };
+    const notFoundPanel = () => `
+      <button type="button" class="back" data-action="back">← Back</button>
+      <div class="prompt">No match</div>
+      <p class="experience-copy">I couldn't find that project. Try a title like <strong>Lumentera</strong>, or use the page search.</p>
+      <div class="chips">
+        <button type="button" class="chip experience-action" data-experience-action="home">Ask again</button>
+        <button type="button" class="chip experience-action" data-experience-action="network">Other sites</button>
+      </div>
+    `;
 
     const render = (panel) => {
       if (panel === "home") {
         return { html: homePanel(), accessory: "web-apps", avatar: "web-apps" };
       }
-      if (panel && panel.startsWith("pick:")) {
-        const kind = panel.slice(5);
-        if (!pickLabels[kind]) {
-          return null;
-        }
-        return { html: pickPanel(kind), accessory: "web-apps", avatar: "web-apps" };
+      if (panel === "notfound") {
+        return { html: notFoundPanel(), accessory: "web-apps", avatar: "web-apps" };
       }
       return null;
+    };
+
+    const onSubmit = (form) => {
+      const input = form.querySelector("input");
+      const query = input ? input.value.trim() : "";
+      if (!query) {
+        return;
+      }
+      openProject(query).then((found) => {
+        if (!found) {
+          ctx.navigate(viewForPanel("notfound"));
+        }
+      });
     };
 
     const onAction = (action) => {
@@ -1145,13 +1227,31 @@
         ctx.hideAssistant();
         return;
       }
-      if (action.startsWith("pick:")) {
-        const kind = action.slice(5);
-        if (!pickLabels[kind]) {
-          return;
-        }
-        ensureProjects().then(() => {
-          ctx.navigate(viewForPanel(`pick:${kind}`));
+      if (action === "rail:play") {
+        withPage(() => revealRail("Playable Right Now"));
+        return;
+      }
+      if (action === "rail:new") {
+        withPage(() => revealRail("Recently Updated"));
+        return;
+      }
+      if (action === "filter:games") {
+        withPage(() => {
+          clickFilter("Games");
+          window.setTimeout(() => revealRail("Games"), 450);
+        });
+        return;
+      }
+      if (action === "filter:ai") {
+        withPage(() => {
+          clickFilter("AI/ML Experiments");
+          window.setTimeout(() => revealRail("AI/ML Experiments"), 450);
+        });
+        return;
+      }
+      if (action === "surprise") {
+        withPage(() => {
+          openRandom();
         });
       }
     };
@@ -1180,6 +1280,7 @@
         ctx.navigate(homeView, { reset: true });
       },
       render,
+      onSubmit,
       onAction,
       mount,
     };
@@ -2122,6 +2223,26 @@
           color: #4b5563;
           font-size: .96rem;
           line-height: 1.5;
+        }
+        .experience-form {
+          display: flex;
+          gap: .4rem;
+          margin: 0 0 .8rem;
+        }
+        .experience-input {
+          min-width: 0;
+          flex: 1;
+          padding: .45rem .6rem;
+          border: 1px solid #d1d5db;
+          border-radius: .55rem;
+          background: #fff;
+          color: #111827;
+          font: inherit;
+          font-size: .9rem;
+        }
+        .experience-input:focus {
+          outline: 2px solid #2563eb;
+          outline-offset: 1px;
         }
         .back {
           display: inline-flex;
@@ -4630,6 +4751,17 @@
           key: `topic:${topicId}`,
           topicId,
         });
+      }
+    });
+
+    bubble.addEventListener("submit", (event) => {
+      const form = event.target.closest("[data-experience-form]");
+      if (!form) {
+        return;
+      }
+      event.preventDefault();
+      if (activeExperience && typeof activeExperience.onSubmit === "function") {
+        activeExperience.onSubmit(form);
       }
     });
 
