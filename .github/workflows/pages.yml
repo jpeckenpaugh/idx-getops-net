@@ -44,13 +44,13 @@ jobs:
         run: |
           cp dist/getops.net/favicon.ico dist/favicon.ico
           {
-            echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="any"><script src="/idx.js?v=24" defer></script><title>idx.getops.net — Generated Previews</title></head><body>'
+            echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="any"><script src="/idx.js?v=25" defer></script><title>idx.getops.net — Generated Previews</title></head><body>'
             echo '<h1>idx.getops.net — Generated Site Previews</h1><ul>'
             for d in dist/*/; do
               name=$(basename "$d")
               echo "<li><a href=\"./${name}/\">${name}</a></li>"
             done
-            echo '</ul></body></html>'
+            echo '</ul><div id="idx-avatar-stage" aria-hidden="true" style="position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:999998;width:104px;height:104px;line-height:0;pointer-events:none"><svg viewBox="0 0 52 52" aria-hidden="true" focusable="false" style="display:block;width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(15,23,42,.2))"><polygon points="26,3 48.5,45.5 3.5,45.5" fill="#c6cfdb" stroke="#a4b1c3" stroke-width="2" stroke-linejoin="round"></polygon></svg></div></body></html>'
           } > dist/index.html
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main'

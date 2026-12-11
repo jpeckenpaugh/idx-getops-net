@@ -1051,6 +1051,10 @@
     `;
 
     document.body.appendChild(host);
+    const stagedAvatar = document.getElementById("idx-avatar-stage");
+    if (stagedAvatar) {
+      stagedAvatar.remove();
+    }
 
     const bubble = shadow.querySelector(".bubble");
     const bubbleShell = shadow.querySelector(".bubble-shell");

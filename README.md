@@ -40,7 +40,10 @@ GetOps, the diamond for Livibe/Livive, an 8-sided figure for Lodolite, and a
 circle for SeekDepth. The body shifts from neutral grey to the active category
 color, using the Livive category palette, with radial and linear depth
 gradients. Navigating into a path turns the body 90° clockwise; going back turns
-it 90° counter-clockwise, while the eyes and accessory stay fixed. Topic
+it 90° counter-clockwise, while the eyes and accessory stay fixed. A plain
+static silhouette is written into each generated page so INDEX is visible on
+first paint; `idx.js` replaces it with the interactive avatar once loaded, and
+still injects the avatar normally if the staged element is absent. Topic
 buttons carry plain-language tooltips, and each topic page repeats its summary
 above the project list. Category colors also theme topic buttons, subtopic
 chips, back buttons, project-card hover states, tags, and primary links. The
