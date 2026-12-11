@@ -90,7 +90,9 @@ bubble content, tween the window size, then reveal the new content in staggered
 sections. The script tag carries a cache-busting version query; bump it when
 `idx.js` changes.
 
-Reading-site integration guidance: [`docs/reading-integration.md`](docs/reading-integration.md).
+Integration guidance: [`docs/reading-integration.md`](docs/reading-integration.md),
+[`docs/game-integration.md`](docs/game-integration.md), and
+[`docs/site-integration-patterns.md`](docs/site-integration-patterns.md).
 
 ## Topic catalog
 
