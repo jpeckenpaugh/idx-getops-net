@@ -91,7 +91,7 @@
       </g>
     `,
     "ai-ml": `
-      <g transform="translate(14 1)">
+      <g transform="translate(10 -5) scale(1.4)">
         <polygon points="12,0 24,5 12,10 0,5" fill="#0a0b0e"></polygon>
         <path d="M5 7 v4 c0 2 14 2 14 0 V7" fill="#0a0b0e" opacity=".85"></path>
         <line x1="23" y1="5" x2="23" y2="11" stroke="#0a0b0e" stroke-width="1.2"></line>
@@ -1117,6 +1117,13 @@
 
     const render = (panel) => {
       currentPanel = panel;
+      if (
+        panel === HOME_PANEL ||
+        panel === "browse" ||
+        panel.startsWith("node:")
+      ) {
+        ctx.talkHands();
+      }
       if (panel === HOME_PANEL) {
         return renderHome();
       }
@@ -1996,6 +2003,15 @@
         .accessory.show {
           opacity: 1;
         }
+        .hands {
+          opacity: 0;
+          pointer-events: none;
+          filter: drop-shadow(0 1px 2px rgba(15, 23, 42, .22));
+        }
+        .hand {
+          transform-box: fill-box;
+          transform-origin: center;
+        }
         .controller {
           opacity: 0;
           transition: opacity 180ms ease;
@@ -2100,6 +2116,7 @@
           display: block;
           width: 100%;
           height: 100%;
+          overflow: visible;
         }
         @media (prefers-reduced-motion: reduce) {
           .bubble {
@@ -2157,6 +2174,11 @@
                 <stop offset="0" stop-color="#111827"></stop>
                 <stop offset="1" stop-color="#334155"></stop>
               </linearGradient>
+              <radialGradient id="idx-avatar-hand" cx="34%" cy="30%" r="72%">
+                <stop offset="0" stop-color="#f8fafc"></stop>
+                <stop offset=".58" stop-color="#cbd5e1"></stop>
+                <stop offset="1" stop-color="#94a3b8"></stop>
+              </radialGradient>
             </defs>
             <g class="avatar-body-group">
               ${avatarShape.body}
@@ -2172,6 +2194,10 @@
             <g class="mouth" aria-hidden="true">
               <path class="mouth-line" d="M21.5 32.5 Q26 34.5 30.5 32.5" fill="none" stroke="#0a0b0e" stroke-width="1.5" stroke-linecap="round"></path>
               <path class="mouth-smirk" d="M22 33 Q26 30.8 30 32.2" fill="none" stroke="#0a0b0e" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g class="hands" aria-hidden="true">
+              <g class="hand hand-left"><circle cx="22" cy="39" r="5.4" fill="url(#idx-avatar-hand)" stroke="#64748b" stroke-width="1"></circle></g>
+              <g class="hand hand-right"><circle cx="30" cy="39" r="5.4" fill="url(#idx-avatar-hand)" stroke="#64748b" stroke-width="1"></circle></g>
             </g>
             <g id="idx-controller" class="controller" aria-hidden="true">
               <g transform="translate(12 34.5) scale(1.6)">
@@ -2219,6 +2245,9 @@
     const gameNoteAction = shadow.querySelector(".game-note-action");
     const eyeElements = Array.from(shadow.querySelectorAll(".eye"));
     const controllerBody = shadow.querySelector(".controller-body");
+    const hands = shadow.querySelector(".hands");
+    const handLeft = shadow.querySelector(".hand-left");
+    const handRight = shadow.querySelector(".hand-right");
     const avatarBody = shadow.querySelector(".avatar-body");
     const avatarShade = shadow.querySelector(".avatar-shade");
     const avatarGloss = shadow.querySelector(".avatar-gloss");
@@ -2316,6 +2345,63 @@
         ],
         220,
       );
+    };
+
+    let handAnimations = [];
+    const talkHands = () => {
+      if (reduceMotion || !hands || !handLeft || !handRight) {
+        return;
+      }
+      handAnimations.forEach((animation) => {
+        try {
+          animation.cancel();
+        } catch (error) {}
+      });
+      handAnimations = [];
+      const duration = 2700;
+      handAnimations.push(
+        hands.animate(
+          [
+            { opacity: 0, offset: 0 },
+            { opacity: 1, offset: 0.08 },
+            { opacity: 1, offset: 0.82 },
+            { opacity: 0, offset: 1 },
+          ],
+          { duration, easing: "ease-in-out" },
+        ),
+        handLeft.animate(
+          [
+            { transform: "translate(0px, 0px) rotate(0deg)", offset: 0 },
+            { transform: "translate(-4px, 2px) rotate(-5deg)", offset: 0.16 },
+            { transform: "translate(0px, 0px) rotate(0deg)", offset: 0.32 },
+            { transform: "translate(-1px, -4px) rotate(-2deg)", offset: 0.46 },
+            { transform: "translate(-6px, -3px) rotate(-13deg)", offset: 0.62 },
+            { transform: "translate(0px, 0px) rotate(0deg)", offset: 0.82 },
+            { transform: "translate(0px, 0px) rotate(0deg)", offset: 1 },
+          ],
+          { duration, easing: "ease-in-out" },
+        ),
+        handRight.animate(
+          [
+            { transform: "translate(0px, 0px) rotate(0deg)", offset: 0 },
+            { transform: "translate(0px, 0px) rotate(0deg)", offset: 0.22 },
+            { transform: "translate(4px, 2px) rotate(5deg)", offset: 0.36 },
+            { transform: "translate(0px, 0px) rotate(0deg)", offset: 0.5 },
+            { transform: "translate(6px, -3px) rotate(13deg)", offset: 0.7 },
+            { transform: "translate(0px, 0px) rotate(0deg)", offset: 0.88 },
+            { transform: "translate(0px, 0px) rotate(0deg)", offset: 1 },
+          ],
+          { duration, easing: "ease-in-out" },
+        ),
+      );
+      const finished = handAnimations[0];
+      finished.finished
+        .then(() => {
+          if (hands) {
+            hands.style.opacity = "";
+          }
+        })
+        .catch(() => {});
     };
 
     let currentAvatarOuter = initialAvatarShape.outer.map((point) => [
@@ -3869,6 +3955,7 @@
         setDriving,
         controllerMove,
         controllerPress,
+        talkHands,
       });
       if (experienceDefinition.defaultAvatar) {
         setAvatarTopic(experienceDefinition.defaultAvatar);
