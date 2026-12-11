@@ -470,6 +470,7 @@
             <button type="button" class="chip experience-action" data-experience-action="rules">Explain the Rules</button>
             <button type="button" class="chip experience-action" data-experience-action="code">Tell Me About the Code</button>
             <button type="button" class="chip experience-action" data-experience-action="wheel">Take the Wheel</button>
+            <button type="button" class="chip experience-action" data-experience-action="network">Other Projects</button>
           </div>
         `,
         accessory: null,
@@ -479,6 +480,10 @@
 
     const onAction = (action) => {
       const actions = gameActions();
+      if (action === "home") {
+        ctx.navigate(homeView, { reset: true });
+        return;
+      }
       if (action === "rules") {
         ctx.navigate(panelView("rules", "rules"));
         return;
@@ -505,6 +510,10 @@
             3500,
           );
         }
+        return;
+      }
+      if (action === "network") {
+        ctx.openNetwork();
       }
     };
 
@@ -2578,7 +2587,11 @@
       if (!catalogData) {
         return "";
       }
+      const experienceHome = activeExperience
+        ? `<button type="button" class="back" data-experience-action="home">← ${escapeHtml(activeExperience.homeLabel)}</button>`
+        : "";
       return `
+        ${experienceHome}
         <div class="prompt">${TOPIC_PROMPT}</div>
         <div class="chips">
           ${catalogData.topics
@@ -3045,7 +3058,8 @@
     const goHome = () => {
       hideTip();
       turnAvatar(-1);
-      if (activeExperience) {
+      const top = viewStack[viewStack.length - 1];
+      if (activeExperience && (!top || top.type === "experience")) {
         activeExperience.open();
         return;
       }
@@ -3118,6 +3132,16 @@
       }, transitionMs);
     };
 
+    const openNetwork = () => {
+      hideTip();
+      ensureCatalog().then((catalog) => {
+        if (!catalog || dismissed) {
+          return;
+        }
+        navigate({ type: "topics", key: "topics" });
+      });
+    };
+
     if (experienceDefinition) {
       activeExperience = experienceDefinition.create({
         navigate,
@@ -3126,6 +3150,7 @@
         blink,
         wink,
         hideAssistant: hide,
+        openNetwork,
       });
     }
 

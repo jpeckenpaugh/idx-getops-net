@@ -48,9 +48,11 @@ still injects the avatar normally if the staged element is absent. On
 reveals the body and opens a game-specific experience module instead of the
 network topic menu. That module supplies the intro (“Oh, Seek-Depth…”), rules
 and code panels, game-event reactions, haptics, move quips, the ten-second
-takeover prompt, and autoplay handoff. Modules are selected by host and provide
-their own home view, actions, event handlers, and cleanup; pages without a
-matching module keep the generic network experience. Hovering or focusing a link to another property morphs the
+takeover prompt, and autoplay handoff. Its **Other Projects** action opens the
+full network topic index, with a **Game intro** return path back to the game
+module. Modules are selected by host and provide their own home view, actions,
+event handlers, and cleanup; pages without a matching module keep the generic
+network experience. Hovering or focusing a link to another property morphs the
 silhouette to that property's shape and moving away morphs it back, so the
 outgoing shape matches the destination's initial shape. Topic
 buttons carry plain-language tooltips, and each topic page repeats its summary
