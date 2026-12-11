@@ -77,6 +77,10 @@ bubble content, tween the window size, then reveal the new content in staggered
 sections. The script tag carries a cache-busting version query; bump it when
 `idx.js` changes.
 
+Reading-site integration guidance: [`docs/reading-integration.md`](docs/reading-integration.md).
+
+## Topic catalog
+
 The topic catalog at `https://idx.getops.net/idx-assistant.json` is generated
 from GRAIL's repository index and Livive's project metadata. Regenerate it with:
 
