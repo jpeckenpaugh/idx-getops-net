@@ -104,6 +104,11 @@
   };
 
   const AVATAR_PALETTE = {
+    game: {
+      base: "#f2c531",
+      edge: "#a16207",
+      glow: "rgba(250, 204, 21, .46)",
+    },
     games: {
       base: "#f3b64a",
       edge: "#b45309",
@@ -332,6 +337,7 @@
     {
       id: "seekdepth-game",
       eyesOnly: true,
+      defaultAvatar: "game",
       match: ({ host }) => /(^|\.)seek-depth\.net$/i.test(host),
       create: createSeekDepthExperience,
     },
@@ -444,7 +450,7 @@
             </div>
           `,
           accessory: null,
-          avatar: null,
+          avatar: "game",
         };
       }
       if (panel === "code") {
@@ -452,14 +458,14 @@
           html: `
             <button type="button" class="back" data-action="back">← Back</button>
             <div class="prompt">Under the hood</div>
-            <p class="experience-copy">Seek-Depth is a TypeScript and Three.js game built with Vite. The browser build ports the Python reference rules into a deterministic cube model, then layers on glass rendering, cascading multipliers, haptics, and an optional game-event stream.</p>
+            <p class="experience-copy">Seek-Depth is a TypeScript and Three.js game built with Vite. The browser build ports the Python reference rules into a deterministic cube model, then layers on glass rendering, cascading multipliers, haptics, and an optional game-event stream. The GitHub repository is the primary source of truth.</p>
             <div class="detail-links">
-              <a class="detail-link primary" href="https://github.com/jpeckenpaugh/seekdepth-game" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="detail-link primary" href="https://github.com/jpeckenpaugh/seekdepth-game" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
               <a class="detail-link" href="https://www.livive.net/p/seekdepth-game/" target="_blank" rel="noopener noreferrer">Livive project</a>
             </div>
           `,
           accessory: null,
-          avatar: null,
+          avatar: "game",
         };
       }
       return {
@@ -474,7 +480,7 @@
           </div>
         `,
         accessory: null,
-        avatar: null,
+        avatar: "game",
       };
     };
 
@@ -861,6 +867,12 @@
           --cat-edge: #a16207;
           --cat-glow: rgba(234, 179, 8, .35);
           --cat-soft: rgba(234, 179, 8, .13);
+        }
+        [data-category="game"] {
+          --cat-accent: #facc15;
+          --cat-edge: #a16207;
+          --cat-glow: rgba(250, 204, 21, .38);
+          --cat-soft: rgba(250, 204, 21, .15);
         }
         [data-category="web-apps"] {
           --cat-accent: #6366f1;
@@ -3152,6 +3164,9 @@
         hideAssistant: hide,
         openNetwork,
       });
+      if (experienceDefinition.defaultAvatar) {
+        setAvatarTopic(experienceDefinition.defaultAvatar);
+      }
     }
 
     const scheduleHide = () => {
