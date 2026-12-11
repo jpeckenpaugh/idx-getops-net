@@ -820,13 +820,57 @@
         .forEach((node) => observer.observe(node));
     };
 
+    const homeView = {
+      type: "experience",
+      key: "sm3:home",
+      experienceId: "sm3",
+      panel: "home",
+    };
+
+    const homePanel = () => `
+      <div class="prompt">I'm INDEX</div>
+      <p class="experience-copy">I'm the network's guide, not one of the experiment's agents. I can't time-travel. I can read, though.</p>
+      <p class="experience-copy">The witness notes on this page are mine. The experiment is theirs.</p>
+      <div class="chips">
+        <button type="button" class="chip experience-action" data-experience-action="network">Browse projects</button>
+        <button type="button" class="chip experience-action" data-experience-action="dismiss">Keep reading</button>
+      </div>
+    `;
+
+    const render = (panel) => {
+      if (panel !== "home") {
+        return null;
+      }
+      return {
+        html: homePanel(),
+        accessory: "ai-ml",
+        avatar: "ai-ml",
+      };
+    };
+
+    const onAction = (action) => {
+      if (action === "home") {
+        ctx.navigate(homeView, { reset: true });
+        return;
+      }
+      if (action === "network") {
+        ctx.openNetwork();
+        return;
+      }
+      if (action === "dismiss") {
+        ctx.hideAssistant();
+      }
+    };
+
     return {
       id: "sm3",
       defaultAvatar: "ai-ml",
       homeLabel: "About INDEX",
       open() {
-        ctx.openNetwork();
+        ctx.navigate(homeView, { reset: true });
       },
+      render,
+      onAction,
       mount,
     };
   }
