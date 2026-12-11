@@ -52,7 +52,10 @@ takeover prompt, and autoplay handoff. Its **Other Projects** action opens the
 full network topic index, with a **Game intro** return path back to the game
 module. Modules are selected by host and provide their own home view, actions,
 event handlers, and cleanup; pages without a matching module keep the generic
-network experience. Hovering or focusing a link to another property morphs the
+network experience. Situational game lines use shuffled ten-phrase buckets so
+quips do not repeat back-to-back. While INDEX is driving, a gamepad and animated
+mouth appear over the avatar, with controller gestures driven by the game's
+`autoplay.input` events. Hovering or focusing a link to another property morphs the
 silhouette to that property's shape and moving away morphs it back, so the
 outgoing shape matches the destination's initial shape. Topic
 buttons carry plain-language tooltips, and each topic page repeats its summary

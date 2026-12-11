@@ -29,15 +29,55 @@
   const PITCH =
     'Most of the Network is still taking shape, but <span class="idx-hint">livive.net</span> is live now with lots of apps, games, and learning experiences.';
   const TOPIC_PROMPT = "So tell me — which topic piques your interest?";
-  const GAME_QUIPS = [
-    "Boomm shaka laka!",
-    "That's the way you do it.",
-    "Nice move.",
-    "Hmmm, I guess that's one way to do it.",
-  ];
+  const GAME_QUIPS = {
+    big: [
+      "Boomm shaka laka!",
+      "That's a demolition derby!",
+      "Look at that cascade!",
+      "You just cleaned house.",
+      "Absolute wrecking ball.",
+      "That ray went to work.",
+      "Chef's kiss.",
+      "The cube never stood a chance.",
+      "Big money, big blocks.",
+      "That's how you crack a cube.",
+    ],
+    normal: [
+      "That's the way you do it.",
+      "Nice move.",
+      "Clean line.",
+      "Good read.",
+      "Smooth.",
+      "That opens things up.",
+      "Solid pick.",
+      "Right down the lane.",
+      "Efficient.",
+      "I saw that one coming.",
+    ],
+    small: [
+      "Hmmm, I guess that's one way to do it.",
+      "A move is a move.",
+      "Bold strategy.",
+      "Small steps.",
+      "We'll take it.",
+      "That counted. Technically.",
+      "Not the line I would have picked.",
+      "Saving the big ones for later?",
+      "Tiny but mighty.",
+      "Progress is progress.",
+    ],
+  };
   const GAME_IDLE_PROMPTS = [
     "Want me to take over for a minute?",
     "You still there? How about I drive...",
+    "I can play while you grab a coffee.",
+    "Need a hand with that cube?",
+    "Say the word and I'll take the wheel.",
+    "Stuck? I can drive for a bit.",
+    "Want to see how I'd play this?",
+    "I'm warmed up if you want a substitute.",
+    "Take your time — or let me take over.",
+    "Want me to play the next stretch?",
   ];
 
   const ACCESSORIES = {
@@ -361,6 +401,30 @@
         }
       } catch (error) {}
     };
+
+    const phraseBags = new Map();
+    const phraseLast = new Map();
+    const nextPhrase = (bucket, phrases) => {
+      let bag = phraseBags.get(bucket);
+      if (!bag || bag.length === 0) {
+        bag = phrases.slice();
+        for (let index = bag.length - 1; index > 0; index -= 1) {
+          const swap = Math.floor(Math.random() * (index + 1));
+          [bag[index], bag[swap]] = [bag[swap], bag[index]];
+        }
+        const last = phraseLast.get(bucket);
+        if (last && bag.length > 1 && bag[bag.length - 1] === last) {
+          [bag[0], bag[bag.length - 1]] = [
+            bag[bag.length - 1],
+            bag[0],
+          ];
+        }
+        phraseBags.set(bucket, bag);
+      }
+      const phrase = bag.pop();
+      phraseLast.set(bucket, phrase);
+      return phrase;
+    };
     const gameControl = () =>
       window.seekdepth && window.seekdepth.control
         ? window.seekdepth.control
@@ -395,10 +459,7 @@
         if (autoplayActive) {
           return;
         }
-        const prompt =
-          GAME_IDLE_PROMPTS[
-            Math.floor(Math.random() * GAME_IDLE_PROMPTS.length)
-          ];
+        const prompt = nextPhrase("idle", GAME_IDLE_PROMPTS);
         ctx.showGameNote(
           prompt,
           "Let INDEX drive",
@@ -409,14 +470,12 @@
     };
     const gameQuip = (cleared) => {
       if (cleared >= 4) {
-        return GAME_QUIPS[0];
+        return nextPhrase("big", GAME_QUIPS.big);
       }
       if (cleared >= 2) {
-        return [GAME_QUIPS[1], GAME_QUIPS[2]][
-          Math.floor(Math.random() * 2)
-        ];
+        return nextPhrase("normal", GAME_QUIPS.normal);
       }
-      return GAME_QUIPS[3];
+      return nextPhrase("small", GAME_QUIPS.small);
     };
     const resetIdleFromUser = () => {
       if (activeTurnData) {
@@ -549,6 +608,7 @@
         clearIdlePrompt();
         activeTurnData = null;
         autoplayActive = false;
+        ctx.setDriving(false);
         const scores = Array.isArray(data.scores) ? data.scores : [0, 0];
         const margin = Math.abs(
           Number(scores[0] || 0) - Number(scores[1] || 0),
@@ -582,6 +642,7 @@
       if (detail.type === "autoplay.start") {
         autoplayActive = true;
         clearIdlePrompt();
+        ctx.setDriving(true);
         ctx.showGameNote(
           "I'm driving for a minute. Tap anywhere to take back control.",
           "Take back",
@@ -598,6 +659,7 @@
       }
       if (detail.type === "autoplay.stop") {
         autoplayActive = false;
+        ctx.setDriving(false);
         if (data.reason !== "game-over") {
           ctx.showGameNote(
             data.reason === "timeout"
@@ -608,6 +670,19 @@
             3500,
           );
           vibrate(20);
+        }
+        return;
+      }
+      if (detail.type === "autoplay.input") {
+        if (data.input === "press") {
+          ctx.controllerPress();
+        } else if (
+          data.input === "rotate-left" ||
+          data.input === "rotate-right" ||
+          data.input === "rotate-up" ||
+          data.input === "rotate-down"
+        ) {
+          ctx.controllerMove(String(data.input).replace("rotate-", ""));
         }
         return;
       }
@@ -637,6 +712,7 @@
           }
           autoplayActive = false;
         }
+        ctx.setDriving(false);
         clearIdlePrompt();
       },
       render,
@@ -1435,6 +1511,70 @@
         .accessory.show {
           opacity: 1;
         }
+        .controller {
+          opacity: 0;
+          transition: opacity 180ms ease;
+          pointer-events: none;
+          filter: drop-shadow(0 2px 2px rgba(15, 23, 42, .28));
+        }
+        .mascot.is-driving .controller {
+          opacity: 1;
+        }
+        .controller-body {
+          transform-box: fill-box;
+          transform-origin: center;
+        }
+        .mouth {
+          opacity: 0;
+          transition: opacity 180ms ease;
+        }
+        .mascot.is-driving .mouth {
+          opacity: 1;
+        }
+        .mouth-line,
+        .mouth-smirk {
+          transform-box: fill-box;
+          transform-origin: center;
+        }
+        .mouth-smirk {
+          opacity: 0;
+        }
+        .mascot.is-driving .mouth-line {
+          animation: idx-mouth-line 2.8s ease-in-out infinite;
+        }
+        .mascot.is-driving .mouth-smirk {
+          animation: idx-mouth-smirk 2.8s ease-in-out infinite;
+        }
+        @keyframes idx-mouth-line {
+          0%,
+          55%,
+          100% {
+            opacity: 1;
+            transform: scaleY(1) translateY(0);
+          }
+          65%,
+          82% {
+            opacity: 0;
+            transform: scaleY(.7) translateY(.4px);
+          }
+          88% {
+            opacity: 1;
+            transform: scaleY(.75) translateY(.2px);
+          }
+        }
+        @keyframes idx-mouth-smirk {
+          0%,
+          55%,
+          100% {
+            opacity: 0;
+            transform: scaleX(1);
+          }
+          60%,
+          90% {
+            opacity: 1;
+            transform: scaleX(1.05) translateY(-.2px);
+          }
+        }
         .mascot {
           --avatar-base: #c6cfdb;
           --avatar-edge: #a4b1c3;
@@ -1486,8 +1626,14 @@
           .avatar-body-group,
           .avatar-body,
           .avatar-frame,
+          .controller,
+          .mouth,
           .mascot {
             transition: none;
+          }
+          .mascot.is-driving .mouth-line,
+          .mascot.is-driving .mouth-smirk {
+            animation: none;
           }
         }
       </style>
@@ -1538,6 +1684,21 @@
               <g class="eye eye-right"><circle cx="32" cy="26" r="2.6" fill="#0a0b0e"></circle></g>
             </g>
             <g id="idx-accessory" class="accessory"></g>
+            <g class="mouth" aria-hidden="true">
+              <path class="mouth-line" d="M21.5 32.5 Q26 34.5 30.5 32.5" fill="none" stroke="#0a0b0e" stroke-width="1.5" stroke-linecap="round"></path>
+              <path class="mouth-smirk" d="M22 33 Q26 30.8 30 32.2" fill="none" stroke="#0a0b0e" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g id="idx-controller" class="controller" aria-hidden="true">
+              <g transform="translate(12 34.5) scale(1.6)">
+                <g class="controller-body">
+                  <rect x="0" y="0" width="16" height="9" rx="4" fill="url(#idx-avatar-ink)"></rect>
+                  <rect x="2.5" y="2.5" width="2.5" height="4" rx=".8" fill="#f8fafc"></rect>
+                  <rect x="1.25" y="3.75" width="5" height="1.5" rx=".7" fill="#f8fafc"></rect>
+                  <circle cx="12" cy="3.5" r="1.5" fill="#f8fafc"></circle>
+                  <circle cx="14.5" cy="6" r="1.5" fill="#f8fafc"></circle>
+                </g>
+              </g>
+            </g>
           </svg>
         </button>
       </div>
@@ -1572,6 +1733,7 @@
     const gameNoteText = shadow.querySelector(".game-note-text");
     const gameNoteAction = shadow.querySelector(".game-note-action");
     const eyeElements = Array.from(shadow.querySelectorAll(".eye"));
+    const controllerBody = shadow.querySelector(".controller-body");
     const avatarBody = shadow.querySelector(".avatar-body");
     const avatarShade = shadow.querySelector(".avatar-shade");
     const avatarGloss = shadow.querySelector(".avatar-gloss");
@@ -1614,6 +1776,62 @@
         action();
       }
     });
+
+    let controllerAnim = null;
+    const animateController = (frames, duration = 260) => {
+      if (!controllerBody || typeof controllerBody.animate !== "function") {
+        return;
+      }
+      if (controllerAnim) {
+        controllerAnim.cancel();
+      }
+      controllerAnim = controllerBody.animate(frames, {
+        duration,
+        easing: "ease-in-out",
+      });
+      controllerAnim.finished
+        .then(() => {
+          controllerAnim = null;
+        })
+        .catch(() => {});
+    };
+    const setDriving = (active) => {
+      mascot.classList.toggle("is-driving", Boolean(active));
+      if (!active) {
+        if (controllerAnim) {
+          controllerAnim.cancel();
+          controllerAnim = null;
+        }
+        if (controllerBody) {
+          controllerBody.style.transform = "";
+        }
+      }
+    };
+    const controllerMove = (direction) => {
+      const dx =
+        direction === "left" ? -2.6 : direction === "right" ? 2.6 : 0;
+      const dy =
+        direction === "up" ? -2.2 : direction === "down" ? 2.2 : 0;
+      const angle =
+        direction === "left" ? -10 : direction === "right" ? 10 : 0;
+      animateController([
+        { transform: "translate(0px, 0px) rotate(0deg)" },
+        {
+          transform: `translate(${dx}px, ${dy}px) rotate(${angle}deg) scale(1.04)`,
+        },
+        { transform: "translate(0px, 0px) rotate(0deg)" },
+      ]);
+    };
+    const controllerPress = () => {
+      animateController(
+        [
+          { transform: "translate(0px, 0px) scale(1)" },
+          { transform: "translate(0px, 1.8px) scale(1.12)" },
+          { transform: "translate(0px, 0px) scale(1)" },
+        ],
+        220,
+      );
+    };
 
     let currentAvatarOuter = initialAvatarShape.outer.map((point) => [
       ...point,
@@ -3163,6 +3381,9 @@
         wink,
         hideAssistant: hide,
         openNetwork,
+        setDriving,
+        controllerMove,
+        controllerPress,
       });
       if (experienceDefinition.defaultAvatar) {
         setAvatarTopic(experienceDefinition.defaultAvatar);
