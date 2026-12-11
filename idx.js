@@ -537,6 +537,9 @@
       if (!detail || (detail.v != null && detail.v !== 1)) {
         return;
       }
+      if (config.eventFilter && !config.eventFilter(detail)) {
+        return;
+      }
       const type = String(detail.type || "");
       const won =
         detail.won === true ||
@@ -562,6 +565,9 @@
       }
       if (type === "win" || type === "complete" || (type === "gameover" && won)) {
         ctx.haptic("gameWin");
+        if (config.outcomeMode === "tour") {
+          return;
+        }
         stopDemo("");
         ctx.showGameNote(
           detail.label || "I won!",
@@ -573,6 +579,9 @@
       }
       if (type === "lose" || (type === "gameover" && !won)) {
         ctx.haptic("gameLose");
+        if (config.outcomeMode === "tour") {
+          return;
+        }
         stopDemo("");
         ctx.showGameNote(
           detail.label || "Game over.",
@@ -818,6 +827,7 @@
         playingNote:
           "INDEX is taking a story tour — click or press any key to take over.",
         avatar: "education",
+        outcomeMode: "tour",
         startMethod: "startTour",
         stopMethod: "stopTour",
       }),
@@ -842,6 +852,7 @@
         playingNote:
           "INDEX is walking through a day — click or press any key to take over.",
         avatar: "education",
+        outcomeMode: "tour",
         startMethod: "startTour",
         stopMethod: "stopTour",
       }),
@@ -871,6 +882,7 @@
         playingNote:
           "INDEX is touring the park — move or click to take over.",
         avatar: "games",
+        outcomeMode: "tour",
         startMethod: "startTour",
         stopMethod: "stopTour",
       }),
@@ -968,6 +980,8 @@
         playingNote:
           "INDEX is running through Lume — press a key or click to take over.",
         avatar: "game",
+        eventFilter: (detail) =>
+          detail.type !== "lose" || detail.reason === "lives-exhausted",
         startMethod: "startDemo",
         stopMethod: "stopDemo",
       }),
