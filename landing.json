@@ -12,17 +12,24 @@
             {
               "label": "Play",
               "url": "https://seek-depth.net/",
-              "primary": true
+              "primary": true,
+              "new_tab": true
             },
             {
               "label": "Source",
-              "url": "https://github.com/jpeckenpaugh/seekdepth-game"
+              "url": "https://github.com/jpeckenpaugh/seekdepth-game",
+              "new_tab": true
             },
             {
               "label": "Info",
-              "url": "https://www.livive.net/p/seekdepth-game/"
+              "url": "https://www.livive.net/p/seekdepth-game/",
+              "new_tab": true
             }
-          ]
+          ],
+          "media": {
+            "video": "https://www.livive.net/previews/seekdepth-game.webm",
+            "poster": "https://www.livive.net/previews/seekdepth-game.webp"
+          }
         },
         {
           "domain": "seekdepth.net",
@@ -49,15 +56,18 @@
                 {
                   "label": "Read",
                   "url": "https://cde.seekdepth.org/",
-                  "primary": true
+                  "primary": true,
+                  "new_tab": true
                 },
                 {
                   "label": "About",
-                  "url": "https://cde.seekdepth.org/about/"
+                  "url": "https://cde.seekdepth.org/about/",
+                  "new_tab": true
                 },
                 {
                   "label": "PDF",
-                  "url": "https://cde.seekdepth.org/downloads/Compiled-Domain-Expertise-v1.2a.pdf"
+                  "url": "https://cde.seekdepth.org/downloads/Compiled-Domain-Expertise-v1.2a.pdf",
+                  "new_tab": true
                 }
               ]
             }

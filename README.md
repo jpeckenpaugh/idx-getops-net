@@ -24,8 +24,10 @@ the parent network **SeekDepth** across five properties: `GetOps`, `Livibe`,
 [`landing.json`](landing.json) is an optional presentation overlay for the
 landing-page accordion. It can group domains into apps, reserved sections, and
 nested subdomains without changing the canonical site manifest. Properties
-without a landing entry keep the flat domain list. SeekDepth is currently the
-curated pilot.
+without a landing entry keep the flat domain list. Curated groups may include a
+demo video and explicit app links; links stay in the same window by default and
+only use a new tab when `new_tab` is set. SeekDepth is currently the curated
+pilot.
 
 ## Cloudflare Worker
 

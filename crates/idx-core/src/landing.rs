@@ -35,6 +35,7 @@ pub struct LandingGroup {
     pub note: String,
     pub empty: bool,
     pub links: Vec<LandingLink>,
+    pub media: Option<LandingMedia>,
     pub children: Vec<LandingGroup>,
 }
 
@@ -43,6 +44,13 @@ pub struct LandingLink {
     pub label: String,
     pub url: String,
     pub primary: bool,
+    pub new_tab: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LandingMedia {
+    pub video: String,
+    pub poster: String,
 }
 
 impl Landing {
@@ -119,6 +127,10 @@ fn parse_group(value: &JsonValue, depth: usize) -> Result<LandingGroup> {
     for link in link_values {
         links.push(parse_link(link)?);
     }
+    let media = match object.get("media") {
+        Some(value) => Some(parse_media(value)?),
+        None => None,
+    };
     let child_values = object
         .get("children")
         .and_then(JsonValue::as_array)
@@ -138,8 +150,28 @@ fn parse_group(value: &JsonValue, depth: usize) -> Result<LandingGroup> {
             .and_then(JsonValue::as_bool)
             .unwrap_or(false),
         links,
+        media,
         children,
     })
+}
+
+fn parse_media(value: &JsonValue) -> Result<LandingMedia> {
+    let object = value
+        .as_object()
+        .ok_or_else(|| Error::new("landing media must be an object"))?;
+    let video = required_string(object, "video")?;
+    let poster = optional_string(object, "poster");
+    if !(video.starts_with("https://") || video.starts_with('/')) {
+        return Err(Error::new(
+            "landing media video must use https:// or a site-relative URL",
+        ));
+    }
+    if !poster.is_empty() && !(poster.starts_with("https://") || poster.starts_with('/')) {
+        return Err(Error::new(
+            "landing media poster must use https:// or a site-relative URL",
+        ));
+    }
+    Ok(LandingMedia { video, poster })
 }
 
 fn parse_link(value: &JsonValue) -> Result<LandingLink> {
@@ -158,6 +190,10 @@ fn parse_link(value: &JsonValue) -> Result<LandingLink> {
         url,
         primary: object
             .get("primary")
+            .and_then(JsonValue::as_bool)
+            .unwrap_or(false),
+        new_tab: object
+            .get("new_tab")
             .and_then(JsonValue::as_bool)
             .unwrap_or(false),
     })
