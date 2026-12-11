@@ -44,7 +44,7 @@ jobs:
         run: |
           cp dist/getops.net/favicon.ico dist/favicon.ico
           {
-            echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="any"><script src="/idx.js?v=28" defer></script><title>idx.getops.net — Generated Previews</title></head><body>'
+            echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="any"><script src="/idx.js?v=29" defer></script><title>idx.getops.net — Generated Previews</title></head><body>'
             echo '<h1>idx.getops.net — Generated Site Previews</h1><ul>'
             for d in dist/*/; do
               name=$(basename "$d")

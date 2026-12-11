@@ -558,6 +558,35 @@
         .bubble-home[hidden] {
           display: none;
         }
+        .game-note {
+          max-width: min(18rem, calc(100vw - 2rem));
+          padding: .55rem .7rem;
+          border: 1px solid #d1d5db;
+          border-radius: .7rem;
+          background: #fff;
+          box-shadow: 0 10px 24px rgba(15, 23, 42, .18);
+          color: #111827;
+          font-size: .86rem;
+          line-height: 1.4;
+          text-align: left;
+        }
+        .game-note[hidden] {
+          display: none;
+        }
+        .game-note-action {
+          margin-left: .35rem;
+          padding: 0;
+          border: 0;
+          background: none;
+          color: #2563eb;
+          font: inherit;
+          font-weight: 600;
+          text-decoration: underline;
+          cursor: pointer;
+        }
+        .game-note-action[hidden] {
+          display: none;
+        }
         .bubble {
           box-sizing: border-box;
           max-width: min(34rem, calc(100vw - 2rem));
@@ -1091,6 +1120,10 @@
         }
       </style>
       <div class="wrap">
+        <div class="game-note" role="status" aria-live="polite" hidden>
+          <span class="game-note-text"></span>
+          <button class="game-note-action" type="button" hidden></button>
+        </div>
         <div class="bubble-shell">
           <div class="bubble" role="status" aria-live="polite" hidden>
             <div class="bubble-content"></div>
@@ -1163,11 +1196,52 @@
     const tipLabel = shadow.querySelector(".tip-label");
     const tipSummary = shadow.querySelector(".tip-summary");
     const tipLink = shadow.querySelector(".tip-link");
+    const gameNote = shadow.querySelector(".game-note");
+    const gameNoteText = shadow.querySelector(".game-note-text");
+    const gameNoteAction = shadow.querySelector(".game-note-action");
     const eyeElements = Array.from(shadow.querySelectorAll(".eye"));
     const avatarBody = shadow.querySelector(".avatar-body");
     const avatarShade = shadow.querySelector(".avatar-shade");
     const avatarGloss = shadow.querySelector(".avatar-gloss");
     const avatarFrame = shadow.querySelector(".avatar-frame");
+
+    let gameNoteTimer = 0;
+    let gameNoteHandler = null;
+    const hideGameNote = () => {
+      if (gameNoteTimer) {
+        window.clearTimeout(gameNoteTimer);
+        gameNoteTimer = 0;
+      }
+      gameNoteHandler = null;
+      gameNote.hidden = true;
+      gameNoteText.textContent = "";
+      gameNoteAction.hidden = true;
+      gameNoteAction.textContent = "";
+    };
+    const showGameNote = (text, actionLabel = "", action = null, timeout = 9000) => {
+      if (gameNoteTimer) {
+        window.clearTimeout(gameNoteTimer);
+      }
+      gameNoteText.textContent = text;
+      gameNoteHandler = action;
+      if (actionLabel && action) {
+        gameNoteAction.textContent = actionLabel;
+        gameNoteAction.hidden = false;
+      } else {
+        gameNoteAction.hidden = true;
+        gameNoteAction.textContent = "";
+      }
+      gameNote.hidden = false;
+      gameNoteTimer = window.setTimeout(hideGameNote, timeout);
+    };
+    gameNoteAction.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const action = gameNoteHandler;
+      hideGameNote();
+      if (action) {
+        action();
+      }
+    });
 
     let currentAvatarOuter = initialAvatarShape.outer.map((point) => [
       ...point,
@@ -2799,6 +2873,7 @@
       }
       avatarAwake = true;
       mascot.classList.remove("is-eyes-only");
+      hideGameNote();
       beginConversation();
     };
 
@@ -2959,6 +3034,46 @@
     });
 
     if (eyesOnlyEntry) {
+      window.addEventListener("seekdepth:event", (event) => {
+        const detail = event.detail;
+        if (!detail || detail.v !== 1) {
+          return;
+        }
+        if (detail.type === "game.over") {
+          const data = detail.data || {};
+          const scores = Array.isArray(data.scores) ? data.scores : [0, 0];
+          const margin = Math.abs(
+            Number(scores[0] || 0) - Number(scores[1] || 0),
+          );
+          let text = "Good game. Another round?";
+          if (data.result === "win") {
+            text = "Great game! Want another round?";
+          } else if (data.result === "loss") {
+            text =
+              margin <= 3
+                ? "Oh, so close. Wanna try again?"
+                : "Tough board. Wanna try again?";
+          } else if (data.result === "tie") {
+            text = "A tie! Run it back?";
+          }
+          showGameNote(
+            text,
+            "Try again",
+            () => {
+              const again = document.querySelector("#again-btn");
+              if (again instanceof HTMLElement) {
+                again.click();
+              }
+            },
+            12000,
+          );
+          blink();
+        } else if (detail.type === "multiplier.trigger") {
+          wink();
+        } else if (detail.type === "board.crumble") {
+          blink();
+        }
+      });
       blink();
     } else if (!(seen || fromNetwork)) {
       beginConversation();
