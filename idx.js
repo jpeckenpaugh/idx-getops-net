@@ -11,6 +11,7 @@
     "livive.net",
     "www.livive.net",
     "cupcake.livive.net",
+    "gemini-chess.livive.studio",
     "lum.livive.net",
     "aom.livive.net",
     "lok.livive.net",
@@ -702,7 +703,7 @@
           startDemo,
           15000,
         );
-      }, 2600);
+      }, welcomeDelay);
     };
 
     return {
@@ -1057,6 +1058,36 @@
         playingNote:
           "INDEX is running the terminal — press a key or click to take over.",
         avatar: "game",
+        startMethod: "startDemo",
+        stopMethod: "stopDemo",
+      }),
+    },
+    {
+      id: "geminichess",
+      defaultAvatar: "ai-ml",
+      match: ({ host, path }) =>
+        /^gemini-chess\.livive\.studio$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "geminichess",
+        api: "wizardChess",
+        getControl: () =>
+          window.wizardChess && window.wizardChess.control
+            ? window.wizardChess.control
+            : null,
+        eventName: "geminiChess:event",
+        title: "Gemini Chess",
+        blurb:
+          "A 3D wizard-chess duel in a Gothic cathedral with voice-acted pieces and a heuristic AI.",
+        controls:
+          "Click a piece, then a highlighted square. Or let INDEX take the wheel and play both sides.",
+        demoLabel: "Take the wheel",
+        welcome:
+          "I'm INDEX. I can take the wheel and play a full game, or tell you how this one was made.",
+        playingNote:
+          "INDEX is playing both sides — click or press any key to take over.",
+        avatar: "ai-ml",
+        welcomeDelay: 7000,
         startMethod: "startDemo",
         stopMethod: "stopDemo",
       }),
