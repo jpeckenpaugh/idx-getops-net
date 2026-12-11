@@ -813,7 +813,7 @@
             noteFor(key);
           });
         },
-        { rootMargin: "0px 0px -30% 0px", threshold: 0.25 },
+        { rootMargin: "0px", threshold: 0.1 },
       );
       document
         .querySelectorAll("[data-idx-witness]")
