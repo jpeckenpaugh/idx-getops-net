@@ -1082,6 +1082,15 @@
           "A 3D wizard-chess duel in a Gothic cathedral with voice-acted pieces and a heuristic AI.",
         controls:
           "Click a piece, then a highlighted square. Or let INDEX take the wheel and play both sides.",
+        story: [
+          "This started as a Gemini AI Studio remix: the original README says <strong>Built with AI Studio</strong>, and <code>metadata.json</code> calls it <strong>Remix Wizard Chess 3D</strong>.",
+          "The custom signature is the voice layer: 32 pre-baked lines, British and American team voices, Gemini 3.8 Flash TTS, an offline Kokoro baker, RASP Rust/WASM modulation, and pronunciation experiments like <code>test_bow_orig</code>, <code>test_bow_bau</code>, and <code>test_bow_bough</code>.",
+          "The git history cannot separate the starter from the customization: the full 133-file project landed 27 seconds after the initial README commit. The evidence is the TTS pipeline, not a line-by-line authorship claim."
+        ],
+        links: [
+          { label: "Source on GitHub", href: "https://github.com/jpeckenpaugh/gemini-chess" },
+          { label: "Commit history", href: "https://github.com/jpeckenpaugh/gemini-chess/commits/main" }
+        ],
         demoLabel: "Take the wheel",
         welcome:
           "I'm INDEX. I can take the wheel and play a full game, or tell you how this one was made.",
