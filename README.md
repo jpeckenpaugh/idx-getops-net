@@ -63,10 +63,11 @@ event handlers, and cleanup; pages without a matching module keep the generic
 network experience. The CDE reading module fetches a deterministic, source-linked
 question graph from `cde.seekdepth.org/api/idx-qa.json` and provides a
 Simple/Normal/Deep answer browser instead of free-form generation. The sm3
-witness module keeps INDEX outside the experiment’s roles: it introduces
-itself as a network guide, leaves dry witness notes at the Gemini and Post-It #5
-sections, and keeps the normal network topic catalog available from the avatar
-and note actions. Situational game lines use shuffled ten-phrase buckets so
+witness module keeps INDEX outside the experiment’s roles and treats the root
+page as an entrypoint to both the project and its making-of. Its Start here
+panel offers plain-language orientation, a system tour, and the story; the
+Gemini and Post-It #5 notes are secondary asides, and the normal network topic
+catalog remains available as an exit. Situational game lines use shuffled ten-phrase buckets so
 quips do not repeat back-to-back.
 While INDEX is driving, a gamepad and animated mouth appear over the avatar, with
 controller gestures driven by the game's `autoplay.input` events. Hovering or focusing a link to another property morphs the
