@@ -14,6 +14,7 @@
     "lodolite.studio",
     "seek-depth.net",
     "seekdepth.net",
+    "sm3.seekdepth.net",
     "seekdepth.org",
   ]);
   const SESSION_KEY = "idx-agent-greeted-v1";
@@ -388,6 +389,14 @@
       match: ({ host }) => /^cde\.seekdepth\.org$/i.test(host),
       create: createCdeExperience,
     },
+    {
+      id: "sm3",
+      defaultAvatar: "ai-ml",
+      match: ({ host, path }) =>
+        /^sm3\.seekdepth\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createSm3Experience,
+    },
   ];
 
   function createSeekDepthExperience(ctx) {
@@ -737,6 +746,88 @@
         document.addEventListener("keydown", resetIdleFromUser, true);
         ctx.blink();
       },
+    };
+  }
+
+  function createSm3Experience(ctx) {
+    const NOTE_TIMEOUT = 15000;
+    const seen = new Set();
+    let observer = null;
+
+    const showNote = (key, text, actionLabel = "", action = null) => {
+      if (seen.has(key) || ctx.isDismissed()) {
+        return;
+      }
+      seen.add(key);
+      ctx.showGameNote(text, actionLabel, action, NOTE_TIMEOUT);
+    };
+
+    const browseProjects = () => {
+      ctx.openNetwork();
+    };
+
+    const noteFor = (key) => {
+      if (key === "gemini") {
+        showNote(
+          key,
+          "Gemini 3.5 reviewed this from July 2027, via a photonic array. I'm not going to tell it how to do its job.",
+        );
+      } else if (key === "postit-5") {
+        showNote(
+          key,
+          "Post-It #5 says don't pose as a time-traveling intelligence. It arrives shortly after the photonic array. The note is correct. The delivery is magnificent.",
+        );
+      } else if (key === "end") {
+        showNote(
+          key,
+          '"The future is already compiled." I can\'t verify the future. I can verify the links work.',
+          "Browse projects",
+          browseProjects,
+        );
+      }
+    };
+
+    const mount = () => {
+      ctx.blink();
+      window.setTimeout(() => {
+        showNote(
+          "welcome",
+          "I'm INDEX. I'm the network's guide, not one of the experiment's agents. I can't time-travel. I can read, though.",
+          "Browse projects",
+          browseProjects,
+        );
+      }, 1800);
+      if (typeof IntersectionObserver !== "function") {
+        return;
+      }
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              return;
+            }
+            const key = entry.target.dataset.idxWitness || "";
+            if (observer) {
+              observer.unobserve(entry.target);
+            }
+            noteFor(key);
+          });
+        },
+        { rootMargin: "0px 0px -30% 0px", threshold: 0.25 },
+      );
+      document
+        .querySelectorAll("[data-idx-witness]")
+        .forEach((node) => observer.observe(node));
+    };
+
+    return {
+      id: "sm3",
+      defaultAvatar: "ai-ml",
+      homeLabel: "About INDEX",
+      open() {
+        ctx.openNetwork();
+      },
+      mount,
     };
   }
 
@@ -3964,6 +4055,7 @@
         blink,
         wink,
         hideAssistant: hide,
+        isDismissed: () => dismissed,
         openNetwork,
         setDriving,
         controllerMove,
