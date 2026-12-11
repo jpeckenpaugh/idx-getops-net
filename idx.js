@@ -9,6 +9,7 @@
     "livibe.org",
     "livibe.studio",
     "livive.net",
+    "www.livive.net",
     "livive.org",
     "lodolite.net",
     "lodolite.studio",
@@ -396,6 +397,14 @@
         /^sm3\.seekdepth\.net$/i.test(host) &&
         (path === "/" || path === "/index.html"),
       create: createSm3Experience,
+    },
+    {
+      id: "livive",
+      defaultAvatar: "web-apps",
+      match: ({ host, path }) =>
+        /^(www\.)?livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createLiviveExperience,
     },
   ];
 
@@ -951,6 +960,221 @@
       id: "sm3",
       defaultAvatar: "ai-ml",
       homeLabel: "Start here",
+      openOnClick: true,
+      open() {
+        ctx.navigate(homeView, { reset: true });
+      },
+      render,
+      onAction,
+      mount,
+    };
+  }
+
+  function createLiviveExperience(ctx) {
+    let projectsPromise = null;
+    let projects = null;
+
+    const homeView = {
+      type: "experience",
+      key: "livive:home",
+      experienceId: "livive",
+      panel: "home",
+    };
+    const viewForPanel = (panel) => ({
+      type: "experience",
+      key: `livive:${panel}`,
+      experienceId: "livive",
+      panel,
+    });
+
+    const ensureProjects = () => {
+      if (projects) {
+        return Promise.resolve(projects);
+      }
+      if (!projectsPromise) {
+        projectsPromise = fetch("/projects.json", { credentials: "omit" })
+          .then((response) => (response.ok ? response.json() : null))
+          .then((data) => {
+            projects =
+              data && Array.isArray(data.projects) ? data.projects : [];
+            return projects;
+          })
+          .catch(() => {
+            projects = [];
+            return projects;
+          });
+      }
+      return projectsPromise;
+    };
+
+    const live = (project) =>
+      Boolean(
+        project &&
+          project.has_live_demo &&
+          project.live_ok !== false &&
+          project.live_url,
+      );
+    const featuredFirst = (a, b) =>
+      (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+    const updatedFirst = (a, b) =>
+      new Date(b.updated_at || 0) - new Date(a.updated_at || 0);
+    const categoryOf = (project) => String(project.category || "");
+    const pickLabels = {
+      play: "Something to play",
+      new: "What's new",
+      ai: "AI/ML experiments",
+      games: "Games",
+      surprise: "A few surprises",
+    };
+
+    const pickFor = (kind, list) => {
+      const available = list.filter(
+        (project) => project && project.key && project.display_title,
+      );
+      if (kind === "play") {
+        return available.filter(live).sort(featuredFirst).slice(0, 3);
+      }
+      if (kind === "new") {
+        return [...available].sort(updatedFirst).slice(0, 3);
+      }
+      if (kind === "ai") {
+        return available
+          .filter((project) => /ai\/ml/i.test(categoryOf(project)))
+          .sort(featuredFirst)
+          .slice(0, 3);
+      }
+      if (kind === "games") {
+        return available
+          .filter((project) => /games/i.test(categoryOf(project)))
+          .sort(featuredFirst)
+          .slice(0, 3);
+      }
+      if (kind === "surprise") {
+        return [...available].sort(() => Math.random() - 0.5).slice(0, 3);
+      }
+      return [];
+    };
+
+    const projectLine = (project) => {
+      const title = escapeHtml(
+        project.display_title || project.repo || project.key || "Project",
+      );
+      const tagline = escapeHtml(
+        project.tagline || project.short_description || "",
+      );
+      const detail = `/p/${encodeURIComponent(project.key)}/`;
+      const primary = live(project) ? project.live_url : detail;
+      const external = /^https?:\/\//i.test(primary);
+      const tech = Array.isArray(project.tech)
+        ? project.tech.slice(0, 3).join(" · ")
+        : "";
+      const meta = [categoryOf(project), tech].filter(Boolean).join(" · ");
+      return `
+        <p class="experience-copy">
+          <a class="detail-link primary" href="${escapeHtml(primary)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${title}</a>
+          ${meta ? `<br><span class="tag">${escapeHtml(meta)}</span>` : ""}
+          ${tagline ? `<br>${tagline}` : ""}
+        </p>
+      `;
+    };
+
+    const homePanel = () => `
+      <div class="prompt">Ask INDEX</div>
+      <p class="experience-copy">Livive is a Netflix-style portfolio of live projects, experiments, and tools. I can help you find something to play, learn from, or inspect.</p>
+      <p class="experience-copy">Or use the search and rails — I'm here if you want a recommendation.</p>
+      <div class="chips">
+        <button type="button" class="chip experience-action" data-experience-action="pick:play">Something to play</button>
+        <button type="button" class="chip experience-action" data-experience-action="pick:new">What's new</button>
+        <button type="button" class="chip experience-action" data-experience-action="pick:ai">AI/ML</button>
+        <button type="button" class="chip experience-action" data-experience-action="pick:games">Games</button>
+        <button type="button" class="chip experience-action" data-experience-action="pick:surprise">Surprise me</button>
+        <button type="button" class="chip experience-action" data-experience-action="network">Other sites</button>
+      </div>
+    `;
+
+    const pickPanel = (kind) => {
+      const label = pickLabels[kind] || "Picks";
+      const picks = pickFor(kind, projects || []);
+      const intro =
+        kind === "play"
+          ? "Three live projects to start with:"
+          : kind === "new"
+            ? "The most recently updated projects:"
+            : kind === "surprise"
+              ? "Three from across the catalog:"
+              : "Three from this category:";
+      const body = picks.length
+        ? picks.map(projectLine).join("")
+        : '<p class="experience-copy">I could not find a match just now. The search and rails are still the best way to browse.</p>';
+      return `
+        <button type="button" class="back" data-action="back">← Back</button>
+        <div class="prompt">${label}</div>
+        <p class="experience-copy">${intro}</p>
+        ${body}
+        <div class="chips">
+          <button type="button" class="chip experience-action" data-experience-action="home">Start over</button>
+          <button type="button" class="chip experience-action" data-experience-action="network">Other sites</button>
+        </div>
+      `;
+    };
+
+    const render = (panel) => {
+      if (panel === "home") {
+        return { html: homePanel(), accessory: "web-apps", avatar: "web-apps" };
+      }
+      if (panel && panel.startsWith("pick:")) {
+        const kind = panel.slice(5);
+        if (!pickLabels[kind]) {
+          return null;
+        }
+        return { html: pickPanel(kind), accessory: "web-apps", avatar: "web-apps" };
+      }
+      return null;
+    };
+
+    const onAction = (action) => {
+      if (action === "home") {
+        ctx.navigate(homeView, { reset: true });
+        return;
+      }
+      if (action === "network") {
+        ctx.openNetwork();
+        return;
+      }
+      if (action === "dismiss") {
+        ctx.hideAssistant();
+        return;
+      }
+      if (action.startsWith("pick:")) {
+        const kind = action.slice(5);
+        if (!pickLabels[kind]) {
+          return;
+        }
+        ensureProjects().then(() => {
+          ctx.navigate(viewForPanel(`pick:${kind}`));
+        });
+      }
+    };
+
+    const mount = () => {
+      ctx.blink();
+      window.setTimeout(() => {
+        if (ctx.isDismissed()) {
+          return;
+        }
+        ctx.showGameNote(
+          "I'm INDEX. I know this catalog. Want help finding something?",
+          "Ask INDEX",
+          () => ctx.navigate(homeView, { reset: true }),
+          15000,
+        );
+      }, 2600);
+    };
+
+    return {
+      id: "livive",
+      defaultAvatar: "web-apps",
+      homeLabel: "Ask INDEX",
       openOnClick: true,
       open() {
         ctx.navigate(homeView, { reset: true });
