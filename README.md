@@ -45,12 +45,12 @@ static silhouette is written into each generated page so INDEX is visible on
 first paint; `idx.js` replaces it with the interactive avatar once loaded, and
 still injects the avatar normally if the staged element is absent. On
 `seek-depth.net` the avatar starts as eyes only; hovering or tapping its area
-reveals the body and begins the conversation. It also listens for the game's
-`seekdepth:event` stream: player moves get short quips, ten seconds of inaction
-prompts it to offer a takeover, and game-over results get a closing line. When
-the visitor accepts, INDEX drives player 1 for up to a minute through
-`window.seekdepth.control`, then hands control back; any user input also stops
-autoplay immediately. Hovering or focusing a link to another property morphs the
+reveals the body and opens a game-specific experience module instead of the
+network topic menu. That module supplies the intro (“Oh, Seek-Depth…”), rules
+and code panels, game-event reactions, haptics, move quips, the ten-second
+takeover prompt, and autoplay handoff. Modules are selected by host and provide
+their own home view, actions, event handlers, and cleanup; pages without a
+matching module keep the generic network experience. Hovering or focusing a link to another property morphs the
 silhouette to that property's shape and moving away morphs it back, so the
 outgoing shape matches the destination's initial shape. Topic
 buttons carry plain-language tooltips, and each topic page repeats its summary

@@ -320,6 +320,335 @@
       }
     });
 
+  /**
+   * Page/app experience modules.
+   *
+   * A module gets a context with core UI helpers and returns a small controller
+   * that can supply its home view, render panels, handle actions, and react to
+   * app events. The network experience remains the fallback when nothing
+   * matches.
+   */
+  const EXPERIENCE_DEFINITIONS = [
+    {
+      id: "seekdepth-game",
+      eyesOnly: true,
+      match: ({ host }) => /(^|\.)seek-depth\.net$/i.test(host),
+      create: createSeekDepthExperience,
+    },
+  ];
+
+  function createSeekDepthExperience(ctx) {
+    let idlePromptTimer = 0;
+    let activeTurnData = null;
+    let autoplayActive = false;
+
+    const vibrate = (pattern) => {
+      try {
+        if (
+          navigator.userActivation &&
+          !navigator.userActivation.hasBeenActive
+        ) {
+          return;
+        }
+        if (navigator && typeof navigator.vibrate === "function") {
+          navigator.vibrate(pattern);
+        }
+      } catch (error) {}
+    };
+    const gameControl = () =>
+      window.seekdepth && window.seekdepth.control
+        ? window.seekdepth.control
+        : null;
+    const gameActions = () =>
+      window.seekdepth && window.seekdepth.actions
+        ? window.seekdepth.actions
+        : null;
+    const clearIdlePrompt = () => {
+      if (idlePromptTimer) {
+        window.clearTimeout(idlePromptTimer);
+        idlePromptTimer = 0;
+      }
+    };
+    const startAutoplay = () => {
+      const control = gameControl();
+      if (!control || typeof control.startAutoplay !== "function") {
+        return;
+      }
+      control.startAutoplay(60);
+    };
+    const scheduleIdlePrompt = (data) => {
+      clearIdlePrompt();
+      if (autoplayActive || !data) {
+        return;
+      }
+      if (data.mode !== "1p" || data.player !== 0) {
+        return;
+      }
+      idlePromptTimer = window.setTimeout(() => {
+        idlePromptTimer = 0;
+        if (autoplayActive) {
+          return;
+        }
+        const prompt =
+          GAME_IDLE_PROMPTS[
+            Math.floor(Math.random() * GAME_IDLE_PROMPTS.length)
+          ];
+        ctx.showGameNote(
+          prompt,
+          "Let INDEX drive",
+          startAutoplay,
+          15000,
+        );
+      }, 10000);
+    };
+    const gameQuip = (cleared) => {
+      if (cleared >= 4) {
+        return GAME_QUIPS[0];
+      }
+      if (cleared >= 2) {
+        return [GAME_QUIPS[1], GAME_QUIPS[2]][
+          Math.floor(Math.random() * 2)
+        ];
+      }
+      return GAME_QUIPS[3];
+    };
+    const resetIdleFromUser = () => {
+      if (activeTurnData) {
+        scheduleIdlePrompt(activeTurnData);
+      }
+    };
+
+    const homeView = {
+      type: "experience",
+      key: "seekdepth:home",
+      experienceId: "seekdepth-game",
+      panel: "home",
+    };
+    const panelView = (panel, key) => ({
+      type: "experience",
+      key: `seekdepth:${key}`,
+      experienceId: "seekdepth-game",
+      panel,
+    });
+
+    const render = (panel) => {
+      if (panel === "rules") {
+        return {
+          html: `
+            <button type="button" class="back" data-action="back">← Back</button>
+            <div class="prompt">How Seek-Depth works</div>
+            <p class="experience-copy">Select a block, then click it again to clear the run behind it. Rotate the cube to expose longer runs. 2x and 4x blocks cascade across rows or columns, and the outer shell crumbles every couple of turns.</p>
+            <div class="chips">
+              <button type="button" class="chip experience-action" data-experience-action="rules-open">Open full rules</button>
+              <button type="button" class="chip experience-action" data-experience-action="wheel">Take the wheel</button>
+            </div>
+          `,
+          accessory: null,
+          avatar: null,
+        };
+      }
+      if (panel === "code") {
+        return {
+          html: `
+            <button type="button" class="back" data-action="back">← Back</button>
+            <div class="prompt">Under the hood</div>
+            <p class="experience-copy">Seek-Depth is a TypeScript and Three.js game built with Vite. The browser build ports the Python reference rules into a deterministic cube model, then layers on glass rendering, cascading multipliers, haptics, and an optional game-event stream.</p>
+            <div class="detail-links">
+              <a class="detail-link primary" href="https://github.com/jpeckenpaugh/seekdepth-game" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="detail-link" href="https://www.livive.net/p/seekdepth-game/" target="_blank" rel="noopener noreferrer">Livive project</a>
+            </div>
+          `,
+          accessory: null,
+          avatar: null,
+        };
+      }
+      return {
+        html: `
+          <div class="prompt">Oh, Seek-Depth</div>
+          <p class="experience-copy">A 3D take on classic minesweeper: rotate the cube, clear runs of blocks, and out-score your rival before the board crumbles.</p>
+          <div class="chips">
+            <button type="button" class="chip experience-action" data-experience-action="rules">Explain the Rules</button>
+            <button type="button" class="chip experience-action" data-experience-action="code">Tell Me About the Code</button>
+            <button type="button" class="chip experience-action" data-experience-action="wheel">Take the Wheel</button>
+          </div>
+        `,
+        accessory: null,
+        avatar: null,
+      };
+    };
+
+    const onAction = (action) => {
+      const actions = gameActions();
+      if (action === "rules") {
+        ctx.navigate(panelView("rules", "rules"));
+        return;
+      }
+      if (action === "code") {
+        ctx.navigate(panelView("code", "code"));
+        return;
+      }
+      if (action === "rules-open") {
+        if (actions && typeof actions.openRules === "function") {
+          actions.openRules();
+        }
+        return;
+      }
+      if (action === "wheel") {
+        if (actions && typeof actions.takeWheel === "function") {
+          actions.takeWheel(60);
+          ctx.hideAssistant();
+        } else {
+          ctx.showGameNote(
+            "The game controls are not ready yet.",
+            "",
+            null,
+            3500,
+          );
+        }
+      }
+    };
+
+    const onEvent = (detail) => {
+      const data = detail.data || {};
+      if (detail.type === "turn.start") {
+        clearIdlePrompt();
+        activeTurnData =
+          data.mode === "1p" && data.player === 0 ? data : null;
+        if (activeTurnData) {
+          scheduleIdlePrompt(activeTurnData);
+        }
+        return;
+      }
+      if (detail.type === "move.complete") {
+        clearIdlePrompt();
+        if (data.mode === "1p" && data.player === 0) {
+          const cleared = Number(data.cleared) || 0;
+          vibrate(cleared >= 4 ? [14, 24, 14] : 12);
+          if (!autoplayActive) {
+            ctx.showGameNote(gameQuip(cleared), "", null, 3500);
+          }
+        }
+        return;
+      }
+      if (detail.type === "game.over") {
+        clearIdlePrompt();
+        activeTurnData = null;
+        autoplayActive = false;
+        const scores = Array.isArray(data.scores) ? data.scores : [0, 0];
+        const margin = Math.abs(
+          Number(scores[0] || 0) - Number(scores[1] || 0),
+        );
+        let text = "Good game. Another round?";
+        if (data.result === "win") {
+          text = "Great game! Want another round?";
+        } else if (data.result === "loss") {
+          text =
+            margin <= 3
+              ? "Oh, so close. Wanna try again?"
+              : "Tough board. Wanna try again?";
+        } else if (data.result === "tie") {
+          text = "A tie! Run it back?";
+        }
+        ctx.showGameNote(
+          text,
+          "Try again",
+          () => {
+            const again = document.querySelector("#again-btn");
+            if (again instanceof HTMLElement) {
+              again.click();
+            }
+          },
+          12000,
+        );
+        vibrate([30, 50, 30, 50, 60]);
+        ctx.blink();
+        return;
+      }
+      if (detail.type === "autoplay.start") {
+        autoplayActive = true;
+        clearIdlePrompt();
+        ctx.showGameNote(
+          "I'm driving for a minute. Tap anywhere to take back control.",
+          "Take back",
+          () => {
+            const control = gameControl();
+            if (control) {
+              control.stopAutoplay("user");
+            }
+          },
+          60000,
+        );
+        vibrate(20);
+        return;
+      }
+      if (detail.type === "autoplay.stop") {
+        autoplayActive = false;
+        if (data.reason !== "game-over") {
+          ctx.showGameNote(
+            data.reason === "timeout"
+              ? "Time's up — back to you."
+              : "Back to you.",
+            "",
+            null,
+            3500,
+          );
+          vibrate(20);
+        }
+        return;
+      }
+      if (detail.type === "multiplier.trigger") {
+        ctx.wink();
+        vibrate([18, 30, 18]);
+      } else if (detail.type === "board.crumble") {
+        ctx.blink();
+        vibrate([20, 40, 20]);
+      }
+    };
+
+    return {
+      id: "seekdepth-game",
+      eyesOnly: true,
+      homeLabel: "Game intro",
+      homeView,
+      open() {
+        ctx.hideGameNote();
+        ctx.navigate(homeView, { reset: true });
+      },
+      onWake() {
+        if (autoplayActive) {
+          const control = gameControl();
+          if (control) {
+            control.stopAutoplay("user");
+          }
+          autoplayActive = false;
+        }
+        clearIdlePrompt();
+      },
+      render,
+      onAction,
+      onEvent,
+      mount() {
+        window.addEventListener("seekdepth:event", (event) => {
+          const detail = event.detail;
+          if (!detail || detail.v !== 1) {
+            return;
+          }
+          onEvent(detail);
+        });
+        document.addEventListener("pointerdown", resetIdleFromUser, true);
+        document.addEventListener("keydown", resetIdleFromUser, true);
+        ctx.blink();
+      },
+    };
+  }
+
+  const selectExperience = (host, path) => {
+    const definition = EXPERIENCE_DEFINITIONS.find((entry) =>
+      entry.match({ host, path }),
+    );
+    return definition || null;
+  };
+
   const loadCatalog = () =>
     fetch(CATALOG_URL, { credentials: "omit" })
       .then((response) => (response.ok ? response.json() : null))
@@ -455,7 +784,13 @@
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const transitionMs = reduceMotion ? 0 : 500;
     const baseAvatarShapeKey = avatarShapeKey();
-    const eyesOnlyEntry = /(^|\.)seek-depth\.net$/i.test(location.hostname);
+    const experienceDefinition = selectExperience(
+      location.hostname,
+      location.pathname,
+    );
+    const eyesOnlyEntry = Boolean(
+      experienceDefinition && experienceDefinition.eyesOnly,
+    );
     const initialAvatarShape = sampleAvatarShape(
       AVATAR_SHAPES[baseAvatarShapeKey],
     );
@@ -747,6 +1082,12 @@
           color: #4b5563;
           font-size: .95rem;
           line-height: 1.45;
+        }
+        .experience-copy {
+          margin: 0 0 .75rem;
+          color: #4b5563;
+          font-size: .96rem;
+          line-height: 1.5;
         }
         .back {
           display: inline-flex;
@@ -1253,64 +1594,6 @@
       }
     });
 
-    let idlePromptTimer = 0;
-    let activeTurnData = null;
-    let autoplayActive = false;
-    const clearIdlePrompt = () => {
-      if (idlePromptTimer) {
-        window.clearTimeout(idlePromptTimer);
-        idlePromptTimer = 0;
-      }
-    };
-    const startIndexAutoplay = () => {
-      const control = window.seekdepth && window.seekdepth.control;
-      if (!control || typeof control.startAutoplay !== "function") {
-        return;
-      }
-      control.startAutoplay(60);
-    };
-    const scheduleIdlePrompt = (data) => {
-      clearIdlePrompt();
-      if (autoplayActive || !data) {
-        return;
-      }
-      if (data.mode !== "1p" || data.player !== 0) {
-        return;
-      }
-      idlePromptTimer = window.setTimeout(() => {
-        idlePromptTimer = 0;
-        if (autoplayActive) {
-          return;
-        }
-        const prompt =
-          GAME_IDLE_PROMPTS[
-            Math.floor(Math.random() * GAME_IDLE_PROMPTS.length)
-          ];
-        showGameNote(
-          prompt,
-          "Let INDEX drive",
-          startIndexAutoplay,
-          15000,
-        );
-      }, 10000);
-    };
-    const gameQuip = (cleared) => {
-      if (cleared >= 4) {
-        return GAME_QUIPS[0];
-      }
-      if (cleared >= 2) {
-        return [GAME_QUIPS[1], GAME_QUIPS[2]][
-          Math.floor(Math.random() * 2)
-        ];
-      }
-      return GAME_QUIPS[3];
-    };
-    const resetIdleFromUser = () => {
-      if (activeTurnData) {
-        scheduleIdlePrompt(activeTurnData);
-      }
-    };
-
     let currentAvatarOuter = initialAvatarShape.outer.map((point) => [
       ...point,
     ]);
@@ -1498,6 +1781,7 @@
     let transitionAnims = [];
     let revealTimer = 0;
     const viewStack = [];
+    let activeExperience = null;
     let dismissed = false;
     let catalogPromise = null;
     let catalogData = null;
@@ -2681,6 +2965,15 @@
             accessory: undefined,
             avatar: undefined,
           };
+        case "experience": {
+          if (
+            !activeExperience ||
+            view.experienceId !== activeExperience.id
+          ) {
+            return null;
+          }
+          return activeExperience.render(view.panel);
+        }
         default:
           return null;
       }
@@ -2707,7 +3000,8 @@
       homeButton.hidden =
         view.type === "greeting" ||
         view.type === "pitch" ||
-        view.type === "topics";
+        view.type === "topics" ||
+        (view.type === "experience" && view.panel === "home");
       if (bubble.hidden || !bubble.classList.contains("is-visible")) {
         showBubble(rendered.html);
         if (after) {
@@ -2751,6 +3045,10 @@
     const goHome = () => {
       hideTip();
       turnAvatar(-1);
+      if (activeExperience) {
+        activeExperience.open();
+        return;
+      }
       navigate({ type: "topics", key: "topics" }, { reset: true });
     };
 
@@ -2819,6 +3117,17 @@
         bubble.hidden = true;
       }, transitionMs);
     };
+
+    if (experienceDefinition) {
+      activeExperience = experienceDefinition.create({
+        navigate,
+        showGameNote,
+        hideGameNote,
+        blink,
+        wink,
+        hideAssistant: hide,
+      });
+    }
 
     const scheduleHide = () => {
       if (hideTimer) {
@@ -2939,14 +3248,17 @@
       if (avatarAwake) {
         return;
       }
-      if (autoplayActive && window.seekdepth && window.seekdepth.control) {
-        window.seekdepth.control.stopAutoplay("user");
-        autoplayActive = false;
+      if (activeExperience && activeExperience.onWake) {
+        activeExperience.onWake();
       }
       avatarAwake = true;
       mascot.classList.remove("is-eyes-only");
       hideGameNote();
-      beginConversation();
+      if (activeExperience) {
+        activeExperience.open();
+      } else {
+        beginConversation();
+      }
     };
 
     mascot.addEventListener("click", () => {
@@ -2967,15 +3279,21 @@
       if (chipFrom(event.target)) {
         return;
       }
-      if (!catalogData) {
-        return;
-      }
       const button = event.target.closest("button");
       if (!button) {
         return;
       }
+      if (button.dataset.experienceAction) {
+        if (activeExperience) {
+          activeExperience.onAction(button.dataset.experienceAction);
+        }
+        return;
+      }
       if (button.dataset.action === "back") {
         back();
+        return;
+      }
+      if (!catalogData) {
         return;
       }
       if (button.dataset.project) {
@@ -3105,105 +3423,8 @@
       stopProjectVideo(card);
     });
 
-    if (eyesOnlyEntry) {
-      window.addEventListener("seekdepth:event", (event) => {
-        const detail = event.detail;
-        if (!detail || detail.v !== 1) {
-          return;
-        }
-        const data = detail.data || {};
-        if (detail.type === "turn.start") {
-          activeTurnData = data;
-          scheduleIdlePrompt(data);
-          return;
-        }
-        if (detail.type === "move.complete") {
-          clearIdlePrompt();
-          if (
-            !autoplayActive &&
-            data.mode === "1p" &&
-            data.player === 0
-          ) {
-            showGameNote(
-              gameQuip(Number(data.cleared) || 0),
-              "",
-              null,
-              3500,
-            );
-          }
-          return;
-        }
-        if (detail.type === "game.over") {
-          clearIdlePrompt();
-          activeTurnData = null;
-          autoplayActive = false;
-          const scores = Array.isArray(data.scores) ? data.scores : [0, 0];
-          const margin = Math.abs(
-            Number(scores[0] || 0) - Number(scores[1] || 0),
-          );
-          let text = "Good game. Another round?";
-          if (data.result === "win") {
-            text = "Great game! Want another round?";
-          } else if (data.result === "loss") {
-            text =
-              margin <= 3
-                ? "Oh, so close. Wanna try again?"
-                : "Tough board. Wanna try again?";
-          } else if (data.result === "tie") {
-            text = "A tie! Run it back?";
-          }
-          showGameNote(
-            text,
-            "Try again",
-            () => {
-              const again = document.querySelector("#again-btn");
-              if (again instanceof HTMLElement) {
-                again.click();
-              }
-            },
-            12000,
-          );
-          blink();
-          return;
-        }
-        if (detail.type === "autoplay.start") {
-          autoplayActive = true;
-          clearIdlePrompt();
-          showGameNote(
-            "I'm driving for a minute. Tap anywhere to take back control.",
-            "Take back",
-            () => {
-              if (window.seekdepth && window.seekdepth.control) {
-                window.seekdepth.control.stopAutoplay("user");
-              }
-            },
-            60000,
-          );
-          return;
-        }
-        if (detail.type === "autoplay.stop") {
-          autoplayActive = false;
-          if (data.reason !== "game-over") {
-            showGameNote(
-              data.reason === "timeout"
-                ? "Time's up — back to you."
-                : "Back to you.",
-              "",
-              null,
-              3500,
-            );
-          }
-          return;
-        }
-        if (detail.type === "multiplier.trigger") {
-          wink();
-        } else if (detail.type === "board.crumble") {
-          blink();
-        }
-      });
-      document.addEventListener("pointerdown", resetIdleFromUser, true);
-      document.addEventListener("keydown", resetIdleFromUser, true);
-      blink();
+    if (activeExperience) {
+      activeExperience.mount();
     } else if (!(seen || fromNetwork)) {
       beginConversation();
     }
