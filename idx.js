@@ -1172,7 +1172,7 @@
         <button class="chip experience-action" type="submit">Open it</button>
       </form>
       <div class="chips">
-        <button type="button" class="chip experience-action" data-experience-action="rail:play">Something to play</button>
+        <button type="button" class="chip experience-action" data-experience-action="play">Something to play</button>
         <button type="button" class="chip experience-action" data-experience-action="rail:new">What's new</button>
         <button type="button" class="chip experience-action" data-experience-action="filter:games">Games</button>
         <button type="button" class="chip experience-action" data-experience-action="filter:ai">AI/ML</button>
@@ -1227,8 +1227,10 @@
         ctx.hideAssistant();
         return;
       }
-      if (action === "rail:play") {
-        withPage(() => revealRail("Playable Right Now"));
+      if (action === "play") {
+        withPage(() => {
+          openRandom();
+        });
         return;
       }
       if (action === "rail:new") {
