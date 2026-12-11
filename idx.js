@@ -17,6 +17,7 @@
     "gp.livive.net",
     "gm.livive.net",
     "lk.livive.net",
+    "lok-v2.livive.net",
     "lunar.livive.net",
     "pp.livive.net",
     "pri.livive.net",
@@ -1014,7 +1015,7 @@
       id: "lokarta",
       defaultAvatar: "game",
       match: ({ host, path }) =>
-        /^lk\.livive\.net$/i.test(host) &&
+        /^lok-v2\.livive\.net$/i.test(host) &&
         (path === "/" || path === "/index.html"),
       create: createDemoGameExperience({
         id: "lokarta",
