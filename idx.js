@@ -875,6 +875,78 @@
         stopMethod: "stopTour",
       }),
     },
+    {
+      id: "vacuum",
+      defaultAvatar: "game",
+      match: ({ host, path }) =>
+        /^vt\.livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "vacuum",
+        api: "vacuumTown",
+        eventName: "vacuumTown:event",
+        title: "Vacuum Town",
+        blurb:
+          "Steer a hungry hole through a procedurally generated town and swallow everything in sight.",
+        controls:
+          "Arrow keys, WASD, mouse, or touch to move. INDEX can steer a short round.",
+        demoLabel: "Start eating",
+        welcome: "I'm INDEX. I can steer a round and see how much we can swallow.",
+        playingNote:
+          "INDEX is steering the hole — move or click to take over.",
+        avatar: "game",
+        startMethod: "startDemo",
+        stopMethod: "stopDemo",
+      }),
+    },
+    {
+      id: "rooftop",
+      defaultAvatar: "game",
+      match: ({ host, path }) =>
+        /^rj\.livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "rooftop",
+        api: "rooftopRush",
+        eventName: "rooftopRush:event",
+        title: "Rooftop Rush",
+        blurb:
+          "A three-lane endless runner across procedural rooftops, gaps, vents, and overhead bars.",
+        controls:
+          "Left/Right switch lanes, Up or Space jumps, Down ducks. INDEX can run a short stretch.",
+        demoLabel: "Start a run",
+        welcome: "I'm INDEX. I can run the rooftops for a bit.",
+        playingNote:
+          "INDEX is running the rooftops — press a key or click to take over.",
+        avatar: "game",
+        startMethod: "startDemo",
+        stopMethod: "stopDemo",
+      }),
+    },
+    {
+      id: "gamepending",
+      defaultAvatar: "game",
+      match: ({ host, path }) =>
+        /^gp\.livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "gamepending",
+        api: "gamePending",
+        eventName: "gamePending:event",
+        title: "Game Pending",
+        blurb:
+          "A side-scrolling arena shooter with procedural arenas, three weapons, and tiered power-ups.",
+        controls:
+          "A/D or arrows move, X jumps, Space or click shoots. INDEX can run a short demo.",
+        demoLabel: "Start a run",
+        welcome: "I'm INDEX. I can take a run through the arena for you.",
+        playingNote:
+          "INDEX is playing the arena — press a key or click to take over.",
+        avatar: "game",
+        startMethod: "startDemo",
+        stopMethod: "stopDemo",
+      }),
+    },
   ];
 
   function createSeekDepthExperience(ctx) {
