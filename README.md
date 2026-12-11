@@ -36,7 +36,7 @@ shows a one-time session greeting unless the visitor arrived from another
 network site. The mascot wears a small SVG accessory for the selected topic and
 uses subtle eye expressions for blinking, looking around, thinking during view
 changes, and idle gestures. Its body shape follows the property: a triangle for
-GetOps, the diamond for Livibe/Livive, a 16-sided figure for Lodolite, and a
+GetOps, the diamond for Livibe/Livive, an 8-sided figure for Lodolite, and a
 circle for SeekDepth. The body shifts from neutral grey to the active category
 color, using the Livive category palette, with radial and linear depth
 gradients. Navigating into a path turns the body 90° clockwise; going back turns

@@ -167,10 +167,10 @@
       points: "26,2.5 49.5,26 26,49.5 2.5,26",
       framePoints: "26,6.8 45.2,26 26,45.2 6.8,26",
     },
-    polygon16: {
+    polygon8: {
       kind: "polygon",
-      points: polygonPoints(16, 23.5),
-      framePoints: polygonPoints(16, 19.5),
+      points: polygonPoints(8, 23.5, -67.5),
+      framePoints: polygonPoints(8, 19.5, -67.5),
     },
     circle: {
       kind: "circle",
@@ -182,7 +182,7 @@
   const avatarShapeKey = () => {
     const source = `${location.hostname}${location.pathname}`.toLowerCase();
     if (source.includes("lodolite")) {
-      return "polygon16";
+      return "polygon8";
     }
     if (source.includes("seekdepth") || source.includes("seek-depth")) {
       return "circle";
@@ -372,10 +372,6 @@
 
     const host = document.createElement("div");
     host.id = "idx-agent";
-    host.style.opacity = "0";
-    host.style.transition = reduceMotion
-      ? "none"
-      : "opacity 500ms steps(10, end)";
     const shadow = host.attachShadow({ mode: "open" });
     shadow.innerHTML = `
       <style>
@@ -1055,9 +1051,6 @@
     `;
 
     document.body.appendChild(host);
-    window.requestAnimationFrame(() => {
-      host.style.opacity = "1";
-    });
 
     const bubble = shadow.querySelector(".bubble");
     const bubbleShell = shadow.querySelector(".bubble-shell");
