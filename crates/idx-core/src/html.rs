@@ -47,7 +47,7 @@ pub fn render_network_page_with_landing(
     out.push_str("<meta charset=\"utf-8\">\n");
     out.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
     out.push_str("<link rel=\"icon\" href=\"favicon.ico\" sizes=\"any\">\n");
-    out.push_str("<script src=\"https://idx.getops.net/idx.js?v=37\" defer></script>\n");
+    out.push_str("<script src=\"https://idx.getops.net/idx.js?v=38\" defer></script>\n");
     out.push_str(&format!("<title>{page_title}</title>\n"));
     out.push_str(&format!(
         "<meta name=\"description\" content=\"{description}\">\n"
@@ -131,10 +131,13 @@ fn render_property(
     } else {
         "property"
     };
+    let avatar_shape = avatar_shape_for_property(&property.name);
     let curated = landing.and_then(|value| value.property(&property.name));
 
     let mut out = String::new();
-    out.push_str(&format!("<li class=\"{property_class}\">\n"));
+    out.push_str(&format!(
+        "<li class=\"{property_class}\" data-avatar-shape=\"{avatar_shape}\">\n"
+    ));
     out.push_str("<details class=\"property-details\"");
     if is_active {
         out.push_str(" open");
@@ -181,6 +184,16 @@ fn render_property(
 
     out.push_str("</div>\n</details>\n</li>\n");
     out
+}
+
+fn avatar_shape_for_property(name: &str) -> &'static str {
+    match name {
+        "GetOps" => "triangle",
+        "Livibe" | "Livive" => "diamond",
+        "Lodolite" => "polygon12",
+        "SeekDepth" => "circle",
+        _ => "diamond",
+    }
 }
 
 fn render_flat_site(
@@ -381,7 +394,7 @@ mod tests {
         assert!(first.contains("getops.net"));
         assert!(first.contains("<link rel=\"icon\" href=\"favicon.ico\" sizes=\"any\">"));
         assert!(
-            first.contains("<script src=\"https://idx.getops.net/idx.js?v=37\" defer></script>")
+            first.contains("<script src=\"https://idx.getops.net/idx.js?v=38\" defer></script>")
         );
         assert!(first.contains("<title>getops.net — SeekDepth Network</title>"));
         assert!(!first.contains("Coming Soon"));
@@ -390,7 +403,7 @@ mod tests {
         assert_eq!(first.matches("class=\"property is-active\"").count(), 1);
         assert_eq!(first.matches("aria-current=\"page\"").count(), 1);
         assert!(first.contains(
-            "<li class=\"property is-active\">\n<details class=\"property-details\" open>"
+            "<li class=\"property is-active\" data-avatar-shape=\"triangle\">\n<details class=\"property-details\" open>"
         ));
         assert!(first.contains("<span class=\"property-name\">GetOps</span>"));
         assert!(first.contains(
@@ -445,7 +458,7 @@ mod tests {
         let page = render_network_page(&manifest, "livibe.org");
 
         assert!(page.contains(
-            "<li class=\"property is-active\">\n<details class=\"property-details\" open>"
+            "<li class=\"property is-active\" data-avatar-shape=\"diamond\">\n<details class=\"property-details\" open>"
         ));
         assert!(page.contains("<span class=\"property-name\">Livibe</span>"));
         assert!(page.contains(

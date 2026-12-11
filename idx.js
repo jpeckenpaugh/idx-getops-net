@@ -2474,16 +2474,40 @@
     };
 
     let shapePreviewTimer = 0;
-    const previewLinkShape = (link) => {
-      const key = avatarShapeKeyForLink(link.href);
-      if (!key) {
+    let shapePreviewKey = "";
+    const shapeTargetFrom = (node) => {
+      if (!node || !node.closest) {
+        return null;
+      }
+      const section = node.closest("[data-avatar-shape]");
+      if (section) {
+        const key = String(section.dataset.avatarShape || "").trim();
+        if (key) {
+          return { element: section, key };
+        }
+      }
+      const link = node.closest("a[href]");
+      if (link) {
+        const key = avatarShapeKeyForLink(link.href);
+        if (key) {
+          return { element: link, key };
+        }
+      }
+      return null;
+    };
+    const previewShape = (target) => {
+      if (!target || !target.key) {
         return;
       }
+      if (shapePreviewKey === target.key && !shapePreviewTimer) {
+        return;
+      }
+      shapePreviewKey = target.key;
       if (shapePreviewTimer) {
         window.clearTimeout(shapePreviewTimer);
         shapePreviewTimer = 0;
       }
-      tweenAvatarShape(key);
+      tweenAvatarShape(target.key);
     };
     const resetLinkShape = () => {
       if (shapePreviewTimer) {
@@ -2491,51 +2515,40 @@
       }
       shapePreviewTimer = window.setTimeout(() => {
         shapePreviewTimer = 0;
+        shapePreviewKey = "";
         tweenAvatarShape(baseAvatarShapeKey);
       }, 80);
     };
     const shapePointerOver = (event) => {
-      const link =
-        event.target && event.target.closest
-          ? event.target.closest("a[href]")
-          : null;
-      if (link) {
-        previewLinkShape(link);
+      const target = shapeTargetFrom(event.target);
+      if (target) {
+        previewShape(target);
       }
     };
     const shapePointerOut = (event) => {
-      const link =
-        event.target && event.target.closest
-          ? event.target.closest("a[href]")
-          : null;
-      if (!link) {
+      const target = shapeTargetFrom(event.target);
+      if (!target) {
         return;
       }
       const next = event.relatedTarget;
-      if (next && link.contains(next)) {
+      if (next && target.element.contains(next)) {
         return;
       }
       resetLinkShape();
     };
     const shapeFocus = (event) => {
-      const link =
-        event.target && event.target.closest
-          ? event.target.closest("a[href]")
-          : null;
-      if (link) {
-        previewLinkShape(link);
+      const target = shapeTargetFrom(event.target);
+      if (target) {
+        previewShape(target);
       }
     };
     const shapeBlur = (event) => {
-      const link =
-        event.target && event.target.closest
-          ? event.target.closest("a[href]")
-          : null;
-      if (!link) {
+      const target = shapeTargetFrom(event.target);
+      if (!target) {
         return;
       }
       const next = event.relatedTarget;
-      if (next && link.contains(next)) {
+      if (next && target.element.contains(next)) {
         return;
       }
       resetLinkShape();
