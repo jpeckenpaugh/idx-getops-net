@@ -146,6 +146,8 @@
     !window.matchMedia ||
     window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  const AVATAR_SAMPLE_COUNT = 96;
+
   const polygonPoints = (sides, radius, offset = -90) =>
     Array.from({ length: sides }, (_, index) => {
       const angle =
@@ -179,8 +181,8 @@
     },
   };
 
-  const avatarShapeKey = () => {
-    const source = `${location.hostname}${location.pathname}`.toLowerCase();
+  const avatarShapeKeyForSource = (value) => {
+    const source = String(value).toLowerCase();
     if (source.includes("lodolite")) {
       return "polygon8";
     }
@@ -193,27 +195,103 @@
     if (source.includes("getops")) {
       return "triangle";
     }
-    return "diamond";
+    return "";
   };
 
+  const avatarShapeKey = () =>
+    avatarShapeKeyForSource(
+      `${location.hostname}${location.pathname}`,
+    ) || "diamond";
+
+  const avatarShapeKeyForLink = (value) => {
+    try {
+      const url = new URL(value, location.href);
+      return avatarShapeKeyForSource(`${url.hostname}${url.pathname}`);
+    } catch (error) {
+      return "";
+    }
+  };
+
+  const parsePointList = (value) =>
+    value
+      .trim()
+      .split(/\s+/)
+      .map((pair) => pair.split(",").map(Number));
+
+  const sampleCircle = (radius) =>
+    Array.from({ length: AVATAR_SAMPLE_COUNT }, (_, index) => {
+      const angle =
+        -Math.PI / 2 + (index * Math.PI * 2) / AVATAR_SAMPLE_COUNT;
+      return [
+        26 + radius * Math.cos(angle),
+        26 + radius * Math.sin(angle),
+      ];
+    });
+
+  const samplePolygon = (points) => {
+    const center = 26;
+    const samples = [];
+    for (let index = 0; index < AVATAR_SAMPLE_COUNT; index += 1) {
+      const angle =
+        -Math.PI / 2 + (index * Math.PI * 2) / AVATAR_SAMPLE_COUNT;
+      const dx = Math.cos(angle);
+      const dy = Math.sin(angle);
+      let best = Infinity;
+      for (let edge = 0; edge < points.length; edge += 1) {
+        const [ax, ay] = points[edge];
+        const [bx, by] = points[(edge + 1) % points.length];
+        const ex = bx - ax;
+        const ey = by - ay;
+        const denominator = dx * ey - dy * ex;
+        if (Math.abs(denominator) < 1e-9) {
+          continue;
+        }
+        const acx = ax - center;
+        const acy = ay - center;
+        const t = (acx * ey - acy * ex) / denominator;
+        const u = (acx * dy - acy * dx) / denominator;
+        if (
+          t >= -1e-6 &&
+          u >= -1e-6 &&
+          u <= 1 + 1e-6 &&
+          t < best
+        ) {
+          best = Math.max(0, t);
+        }
+      }
+      if (!Number.isFinite(best)) {
+        best = 23.5;
+      }
+      samples.push([center + dx * best, center + dy * best]);
+    }
+    return samples;
+  };
+
+  const sampleAvatarShape = (shape) => ({
+    outer:
+      shape.kind === "circle"
+        ? sampleCircle(shape.radius)
+        : samplePolygon(parsePointList(shape.points)),
+    frame:
+      shape.kind === "circle"
+        ? sampleCircle(shape.frameRadius)
+        : samplePolygon(parsePointList(shape.framePoints)),
+  });
+
+  const pointsString = (points) =>
+    points
+      .map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`)
+      .join(" ");
+
   const avatarShapeMarkup = (shape) => {
-    const body =
-      shape.kind === "circle"
-        ? `<circle class="avatar-body" cx="26" cy="26" r="${shape.radius}" stroke-width="2"></circle>`
-        : `<polygon class="avatar-body" points="${shape.points}" stroke-width="2" stroke-linejoin="round"></polygon>`;
-    const shade =
-      shape.kind === "circle"
-        ? `<circle cx="26" cy="26" r="${shape.radius}" fill="url(#idx-avatar-shade)"></circle>`
-        : `<polygon points="${shape.points}" fill="url(#idx-avatar-shade)"></polygon>`;
-    const gloss =
-      shape.kind === "circle"
-        ? `<circle cx="26" cy="26" r="${shape.radius}" fill="url(#idx-avatar-gloss)"></circle>`
-        : `<polygon points="${shape.points}" fill="url(#idx-avatar-gloss)"></polygon>`;
-    const frame =
-      shape.kind === "circle"
-        ? `<circle class="avatar-frame" cx="26" cy="26" r="${shape.frameRadius}" stroke-width="1.3"></circle>`
-        : `<polygon class="avatar-frame" points="${shape.framePoints}" stroke-width="1.3" stroke-linejoin="round"></polygon>`;
-    return { body, shade, gloss, frame };
+    const outer = pointsString(shape.outer);
+    const frame = pointsString(shape.frame);
+    return {
+      body: `<polygon class="avatar-body" points="${outer}" stroke-width="2" stroke-linejoin="round"></polygon>`,
+      shade: `<polygon class="avatar-shade" points="${outer}" fill="url(#idx-avatar-shade)"></polygon>`,
+      gloss: `<polygon class="avatar-gloss" points="${outer}" fill="url(#idx-avatar-gloss)"></polygon>`,
+      frame: `<polygon class="avatar-frame" points="${frame}" stroke-width="1.3" stroke-linejoin="round"></polygon>`,
+    };
   };
 
   const escapeHtml = (value) =>
@@ -366,9 +444,11 @@
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const transitionMs = reduceMotion ? 0 : 500;
-    const avatarShape = avatarShapeMarkup(
-      AVATAR_SHAPES[avatarShapeKey()],
+    const baseAvatarShapeKey = avatarShapeKey();
+    const initialAvatarShape = sampleAvatarShape(
+      AVATAR_SHAPES[baseAvatarShapeKey],
     );
+    const avatarShape = avatarShapeMarkup(initialAvatarShape);
 
     const host = document.createElement("div");
     host.id = "idx-agent";
@@ -1068,6 +1148,163 @@
     const tipSummary = shadow.querySelector(".tip-summary");
     const tipLink = shadow.querySelector(".tip-link");
     const eyeElements = Array.from(shadow.querySelectorAll(".eye"));
+    const avatarBody = shadow.querySelector(".avatar-body");
+    const avatarShade = shadow.querySelector(".avatar-shade");
+    const avatarGloss = shadow.querySelector(".avatar-gloss");
+    const avatarFrame = shadow.querySelector(".avatar-frame");
+
+    let currentAvatarOuter = initialAvatarShape.outer.map((point) => [
+      ...point,
+    ]);
+    let currentAvatarFrame = initialAvatarShape.frame.map((point) => [
+      ...point,
+    ]);
+    let avatarShapeFrame = 0;
+
+    const applyAvatarShape = (outer, frame) => {
+      const outerPoints = pointsString(outer);
+      const framePoints = pointsString(frame);
+      if (avatarBody) {
+        avatarBody.setAttribute("points", outerPoints);
+      }
+      if (avatarShade) {
+        avatarShade.setAttribute("points", outerPoints);
+      }
+      if (avatarGloss) {
+        avatarGloss.setAttribute("points", outerPoints);
+      }
+      if (avatarFrame) {
+        avatarFrame.setAttribute("points", framePoints);
+      }
+    };
+
+    const tweenAvatarShape = (key) => {
+      const target = sampleAvatarShape(
+        AVATAR_SHAPES[key] || AVATAR_SHAPES.diamond,
+      );
+      if (avatarShapeFrame) {
+        window.cancelAnimationFrame(avatarShapeFrame);
+        avatarShapeFrame = 0;
+      }
+      const fromOuter = currentAvatarOuter.map((point) => [...point]);
+      const fromFrame = currentAvatarFrame.map((point) => [...point]);
+      if (reduceMotion || typeof window.requestAnimationFrame !== "function") {
+        currentAvatarOuter = target.outer;
+        currentAvatarFrame = target.frame;
+        applyAvatarShape(currentAvatarOuter, currentAvatarFrame);
+        return;
+      }
+      const started = performance.now();
+      const duration = 320;
+      const step = (now) => {
+        const progress = Math.min(1, (now - started) / duration);
+        const eased =
+          progress < 0.5
+            ? 4 * progress * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+        const outer = fromOuter.map(([x, y], index) => {
+          const [tx, ty] = target.outer[index];
+          return [x + (tx - x) * eased, y + (ty - y) * eased];
+        });
+        const frame = fromFrame.map(([x, y], index) => {
+          const [tx, ty] = target.frame[index];
+          return [x + (tx - x) * eased, y + (ty - y) * eased];
+        });
+        currentAvatarOuter = outer;
+        currentAvatarFrame = frame;
+        applyAvatarShape(outer, frame);
+        if (progress < 1) {
+          avatarShapeFrame = window.requestAnimationFrame(step);
+        } else {
+          avatarShapeFrame = 0;
+        }
+      };
+      avatarShapeFrame = window.requestAnimationFrame(step);
+    };
+
+    let shapePreviewTimer = 0;
+    const previewLinkShape = (link) => {
+      const key = avatarShapeKeyForLink(link.href);
+      if (!key) {
+        return;
+      }
+      if (shapePreviewTimer) {
+        window.clearTimeout(shapePreviewTimer);
+        shapePreviewTimer = 0;
+      }
+      tweenAvatarShape(key);
+    };
+    const resetLinkShape = () => {
+      if (shapePreviewTimer) {
+        window.clearTimeout(shapePreviewTimer);
+      }
+      shapePreviewTimer = window.setTimeout(() => {
+        shapePreviewTimer = 0;
+        tweenAvatarShape(baseAvatarShapeKey);
+      }, 80);
+    };
+    const shapePointerOver = (event) => {
+      const link =
+        event.target && event.target.closest
+          ? event.target.closest("a[href]")
+          : null;
+      if (link) {
+        previewLinkShape(link);
+      }
+    };
+    const shapePointerOut = (event) => {
+      const link =
+        event.target && event.target.closest
+          ? event.target.closest("a[href]")
+          : null;
+      if (!link) {
+        return;
+      }
+      const next = event.relatedTarget;
+      if (next && link.contains(next)) {
+        return;
+      }
+      resetLinkShape();
+    };
+    const shapeFocus = (event) => {
+      const link =
+        event.target && event.target.closest
+          ? event.target.closest("a[href]")
+          : null;
+      if (link) {
+        previewLinkShape(link);
+      }
+    };
+    const shapeBlur = (event) => {
+      const link =
+        event.target && event.target.closest
+          ? event.target.closest("a[href]")
+          : null;
+      if (!link) {
+        return;
+      }
+      const next = event.relatedTarget;
+      if (next && link.contains(next)) {
+        return;
+      }
+      resetLinkShape();
+    };
+    document.addEventListener("pointerover", shapePointerOver, {
+      passive: true,
+    });
+    document.addEventListener("pointerout", shapePointerOut, {
+      passive: true,
+    });
+    document.addEventListener("focusin", shapeFocus);
+    document.addEventListener("focusout", shapeBlur);
+    bubble.addEventListener("pointerover", shapePointerOver, {
+      passive: true,
+    });
+    bubble.addEventListener("pointerout", shapePointerOut, {
+      passive: true,
+    });
+    bubble.addEventListener("focusin", shapeFocus);
+    bubble.addEventListener("focusout", shapeBlur);
 
     let seen = false;
     try {
