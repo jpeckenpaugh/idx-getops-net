@@ -445,6 +445,7 @@
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const transitionMs = reduceMotion ? 0 : 500;
     const baseAvatarShapeKey = avatarShapeKey();
+    const eyesOnlyEntry = /(^|\.)seek-depth\.net$/i.test(location.hostname);
     const initialAvatarShape = sampleAvatarShape(
       AVATAR_SHAPES[baseAvatarShapeKey],
     );
@@ -989,7 +990,9 @@
           transform-box: fill-box;
           transform-origin: center;
           transform: rotate(var(--avatar-angle, 0deg));
-          transition: transform 380ms cubic-bezier(.3, .7, .2, 1);
+          transition:
+            transform 380ms cubic-bezier(.3, .7, .2, 1),
+            opacity 260ms ease;
         }
         .avatar-body {
           fill: var(--avatar-base, #c6cfdb);
@@ -1051,6 +1054,16 @@
         }
         .mascot:active {
           transform: translateY(0) scale(.99);
+        }
+        .mascot.is-eyes-only {
+          filter: none;
+        }
+        .mascot.is-eyes-only .avatar-body-group,
+        .mascot.is-eyes-only .accessory {
+          opacity: 0;
+        }
+        .mascot.is-eyes-only .eyes {
+          filter: drop-shadow(0 0 3px rgba(255, 255, 255, .5));
         }
         .mascot:focus-visible {
           outline: 2px solid #2563eb;
@@ -1141,6 +1154,9 @@
     const homeButton = shadow.querySelector(".bubble-home");
     const content = shadow.querySelector(".bubble-content");
     const mascot = shadow.querySelector(".mascot");
+    if (eyesOnlyEntry) {
+      mascot.classList.add("is-eyes-only");
+    }
     const eyes = shadow.querySelector(".eyes");
     const accessory = shadow.querySelector("#idx-accessory");
     const tip = shadow.querySelector(".tip");
@@ -2740,7 +2756,65 @@
       }
     };
 
-    mascot.addEventListener("click", toggleAssistant);
+    const beginConversation = () => {
+      if (seen || fromNetwork) {
+        openAssistant();
+        return;
+      }
+      dismissed = false;
+      showBubble(GREETING);
+      viewStack.length = 0;
+      viewStack.push({ type: "greeting", key: "greeting" });
+      blink();
+      scheduleHide();
+      if (!pitchSeen) {
+        pitchTimer = window.setTimeout(() => {
+          if (dismissed) {
+            return;
+          }
+          navigate(
+            { type: "pitch", key: "pitch" },
+            {
+              replace: true,
+              after: () => {
+                try {
+                  localStorage.setItem(PITCH_KEY, "1");
+                } catch (error) {}
+                highlightLiveSite(true);
+                scheduleHide();
+                scheduleTopics(1800);
+              },
+            },
+          );
+        }, 2500);
+      } else {
+        scheduleTopics(1200);
+      }
+    };
+
+    let avatarAwake = !eyesOnlyEntry;
+    const wakeAvatar = () => {
+      if (avatarAwake) {
+        return;
+      }
+      avatarAwake = true;
+      mascot.classList.remove("is-eyes-only");
+      beginConversation();
+    };
+
+    mascot.addEventListener("click", () => {
+      if (!avatarAwake) {
+        wakeAvatar();
+        return;
+      }
+      toggleAssistant();
+    });
+    mascot.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch") {
+        return;
+      }
+      wakeAvatar();
+    });
 
     bubble.addEventListener("click", (event) => {
       if (chipFrom(event.target)) {
@@ -2884,38 +2958,10 @@
       stopProjectVideo(card);
     });
 
-    if (seen || fromNetwork) {
-      return;
-    }
-
-    showBubble(GREETING);
-    viewStack.length = 0;
-    viewStack.push({ type: "greeting", key: "greeting" });
-    blink();
-    scheduleHide();
-
-    if (!pitchSeen) {
-      pitchTimer = window.setTimeout(() => {
-        if (dismissed) {
-          return;
-        }
-        navigate(
-          { type: "pitch", key: "pitch" },
-          {
-            replace: true,
-            after: () => {
-              try {
-                localStorage.setItem(PITCH_KEY, "1");
-              } catch (error) {}
-              highlightLiveSite(true);
-              scheduleHide();
-              scheduleTopics(1800);
-            },
-          },
-        );
-      }, 2500);
-    } else {
-      scheduleTopics(1200);
+    if (eyesOnlyEntry) {
+      blink();
+    } else if (!(seen || fromNetwork)) {
+      beginConversation();
     }
   };
 

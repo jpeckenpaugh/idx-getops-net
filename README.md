@@ -43,10 +43,11 @@ gradients. Navigating into a path turns the body 90° clockwise; going back turn
 it 90° counter-clockwise, while the eyes and accessory stay fixed. A plain
 static silhouette is written into each generated page so INDEX is visible on
 first paint; `idx.js` replaces it with the interactive avatar once loaded, and
-still injects the avatar normally if the staged element is absent. Hovering or
-focusing a link to another property morphs the silhouette to that property's
-shape and moving away morphs it back, so the outgoing shape matches the
-destination's initial shape. Topic
+still injects the avatar normally if the staged element is absent. On
+`seek-depth.net` the avatar starts as eyes only; hovering or tapping its area
+reveals the body and begins the conversation. Hovering or focusing a link to
+another property morphs the silhouette to that property's shape and moving away
+morphs it back, so the outgoing shape matches the destination's initial shape. Topic
 buttons carry plain-language tooltips, and each topic page repeats its summary
 above the project list. Category colors also theme topic buttons, subtopic
 chips, back buttons, project-card hover states, tags, and primary links. The
