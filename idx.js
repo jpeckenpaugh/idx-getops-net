@@ -835,7 +835,7 @@
       story: () => `
         ${back}
         <div class="prompt">The story</div>
-        <p class="experience-copy">The page below is the experiment record. A parent context was forked into three agent roles, and each wrote reflections. GPT and Gemini reviewed the result afterward. It is the making-of, not the manual.</p>
+        <p class="experience-copy">The page below is the experiment record. One starting conversation was split into three roles — a spec writer, an implementer, and a witness. Each wrote reflections. GPT and Gemini reviewed the result afterward. It is the making-of, not the manual.</p>
         <div class="chips">
           <button type="button" class="chip experience-action" data-experience-action="panel:roles">The three roles</button>
           <button type="button" class="chip experience-action" data-experience-action="panel:confession">The confession</button>
