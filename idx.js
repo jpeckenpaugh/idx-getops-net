@@ -1551,26 +1551,32 @@
       step();
     };
 
-    const userTookOver = (event) => {
-      if (!driving) {
-        return;
-      }
+    const isGameInput = (event) => {
       if (event.type === "keydown") {
-        if (!Object.hasOwn(DIRECTION_LABELS, event.key)) {
-          return;
-        }
-      } else if (event.type === "click") {
+        return Object.hasOwn(DIRECTION_LABELS, event.key);
+      }
+      if (event.type === "click") {
         const target =
           event.target && event.target.closest
             ? event.target.closest("[data-move], #restart")
             : null;
-        if (!target) {
-          return;
-        }
-      } else {
+        return Boolean(target);
+      }
+      return false;
+    };
+
+    const userTookOver = (event) => {
+      if (!isGameInput(event)) {
         return;
       }
-      stopDrive("Your turn.");
+      if (driving) {
+        stopDrive("Your turn.");
+        return;
+      }
+      if (coachDirection) {
+        coachDirection = null;
+        clearSuggest();
+      }
     };
 
     const backButton = `<button type="button" class="back" data-action="back">← Back</button>`;
@@ -1664,6 +1670,9 @@
       if (!build) {
         return null;
       }
+      if (panel !== "coach") {
+        clearSuggest();
+      }
       return {
         html: build(),
         accessory: "game",
@@ -1707,13 +1716,14 @@
         const direction = coachDirection;
         clearSuggest();
         coachDirection = null;
-        ctx.hideAssistant();
         if (direction) {
           const game = control();
           if (game) {
             game.move(direction);
           }
         }
+        ctx.navigate(homeView, { reset: true });
+        ctx.hideAssistant();
         return;
       }
       if (action.startsWith("panel:")) {
