@@ -1,7 +1,8 @@
 # idx-getops-net
 
 Domain index and deterministic static-site tooling for the **SeekDepth** network.
-The initial manifest tracks the 11 domains from the first-browser index.
+The manifest tracks the 11 live domains in the network; all serve the generated
+index except the mature `livive.net`, which keeps its own UI.
 
 ## Workspace
 
@@ -17,9 +18,10 @@ The initial manifest tracks the 11 domains from the first-browser index.
 - `TldRole` — `.net` = enterprise, `.org` = education, `.studio` = studio
 - `SiteStatus` — `live`, `coming-soon`, `offline`, `tls-error`, or `parked`
 
-The initial manifest lives in [`sites.json`](sites.json) and is organized under
-the parent network **SeekDepth** across five properties: `GetOps`, `Livibe`,
-`Livive`, `Lodolite`, and `SeekDepth`.
+The manifest lives in [`sites.json`](sites.json) and is organized under the
+parent network **SeekDepth** across five properties: `GetOps`, `Livibe`,
+`Livive`, `Lodolite`, and `SeekDepth`. `SiteStatus` is diagnostic metadata used
+by `list` and `verify`; it is not rendered on the generated pages.
 
 [`landing.json`](landing.json) is an optional presentation overlay for the
 landing-page accordion. It can group domains into apps, reserved sections, and

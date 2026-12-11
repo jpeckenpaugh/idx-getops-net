@@ -429,7 +429,7 @@ mod tests {
             "https://getops.net/",
             "https://getops.org/",
             "https://livibe.org/",
-            "https://www.livibe.studio/",
+            "https://livibe.studio/",
             "https://www.livive.net/",
             "https://livive.org/",
             "https://lodolite.net/",
@@ -468,7 +468,7 @@ mod tests {
         assert!(page.contains(
             "<a class=\"action-link primary\" href=\"https://livibe.org/\" aria-current=\"page\">Open</a>"
         ));
-        assert!(page.contains("href=\"https://www.livibe.studio/\""));
+        assert!(page.contains("href=\"https://livibe.studio/\""));
         assert!(page.contains("<span class=\"domain-host\">livibe.studio</span>"));
         assert_eq!(page.matches("class=\"property is-active\"").count(), 1);
         assert_eq!(page.matches("aria-current=\"page\"").count(), 1);

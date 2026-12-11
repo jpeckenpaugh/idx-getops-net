@@ -9,18 +9,18 @@
           "domain": "getops.net",
           "final_url": "https://getops.net/",
           "property": "GetOps",
-          "status": "tls-error",
-          "summary": "Fails TLS handshake; blank page.",
-          "title": "TLS Error (ERR_SSL_VERSION_OR_CIPHER_MISMATCH)",
+          "status": "live",
+          "summary": "Live network landing page (enterprise).",
+          "title": "getops.net — SeekDepth Network",
           "tld_role": "enterprise"
         },
         {
           "domain": "getops.org",
           "final_url": "https://getops.org/",
           "property": "GetOps",
-          "status": "coming-soon",
-          "summary": "Under-construction placeholder.",
-          "title": "Coming Soon",
+          "status": "live",
+          "summary": "Live network landing page (education).",
+          "title": "getops.org — SeekDepth Network",
           "tld_role": "education"
         }
       ]
@@ -33,18 +33,18 @@
           "domain": "livibe.org",
           "final_url": "https://livibe.org/",
           "property": "Livibe",
-          "status": "coming-soon",
-          "summary": "Under-construction placeholder.",
-          "title": "Coming Soon",
+          "status": "live",
+          "summary": "Live network landing page (education).",
+          "title": "livibe.org — SeekDepth Network",
           "tld_role": "education"
         },
         {
           "domain": "livibe.studio",
-          "final_url": "https://www.livibe.studio/",
+          "final_url": "https://livibe.studio/",
           "property": "Livibe",
-          "status": "offline",
-          "summary": "Redirects to www.livibe.studio (\"Paperclip\" app, /auth?next=%2F, currently offline/503).",
-          "title": "Paperclip is offline",
+          "status": "live",
+          "summary": "Live network landing page (studio).",
+          "title": "livibe.studio — SeekDepth Network",
           "tld_role": "studio"
         }
       ]
@@ -66,9 +66,9 @@
           "domain": "livive.org",
           "final_url": "https://livive.org/",
           "property": "Livive",
-          "status": "coming-soon",
-          "summary": "Squarespace under-construction placeholder.",
-          "title": "Coming Soon",
+          "status": "live",
+          "summary": "Live network landing page (education).",
+          "title": "livive.org — SeekDepth Network",
           "tld_role": "education"
         }
       ]
@@ -81,18 +81,18 @@
           "domain": "lodolite.net",
           "final_url": "https://lodolite.net/",
           "property": "Lodolite",
-          "status": "coming-soon",
-          "summary": "Squarespace under-construction placeholder.",
-          "title": "Coming Soon",
+          "status": "live",
+          "summary": "Live network landing page (enterprise).",
+          "title": "lodolite.net — SeekDepth Network",
           "tld_role": "enterprise"
         },
         {
           "domain": "lodolite.studio",
           "final_url": "https://lodolite.studio/",
           "property": "Lodolite",
-          "status": "coming-soon",
-          "summary": "Squarespace under-construction placeholder.",
-          "title": "Coming Soon",
+          "status": "live",
+          "summary": "Live network landing page (studio).",
+          "title": "lodolite.studio — SeekDepth Network",
           "tld_role": "studio"
         }
       ]
@@ -115,8 +115,8 @@
           "final_url": "https://seekdepth.net/",
           "property": "SeekDepth",
           "status": "live",
-          "summary": "Live technical page for sm3 State Machine (\"Forked Contexts: Using Metalevel Archetypes to Prevent Recursive Role Collapse\").",
-          "title": "sm3 | State Machine 3",
+          "summary": "Live network landing page; the sm3 project lives at sm3.seekdepth.net.",
+          "title": "seekdepth.net — SeekDepth Network",
           "tld_role": "enterprise"
         },
         {
@@ -124,8 +124,8 @@
           "final_url": "https://seekdepth.org/",
           "property": "SeekDepth",
           "status": "live",
-          "summary": "Live long-form technical essay on how modern AI systems work.",
-          "title": "I. Preamble: Setting the Stage | seekdepth.org",
+          "summary": "Live network landing page; the CDE reader lives at cde.seekdepth.org.",
+          "title": "seekdepth.org — SeekDepth Network",
           "tld_role": "education"
         }
       ]
