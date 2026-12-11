@@ -34,8 +34,32 @@
         {
           "domain": "seekdepth.net",
           "label": "Systems",
-          "empty": true,
-          "note": "No public app yet."
+          "children": [
+            {
+              "domain": "sm3.seekdepth.net",
+              "label": "sm3 — State Machine 3",
+              "kind": "system",
+              "note": "A SQLite-backed state machine for orchestrating AI-agent sprints.",
+              "links": [
+                {
+                  "label": "Read",
+                  "url": "https://sm3.seekdepth.net/",
+                  "primary": true,
+                  "new_tab": true
+                },
+                {
+                  "label": "Source",
+                  "url": "https://github.com/jpeckenpaugh/sm3",
+                  "new_tab": true
+                },
+                {
+                  "label": "Livive project",
+                  "url": "https://www.livive.net/p/sm3/",
+                  "new_tab": true
+                }
+              ]
+            }
+          ]
         },
         {
           "domain": "seekdepth.org",

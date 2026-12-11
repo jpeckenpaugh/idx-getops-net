@@ -287,13 +287,17 @@ fn render_group(manifest: &Manifest, group: &LandingGroup, current_domain: &str)
         }
         let links = if !group.links.is_empty() {
             group.links.clone()
-        } else if let Some(site) = site {
-            vec![LandingLink {
-                label: "Open".to_string(),
-                url: site.final_url.clone(),
-                primary: true,
-                new_tab: false,
-            }]
+        } else if group.children.is_empty() {
+            if let Some(site) = site {
+                vec![LandingLink {
+                    label: "Open".to_string(),
+                    url: site.final_url.clone(),
+                    primary: true,
+                    new_tab: false,
+                }]
+            } else {
+                Vec::new()
+            }
         } else {
             Vec::new()
         };
@@ -515,7 +519,8 @@ mod tests {
 
         assert!(page.contains("<span class=\"property-name\">SeekDepth</span>"));
         assert!(page.contains("SeekDepth — the game"));
-        assert!(page.contains("No public app yet."));
+        assert!(page.contains("sm3 — State Machine 3"));
+        assert!(page.contains("sm3.seekdepth.net"));
         assert!(page.contains("cde.seekdepth.org"));
         assert!(page.contains("Compiled Domain Expertise"));
         assert!(page.contains("href=\"https://github.com/jpeckenpaugh/seekdepth-game\""));
