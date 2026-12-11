@@ -1035,6 +1035,31 @@
         stopMethod: "stopDemo",
       }),
     },
+    {
+      id: "lokartaclassic",
+      defaultAvatar: "game",
+      match: ({ host, path }) =>
+        /^lok\.livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "lokartaclassic",
+        api: "lokartaClassic",
+        eventName: "lokartaClassic:event",
+        title: "Lokarta (Classic)",
+        blurb:
+          "The original BBS-style ASCII RPG in a browser terminal. Explore town, fight monsters, and level up.",
+        controls:
+          "Single-key commands; Enter and A advance the game. INDEX can run a gentle scripted loop.",
+        demoLabel: "Start a run",
+        welcome:
+          "I'm INDEX. I can start a run and nudge the terminal along for you.",
+        playingNote:
+          "INDEX is running the terminal — press a key or click to take over.",
+        avatar: "game",
+        startMethod: "startDemo",
+        stopMethod: "stopDemo",
+      }),
+    },
   ];
 
   function createSeekDepthExperience(ctx) {
