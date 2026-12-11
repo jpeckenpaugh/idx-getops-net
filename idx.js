@@ -445,6 +445,7 @@
     const startMethod = config.startMethod || "startDemo";
     const stopMethod = config.stopMethod || "stopDemo";
     const demoLabel = config.demoLabel || "Take the wheel";
+    const welcomeDelay = config.welcomeDelay || 2600;
 
     const stopDemo = (message = "") => {
       if (!driving && !message) {
