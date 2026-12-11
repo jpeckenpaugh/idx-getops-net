@@ -29,6 +29,16 @@
   const PITCH =
     'Most of the Network is still taking shape, but <span class="idx-hint">livive.net</span> is live now with lots of apps, games, and learning experiences.';
   const TOPIC_PROMPT = "So tell me — which topic piques your interest?";
+  const GAME_QUIPS = [
+    "Boomm shaka laka!",
+    "That's the way you do it.",
+    "Nice move.",
+    "Hmmm, I guess that's one way to do it.",
+  ];
+  const GAME_IDLE_PROMPTS = [
+    "Want me to take over for a minute?",
+    "You still there? How about I drive...",
+  ];
 
   const ACCESSORIES = {
     games: `
@@ -1242,6 +1252,64 @@
         action();
       }
     });
+
+    let idlePromptTimer = 0;
+    let activeTurnData = null;
+    let autoplayActive = false;
+    const clearIdlePrompt = () => {
+      if (idlePromptTimer) {
+        window.clearTimeout(idlePromptTimer);
+        idlePromptTimer = 0;
+      }
+    };
+    const startIndexAutoplay = () => {
+      const control = window.seekdepth && window.seekdepth.control;
+      if (!control || typeof control.startAutoplay !== "function") {
+        return;
+      }
+      control.startAutoplay(60);
+    };
+    const scheduleIdlePrompt = (data) => {
+      clearIdlePrompt();
+      if (autoplayActive || !data) {
+        return;
+      }
+      if (data.mode !== "1p" || data.player !== 0) {
+        return;
+      }
+      idlePromptTimer = window.setTimeout(() => {
+        idlePromptTimer = 0;
+        if (autoplayActive) {
+          return;
+        }
+        const prompt =
+          GAME_IDLE_PROMPTS[
+            Math.floor(Math.random() * GAME_IDLE_PROMPTS.length)
+          ];
+        showGameNote(
+          prompt,
+          "Let INDEX drive",
+          startIndexAutoplay,
+          15000,
+        );
+      }, 10000);
+    };
+    const gameQuip = (cleared) => {
+      if (cleared >= 4) {
+        return GAME_QUIPS[0];
+      }
+      if (cleared >= 2) {
+        return [GAME_QUIPS[1], GAME_QUIPS[2]][
+          Math.floor(Math.random() * 2)
+        ];
+      }
+      return GAME_QUIPS[3];
+    };
+    const resetIdleFromUser = () => {
+      if (activeTurnData) {
+        scheduleIdlePrompt(activeTurnData);
+      }
+    };
 
     let currentAvatarOuter = initialAvatarShape.outer.map((point) => [
       ...point,
@@ -2871,6 +2939,10 @@
       if (avatarAwake) {
         return;
       }
+      if (autoplayActive && window.seekdepth && window.seekdepth.control) {
+        window.seekdepth.control.stopAutoplay("user");
+        autoplayActive = false;
+      }
       avatarAwake = true;
       mascot.classList.remove("is-eyes-only");
       hideGameNote();
@@ -3039,8 +3111,32 @@
         if (!detail || detail.v !== 1) {
           return;
         }
+        const data = detail.data || {};
+        if (detail.type === "turn.start") {
+          activeTurnData = data;
+          scheduleIdlePrompt(data);
+          return;
+        }
+        if (detail.type === "move.complete") {
+          clearIdlePrompt();
+          if (
+            !autoplayActive &&
+            data.mode === "1p" &&
+            data.player === 0
+          ) {
+            showGameNote(
+              gameQuip(Number(data.cleared) || 0),
+              "",
+              null,
+              3500,
+            );
+          }
+          return;
+        }
         if (detail.type === "game.over") {
-          const data = detail.data || {};
+          clearIdlePrompt();
+          activeTurnData = null;
+          autoplayActive = false;
           const scores = Array.isArray(data.scores) ? data.scores : [0, 0];
           const margin = Math.abs(
             Number(scores[0] || 0) - Number(scores[1] || 0),
@@ -3068,12 +3164,45 @@
             12000,
           );
           blink();
-        } else if (detail.type === "multiplier.trigger") {
+          return;
+        }
+        if (detail.type === "autoplay.start") {
+          autoplayActive = true;
+          clearIdlePrompt();
+          showGameNote(
+            "I'm driving for a minute. Tap anywhere to take back control.",
+            "Take back",
+            () => {
+              if (window.seekdepth && window.seekdepth.control) {
+                window.seekdepth.control.stopAutoplay("user");
+              }
+            },
+            60000,
+          );
+          return;
+        }
+        if (detail.type === "autoplay.stop") {
+          autoplayActive = false;
+          if (data.reason !== "game-over") {
+            showGameNote(
+              data.reason === "timeout"
+                ? "Time's up — back to you."
+                : "Back to you.",
+              "",
+              null,
+              3500,
+            );
+          }
+          return;
+        }
+        if (detail.type === "multiplier.trigger") {
           wink();
         } else if (detail.type === "board.crumble") {
           blink();
         }
       });
+      document.addEventListener("pointerdown", resetIdleFromUser, true);
+      document.addEventListener("keydown", resetIdleFromUser, true);
       blink();
     } else if (!(seen || fromNetwork)) {
       beginConversation();

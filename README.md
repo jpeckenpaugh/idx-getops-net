@@ -46,10 +46,13 @@ first paint; `idx.js` replaces it with the interactive avatar once loaded, and
 still injects the avatar normally if the staged element is absent. On
 `seek-depth.net` the avatar starts as eyes only; hovering or tapping its area
 reveals the body and begins the conversation. It also listens for the game's
-`seekdepth:event` stream to react to multipliers, crumbles, and game-over
-results. Hovering or focusing a link to another property morphs the silhouette
-to that property's shape and moving away morphs it back, so the outgoing shape
-matches the destination's initial shape. Topic
+`seekdepth:event` stream: player moves get short quips, ten seconds of inaction
+prompts it to offer a takeover, and game-over results get a closing line. When
+the visitor accepts, INDEX drives player 1 for up to a minute through
+`window.seekdepth.control`, then hands control back; any user input also stops
+autoplay immediately. Hovering or focusing a link to another property morphs the
+silhouette to that property's shape and moving away morphs it back, so the
+outgoing shape matches the destination's initial shape. Topic
 buttons carry plain-language tooltips, and each topic page repeats its summary
 above the project list. Category colors also theme topic buttons, subtopic
 chips, back buttons, project-card hover states, tags, and primary links. The
