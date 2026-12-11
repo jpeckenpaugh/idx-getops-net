@@ -35,7 +35,7 @@ pub fn render_network_page(manifest: &Manifest, current_domain: &str) -> String 
     out.push_str("<meta charset=\"utf-8\">\n");
     out.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
     out.push_str("<link rel=\"icon\" href=\"favicon.ico\" sizes=\"any\">\n");
-    out.push_str("<script src=\"https://idx.getops.net/idx.js?v=26\" defer></script>\n");
+    out.push_str("<script src=\"https://idx.getops.net/idx.js?v=27\" defer></script>\n");
     out.push_str(&format!("<title>{page_title}</title>\n"));
     out.push_str(&format!(
         "<meta name=\"description\" content=\"{description}\">\n"
@@ -111,7 +111,7 @@ pub fn render_network_page(manifest: &Manifest, current_domain: &str) -> String 
 fn render_avatar_placeholder(current_domain: &str) -> String {
     let domain = current_domain.to_ascii_lowercase();
     let shape = if domain.contains("lodolite") {
-        "<polygon points=\"34.99,4.29 47.71,17.01 47.71,34.99 34.99,47.71 17.01,47.71 4.29,34.99 4.29,17.01 17.01,4.29\" fill=\"#c6cfdb\" stroke=\"#a4b1c3\" stroke-width=\"2\" stroke-linejoin=\"round\"></polygon>"
+        "<polygon points=\"32.08,3.30 42.62,9.38 48.70,19.92 48.70,32.08 42.62,42.62 32.08,48.70 19.92,48.70 9.38,42.62 3.30,32.08 3.30,19.92 9.38,9.38 19.92,3.30\" fill=\"#c6cfdb\" stroke=\"#a4b1c3\" stroke-width=\"2\" stroke-linejoin=\"round\"></polygon>"
     } else if domain.contains("seekdepth") || domain.contains("seek-depth") {
         "<circle cx=\"26\" cy=\"26\" r=\"23.5\" fill=\"#c6cfdb\" stroke=\"#a4b1c3\" stroke-width=\"2\"></circle>"
     } else if domain.contains("livive") || domain.contains("livibe") {
@@ -164,7 +164,7 @@ mod tests {
         assert!(first.contains("getops.net"));
         assert!(first.contains("<link rel=\"icon\" href=\"favicon.ico\" sizes=\"any\">"));
         assert!(
-            first.contains("<script src=\"https://idx.getops.net/idx.js?v=26\" defer></script>")
+            first.contains("<script src=\"https://idx.getops.net/idx.js?v=27\" defer></script>")
         );
         assert!(first.contains("<title>getops.net — SeekDepth Network</title>"));
         assert!(!first.contains("Coming Soon"));
@@ -267,8 +267,8 @@ mod tests {
         let diamond = render_network_page(&manifest, "livive.org");
         assert!(diamond.contains("points=\"26,2.5 49.5,26 26,49.5 2.5,26\""));
 
-        let octagon = render_network_page(&manifest, "lodolite.net");
-        assert!(octagon.contains("34.99,4.29 47.71,17.01"));
+        let dodecagon = render_network_page(&manifest, "lodolite.net");
+        assert!(dodecagon.contains("32.08,3.30 42.62,9.38"));
 
         let circle = render_network_page(&manifest, "seekdepth.net");
         assert!(circle.contains("<circle cx=\"26\" cy=\"26\" r=\"23.5\""));

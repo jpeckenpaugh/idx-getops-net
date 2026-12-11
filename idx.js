@@ -169,10 +169,10 @@
       points: "26,2.5 49.5,26 26,49.5 2.5,26",
       framePoints: "26,6.8 45.2,26 26,45.2 6.8,26",
     },
-    polygon8: {
+    polygon12: {
       kind: "polygon",
-      points: polygonPoints(8, 23.5, -67.5),
-      framePoints: polygonPoints(8, 19.5, -67.5),
+      points: polygonPoints(12, 23.5, -75),
+      framePoints: polygonPoints(12, 19.5, -75),
     },
     circle: {
       kind: "circle",
@@ -184,7 +184,7 @@
   const avatarShapeKeyForSource = (value) => {
     const source = String(value).toLowerCase();
     if (source.includes("lodolite")) {
-      return "polygon8";
+      return "polygon12";
     }
     if (source.includes("seekdepth") || source.includes("seek-depth")) {
       return "circle";
