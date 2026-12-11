@@ -189,11 +189,6 @@
       edge: "#0369a1",
       glow: "rgba(56, 189, 248, .42)",
     },
-    cde: {
-      base: "#7f90a8",
-      edge: "#334155",
-      glow: "rgba(71, 85, 105, .34)",
-    },
   };
 
   const AVATAR_NEUTRAL = {
@@ -389,7 +384,7 @@
     {
       id: "cde",
       eyesOnly: true,
-      defaultAvatar: "cde",
+      defaultAvatar: "ai-ml",
       match: ({ host }) => /^cde\.seekdepth\.org$/i.test(host),
       create: createCdeExperience,
     },
@@ -944,7 +939,8 @@
       ctx.navigate(viewForPanel("loading"));
     };
 
-    const avatar = "cde";
+    const avatar = "ai-ml";
+    const accessory = "ai-ml";
     const levelChips = () => `
       <div class="chips" role="group" aria-label="Answer depth">
         ${LEVELS.map(
@@ -1012,7 +1008,7 @@
           <button type="button" class="chip experience-action" data-experience-action="network">Other Projects</button>
         </div>
       `,
-      accessory: null,
+      accessory,
       avatar,
     });
 
@@ -1022,7 +1018,7 @@
         <div class="prompt">Loading CDE questions</div>
         <p class="experience-copy">Fetching the reading guide…</p>
       `,
-      accessory: null,
+      accessory,
       avatar,
     });
 
@@ -1039,7 +1035,7 @@
           <button type="button" class="chip experience-action" data-experience-action="retry">Try again</button>
         </div>
       `,
-      accessory: null,
+      accessory,
       avatar,
     });
 
@@ -1072,7 +1068,7 @@
               : `<p class="experience-copy">No questions are available yet.</p>`
           }
         `,
-        accessory: null,
+        accessory,
         avatar,
       };
     };
@@ -1096,7 +1092,7 @@
               <button type="button" class="chip experience-action" data-experience-action="browse">Browse Questions</button>
             </div>
           `,
-          accessory: null,
+          accessory,
           avatar,
         };
       }
@@ -1114,7 +1110,7 @@
           ${relatedHtml(node)}
           ${sourcesHtml(node)}
         `,
-        accessory: null,
+        accessory,
         avatar,
       };
     };
@@ -1446,13 +1442,7 @@
           --cat-glow: rgba(56, 189, 248, .35);
           --cat-soft: rgba(56, 189, 248, .13);
         }
-        [data-category="cde"] {
-          --cat-accent: #64748b;
-          --cat-edge: #334155;
-          --cat-glow: rgba(71, 85, 105, .32);
-          --cat-soft: rgba(71, 85, 105, .1);
-        }
-        [data-category="cde"] .chip[aria-pressed="true"] {
+        .bubble-content[data-category] .chip[aria-pressed="true"] {
           border-color: var(--cat-accent, #64748b);
           background: var(--cat-soft, #eef2f7);
           color: var(--cat-edge, #334155);
