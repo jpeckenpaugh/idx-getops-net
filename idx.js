@@ -146,6 +146,76 @@
     !window.matchMedia ||
     window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  const polygonPoints = (sides, radius, offset = -90) =>
+    Array.from({ length: sides }, (_, index) => {
+      const angle =
+        ((offset + (index * 360) / sides) * Math.PI) / 180;
+      return `${(26 + radius * Math.cos(angle)).toFixed(2)},${(
+        26 +
+        radius * Math.sin(angle)
+      ).toFixed(2)}`;
+    }).join(" ");
+
+  const AVATAR_SHAPES = {
+    triangle: {
+      kind: "polygon",
+      points: "26,3 48.5,45.5 3.5,45.5",
+      framePoints: "26,12 42.5,40.5 9.5,40.5",
+    },
+    diamond: {
+      kind: "polygon",
+      points: "26,2.5 49.5,26 26,49.5 2.5,26",
+      framePoints: "26,6.8 45.2,26 26,45.2 6.8,26",
+    },
+    polygon16: {
+      kind: "polygon",
+      points: polygonPoints(16, 23.5),
+      framePoints: polygonPoints(16, 19.5),
+    },
+    circle: {
+      kind: "circle",
+      radius: 23.5,
+      frameRadius: 19.5,
+    },
+  };
+
+  const avatarShapeKey = () => {
+    const source = `${location.hostname}${location.pathname}`.toLowerCase();
+    if (source.includes("lodolite")) {
+      return "polygon16";
+    }
+    if (source.includes("seekdepth") || source.includes("seek-depth")) {
+      return "circle";
+    }
+    if (source.includes("livive") || source.includes("livibe")) {
+      return "diamond";
+    }
+    if (source.includes("getops")) {
+      return "triangle";
+    }
+    return "diamond";
+  };
+
+  const avatarShapeMarkup = (shape) => {
+    const body =
+      shape.kind === "circle"
+        ? `<circle class="avatar-body" cx="26" cy="26" r="${shape.radius}" stroke-width="2"></circle>`
+        : `<polygon class="avatar-body" points="${shape.points}" stroke-width="2" stroke-linejoin="round"></polygon>`;
+    const shade =
+      shape.kind === "circle"
+        ? `<circle cx="26" cy="26" r="${shape.radius}" fill="url(#idx-avatar-shade)"></circle>`
+        : `<polygon points="${shape.points}" fill="url(#idx-avatar-shade)"></polygon>`;
+    const gloss =
+      shape.kind === "circle"
+        ? `<circle cx="26" cy="26" r="${shape.radius}" fill="url(#idx-avatar-gloss)"></circle>`
+        : `<polygon points="${shape.points}" fill="url(#idx-avatar-gloss)"></polygon>`;
+    const frame =
+      shape.kind === "circle"
+        ? `<circle class="avatar-frame" cx="26" cy="26" r="${shape.frameRadius}" stroke-width="1.3"></circle>`
+        : `<polygon class="avatar-frame" points="${shape.framePoints}" stroke-width="1.3" stroke-linejoin="round"></polygon>`;
+    return { body, shade, gloss, frame };
+  };
+
   const escapeHtml = (value) =>
     String(value).replace(/[&<>"']/g, (character) => {
       switch (character) {
@@ -296,6 +366,9 @@
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const transitionMs = reduceMotion ? 0 : 500;
+    const avatarShape = avatarShapeMarkup(
+      AVATAR_SHAPES[avatarShapeKey()],
+    );
 
     const host = document.createElement("div");
     host.id = "idx-agent";
@@ -961,12 +1034,10 @@
               </linearGradient>
             </defs>
             <g class="avatar-body-group">
-              <polygon class="avatar-body" points="26,2.5 49.5,26 26,49.5 2.5,26"
-                stroke-width="2" stroke-linejoin="round"></polygon>
-              <polygon points="26,2.5 49.5,26 26,49.5 2.5,26" fill="url(#idx-avatar-shade)"></polygon>
-              <polygon points="26,2.5 49.5,26 26,49.5 2.5,26" fill="url(#idx-avatar-gloss)"></polygon>
-              <polygon class="avatar-frame" points="26,6.8 45.2,26 26,45.2 6.8,26"
-                stroke-width="1.3" stroke-linejoin="round"></polygon>
+              ${avatarShape.body}
+              ${avatarShape.shade}
+              ${avatarShape.gloss}
+              ${avatarShape.frame}
             </g>
             <g class="eyes">
               <g class="eye eye-left"><circle cx="20" cy="26" r="2.6" fill="#0a0b0e"></circle></g>
