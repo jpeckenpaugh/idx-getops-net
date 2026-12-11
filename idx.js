@@ -11,6 +11,18 @@
     "livive.net",
     "www.livive.net",
     "cupcake.livive.net",
+    "lum.livive.net",
+    "aom.livive.net",
+    "lok.livive.net",
+    "gp.livive.net",
+    "gm.livive.net",
+    "lk.livive.net",
+    "lunar.livive.net",
+    "pp.livive.net",
+    "pri.livive.net",
+    "rj.livive.net",
+    "vt.livive.net",
+    "wwyd.livive.net",
     "livive.org",
     "lodolite.net",
     "lodolite.studio",
@@ -19,6 +31,29 @@
     "sm3.seekdepth.net",
     "seekdepth.org",
   ]);
+  const GAME_HAPTICS = {
+    turnWin: [18, 30, 18],
+    gameWin: [30, 40, 30, 40, 70],
+    gameLose: [120],
+    bigScore: [12, 24, 12],
+  };
+
+  const requestHaptic = (pattern) => {
+    try {
+      if (
+        navigator.userActivation &&
+        !navigator.userActivation.hasBeenActive
+      ) {
+        return;
+      }
+      const value =
+        typeof pattern === "string" ? GAME_HAPTICS[pattern] : pattern;
+      if (value && typeof navigator.vibrate === "function") {
+        navigator.vibrate(value);
+      }
+    } catch (error) {}
+  };
+
   const SESSION_KEY = "idx-agent-greeted-v1";
   const PITCH_KEY = "idx-pitch-seen-v1";
   const CATALOG_URL = "https://idx.getops.net/idx-assistant.json?v=5";
@@ -376,6 +411,304 @@
    * app events. The network experience remains the fallback when nothing
    * matches.
    */
+  /**
+   * Generic game companion for games that expose a start/stop demo API.
+   * The game repo owns the demo; INDEX owns the UI, haptics, and handoff.
+   */
+  const createDemoGameExperience = (config) => (ctx) => {
+    const homeView = {
+      type: "experience",
+      key: `${config.id}:home`,
+      experienceId: config.id,
+      panel: "home",
+    };
+    const viewForPanel = (panel) => ({
+      type: "experience",
+      key: `${config.id}:${panel}`,
+      experienceId: config.id,
+      panel,
+    });
+
+    let driving = false;
+    let armedAt = 0;
+    let eventHandler = null;
+
+    const control = () => {
+      if (typeof config.getControl === "function") {
+        return config.getControl();
+      }
+      const game = window[config.api];
+      return game && game.control ? game.control : null;
+    };
+    const startMethod = config.startMethod || "startDemo";
+    const stopMethod = config.stopMethod || "stopDemo";
+    const demoLabel = config.demoLabel || "Take the wheel";
+
+    const stopDemo = (message = "") => {
+      if (!driving && !message) {
+        return;
+      }
+      driving = false;
+      ctx.setDriving(false);
+      const game = control();
+      if (game && typeof game[stopMethod] === "function") {
+        try {
+          game[stopMethod]();
+        } catch (error) {}
+      }
+      if (message) {
+        ctx.showGameNote(message, "", null, 3000);
+      } else {
+        ctx.hideGameNote();
+      }
+    };
+
+    const startDemo = () => {
+      const game = control();
+      if (!game || typeof game[startMethod] !== "function") {
+        ctx.showGameNote(
+          "I can't reach that game's demo yet. Try again in a moment.",
+          "",
+          null,
+          4000,
+        );
+        return;
+      }
+      if (driving) {
+        stopDemo();
+      }
+      driving = true;
+      armedAt = performance.now() + 550;
+      ctx.hideAssistant();
+      ctx.setDriving(true);
+      try {
+        const started = game[startMethod]();
+        if (started && typeof started.catch === "function") {
+          started.catch(() => {
+            driving = false;
+            ctx.setDriving(false);
+            ctx.showGameNote(
+              "That demo could not start. The game is still yours to play.",
+              "",
+              null,
+              4000,
+            );
+          });
+        }
+      } catch (error) {
+        driving = false;
+        ctx.setDriving(false);
+        ctx.showGameNote(
+          "That demo could not start. The game is still yours to play.",
+          "",
+          null,
+          4000,
+        );
+        return;
+      }
+      ctx.showGameNote(
+        config.playingNote ||
+          "INDEX is playing — press any key or click to take over.",
+        "Stop",
+        () => stopDemo("Your turn."),
+        120000,
+      );
+    };
+
+    const onInput = (event) => {
+      if (!driving || performance.now() < armedAt) {
+        return;
+      }
+      if (!event.isTrusted) {
+        return;
+      }
+      if (
+        event.type === "pointerdown" &&
+        event.target &&
+        event.target.id === "idx-agent"
+      ) {
+        return;
+      }
+      stopDemo("Your turn.");
+    };
+
+    const onGameEvent = (event) => {
+      const detail = event.detail;
+      if (!detail || (detail.v != null && detail.v !== 1)) {
+        return;
+      }
+      const type = String(detail.type || "");
+      const won =
+        detail.won === true ||
+        detail.result === "win" ||
+        detail.result === "won";
+      if (type === "turn") {
+        if (detail.label === "tour-complete" || detail.label === "tour-blocked") {
+          stopDemo("");
+          ctx.showGameNote(
+            detail.label === "tour-blocked"
+              ? "I couldn't find a partner for that tour just now."
+              : "Tour complete. The game is yours.",
+            "",
+            null,
+            5000,
+          );
+          return;
+        }
+        if (won) {
+          ctx.haptic("turnWin");
+        }
+        return;
+      }
+      if (type === "win" || type === "complete" || (type === "gameover" && won)) {
+        ctx.haptic("gameWin");
+        stopDemo("");
+        ctx.showGameNote(
+          detail.label || "I won!",
+          "Again",
+          startDemo,
+          20000,
+        );
+        return;
+      }
+      if (type === "lose" || (type === "gameover" && !won)) {
+        ctx.haptic("gameLose");
+        stopDemo("");
+        ctx.showGameNote(
+          detail.label || "Game over.",
+          "Again",
+          startDemo,
+          20000,
+        );
+        return;
+      }
+      if (type === "score" && detail.big) {
+        ctx.haptic("bigScore");
+      }
+    };
+
+    const backButton = `<button type="button" class="back" data-action="back">← Back</button>`;
+
+    const homePanel = () => `
+      <div class="prompt">${escapeHtml(config.title)}</div>
+      <p class="experience-copy">${config.blurb}</p>
+      <div class="chips">
+        <button type="button" class="chip experience-action" data-experience-action="demo">${escapeHtml(demoLabel)}</button>
+        <button type="button" class="chip experience-action" data-experience-action="panel:rules">Controls</button>
+        ${config.story ? `<button type="button" class="chip experience-action" data-experience-action="panel:story">How this was made</button>` : ""}
+        <button type="button" class="chip experience-action" data-experience-action="network">Other games</button>
+      </div>
+    `;
+
+    const rulesPanel = () => `
+      ${backButton}
+      <div class="prompt">Controls</div>
+      <p class="experience-copy">${config.controls}</p>
+      <div class="chips">
+        <button type="button" class="chip experience-action" data-experience-action="demo">${escapeHtml(demoLabel)}</button>
+        <button type="button" class="chip experience-action" data-experience-action="home">Start here</button>
+      </div>
+    `;
+
+    const storyPanel = () => `
+      ${backButton}
+      <div class="prompt">How this was made</div>
+      ${(config.story || [])
+        .map((line) => `<p class="experience-copy">${line}</p>`)
+        .join("")}
+      ${
+        config.links
+          ? `<p class="experience-copy">${config.links
+              .map(
+                (link) =>
+                  `<a class="detail-link" href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`,
+              )
+              .join("<br>")}</p>`
+          : ""
+      }
+      <div class="chips">
+        <button type="button" class="chip experience-action" data-experience-action="demo">${escapeHtml(demoLabel)}</button>
+        <button type="button" class="chip experience-action" data-experience-action="home">Start here</button>
+      </div>
+    `;
+
+    const panels = {
+      home: homePanel,
+      rules: rulesPanel,
+      story: storyPanel,
+    };
+
+    const render = (panel) => {
+      const build = panels[panel];
+      if (!build) {
+        return null;
+      }
+      return {
+        html: build(),
+        accessory: config.avatar || "game",
+        avatar: config.avatar || "game",
+      };
+    };
+
+    const onAction = (action) => {
+      if (action === "home") {
+        ctx.navigate(homeView, { reset: true });
+        return;
+      }
+      if (action === "demo") {
+        startDemo();
+        return;
+      }
+      if (action === "network") {
+        ctx.openNetwork();
+        return;
+      }
+      if (action === "dismiss") {
+        ctx.hideAssistant();
+        return;
+      }
+      if (action.startsWith("panel:")) {
+        const panel = action.slice(6);
+        if (panels[panel]) {
+          ctx.navigate(viewForPanel(panel));
+        }
+      }
+    };
+
+    const mount = () => {
+      ctx.blink();
+      eventHandler = onGameEvent;
+      window.addEventListener(config.eventName || `${config.id}:event`, eventHandler);
+      window.addEventListener("keydown", onInput, true);
+      window.addEventListener("pointerdown", onInput, true);
+      window.setTimeout(() => {
+        if (ctx.isDismissed()) {
+          return;
+        }
+        ctx.showGameNote(
+          config.welcome ||
+            `I'm INDEX. I can play ${config.title}. Want me to take the wheel?`,
+          demoLabel,
+          startDemo,
+          15000,
+        );
+      }, 2600);
+    };
+
+    return {
+      id: config.id,
+      defaultAvatar: config.avatar || "game",
+      homeLabel: "Play with INDEX",
+      openOnClick: true,
+      open() {
+        ctx.navigate(homeView, { reset: true });
+      },
+      render,
+      onAction,
+      mount,
+    };
+  };
+
   const EXPERIENCE_DEFINITIONS = [
     {
       id: "seekdepth-game",
@@ -414,6 +747,133 @@
         /^(www\.)?cupcake\.livive\.net$/i.test(host) &&
         (path === "/" || path === "/index.html"),
       create: createCupcakeExperience,
+    },
+    {
+      id: "lunar",
+      defaultAvatar: "ai-ml",
+      match: ({ host, path }) =>
+        /^lunar\.livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "lunar",
+        api: "lunarLander",
+        eventName: "lunarLander:event",
+        title: "LunarLander Policy Lab",
+        blurb:
+          "A browser LunarLander cabinet with nine trained pilots. Watch a policy land, or take the controls yourself.",
+        controls:
+          "Arrow keys fly the lander. Or let INDEX run the cabinet's own policy demo.",
+        demoLabel: "Watch a landing",
+        welcome:
+          "I'm INDEX. I can run one of the cabinet's trained landers for you.",
+        playingNote:
+          "INDEX is flying a policy demo — press any key or click to take over.",
+        avatar: "ai-ml",
+        startMethod: "startDemo",
+        stopMethod: "stopDemo",
+      }),
+    },
+    {
+      id: "aom",
+      defaultAvatar: "game",
+      match: ({ host, path }) =>
+        /^aom\.livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "aom",
+        api: "ageOfMycology",
+        eventName: "ageOfMycology:event",
+        title: "Age of Mycology",
+        blurb:
+          "A cavern base-builder: explore, harvest lumen, and grow a fungal civilization.",
+        controls:
+          "WASD or arrow keys move, B opens the build menu, Enter/Esc opens options. INDEX uses the game's built-in AutoGuide.",
+        demoLabel: "Start AutoGuide",
+        welcome:
+          "I'm INDEX. I can start AutoGuide and let the colony explore.",
+        playingNote:
+          "INDEX is following AutoGuide — press any key or click to take over.",
+        avatar: "game",
+        startMethod: "startDemo",
+        stopMethod: "stopDemo",
+      }),
+    },
+    {
+      id: "princess",
+      defaultAvatar: "education",
+      match: ({ host, path }) =>
+        /^pri\.livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "princess",
+        api: "princess",
+        eventName: "princess:event",
+        title: "Princess Play Time",
+        blurb:
+          "A princess play studio: dress up, decorate, play piano, and follow story episodes.",
+        controls:
+          "Click the tabs and choices. INDEX can run a short guided story tour.",
+        demoLabel: "Take a story tour",
+        welcome: "I'm INDEX. I can walk you through a short story.",
+        playingNote:
+          "INDEX is taking a story tour — click or press any key to take over.",
+        avatar: "education",
+        startMethod: "startTour",
+        stopMethod: "stopTour",
+      }),
+    },
+    {
+      id: "wwyd",
+      defaultAvatar: "education",
+      match: ({ host, path }) =>
+        /^wwyd\.livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "wwyd",
+        api: "wwyd",
+        eventName: "wwyd:event",
+        title: "What Would You Do?",
+        blurb:
+          "A cozy day-planning story. Pick a day, follow the plan, and make choices.",
+        controls:
+          "Click objects, use the day plan, and advance the ring. INDEX can walk through a short day.",
+        demoLabel: "Watch a day",
+        welcome: "I'm INDEX. I can walk through a day for you.",
+        playingNote:
+          "INDEX is walking through a day — click or press any key to take over.",
+        avatar: "education",
+        startMethod: "startTour",
+        stopMethod: "stopTour",
+      }),
+    },
+    {
+      id: "playpark",
+      defaultAvatar: "games",
+      match: ({ host, path }) =>
+        /^pp\.livive\.net$/i.test(host) &&
+        (path === "/" || path === "/index.html"),
+      create: createDemoGameExperience({
+        id: "playpark",
+        api: "playPark",
+        getControl: () =>
+          window.playPark && window.playPark.control
+            ? window.playPark.control
+            : null,
+        eventName: "playpark:event",
+        title: "Play Park",
+        blurb:
+          "A cozy social park: walk around, meet neighbours, and play minigames.",
+        controls:
+          "WASD or arrow keys move, E interacts. INDEX can greet a neighbour and start a game.",
+        demoLabel: "Meet a neighbour",
+        welcome:
+          "I'm INDEX. I can introduce you to a neighbour and start a game.",
+        playingNote:
+          "INDEX is touring the park — move or click to take over.",
+        avatar: "games",
+        startMethod: "startTour",
+        stopMethod: "stopTour",
+      }),
     },
   ];
 
@@ -5016,6 +5476,7 @@
         wink,
         hideAssistant: hide,
         isDismissed: () => dismissed,
+        haptic: requestHaptic,
         openNetwork,
         setDriving,
         controllerMove,
