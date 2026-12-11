@@ -11,7 +11,7 @@
     "livive.net",
     "www.livive.net",
     "cupcake.livive.net",
-    "gemini-chess.livive.studio",
+    "gemini-chess.livibe.studio",
     "lum.livive.net",
     "aom.livive.net",
     "lok.livive.net",
@@ -1066,7 +1066,7 @@
       id: "geminichess",
       defaultAvatar: "ai-ml",
       match: ({ host, path }) =>
-        /^gemini-chess\.livive\.studio$/i.test(host) &&
+        /^gemini-chess\.livibe\.studio$/i.test(host) &&
         (path === "/" || path === "/index.html"),
       create: createDemoGameExperience({
         id: "geminichess",
