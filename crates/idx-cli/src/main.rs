@@ -3,7 +3,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use idx_core::{Manifest, SiteStatus};
+use idx_core::{Landing, Manifest, SiteStatus};
 
 const DEFAULT_MANIFEST: &str = "sites.json";
 
@@ -134,7 +134,8 @@ fn build(mut args: Vec<String>) -> Result<(), String> {
     expect_no_arguments(&args)?;
 
     let manifest = load_manifest(&manifest_path)?;
-    let count = build_into(&manifest, Path::new(&output_dir))?;
+    let landing = load_landing(&manifest_path, &manifest)?;
+    let count = build_into_with_landing(&manifest, landing.as_ref(), Path::new(&output_dir))?;
     println!("built {count} site(s) into {output_dir}");
     Ok(())
 }
@@ -208,7 +209,16 @@ fn apply_set(
     Ok(())
 }
 
+#[cfg(test)]
 fn build_into(manifest: &Manifest, output_dir: &Path) -> Result<usize, String> {
+    build_into_with_landing(manifest, None, output_dir)
+}
+
+fn build_into_with_landing(
+    manifest: &Manifest,
+    landing: Option<&Landing>,
+    output_dir: &Path,
+) -> Result<usize, String> {
     let mut sites: Vec<_> = manifest
         .sites()
         .filter(|site| site.domain != MATURE_DOMAIN)
@@ -232,7 +242,7 @@ fn build_into(manifest: &Manifest, output_dir: &Path) -> Result<usize, String> {
         })?;
         fs::write(
             site_dir.join("index.html"),
-            idx_core::render_network_page(manifest, &site.domain),
+            idx_core::render_network_page_with_landing(manifest, landing, &site.domain),
         )
         .map_err(|error| format!("failed to write {}/index.html: {error}", site_dir.display()))?;
         let mark = manifest
@@ -260,6 +270,30 @@ fn build_into(manifest: &Manifest, output_dir: &Path) -> Result<usize, String> {
     }
 
     Ok(sites.len())
+}
+
+fn load_landing(path: &Path, manifest: &Manifest) -> Result<Option<Landing>, String> {
+    let landing_path = path.with_file_name("landing.json");
+    if !landing_path.exists() {
+        return Ok(None);
+    }
+    let text = fs::read_to_string(&landing_path).map_err(|error| {
+        format!(
+            "failed to read landing file {}: {error}",
+            landing_path.display()
+        )
+    })?;
+    let landing = Landing::from_json(&text)
+        .map_err(|error| format!("invalid landing file {}: {error}", landing_path.display()))?;
+    for property in landing.properties.keys() {
+        if manifest.property(property).is_none() {
+            return Err(format!(
+                "landing property {property:?} does not exist in {}",
+                path.display()
+            ));
+        }
+    }
+    Ok(Some(landing))
 }
 
 fn load_manifest(path: &Path) -> Result<Manifest, String> {

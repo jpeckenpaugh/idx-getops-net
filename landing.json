@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "properties": {
+    "SeekDepth": {
+      "note": "A game, a systems-research home, and a long-form theory imprint.",
+      "groups": [
+        {
+          "domain": "seek-depth.net",
+          "label": "SeekDepth — the game",
+          "kind": "game",
+          "links": [
+            {
+              "label": "Play",
+              "url": "https://seek-depth.net/",
+              "primary": true
+            },
+            {
+              "label": "Source",
+              "url": "https://github.com/jpeckenpaugh/seekdepth-game"
+            },
+            {
+              "label": "Info",
+              "url": "https://www.livive.net/p/seekdepth-game/"
+            }
+          ]
+        },
+        {
+          "domain": "seekdepth.net",
+          "label": "Systems",
+          "empty": true,
+          "note": "No public app yet."
+        },
+        {
+          "domain": "seekdepth.org",
+          "label": "Essays",
+          "links": [
+            {
+              "label": "Open essays",
+              "url": "https://seekdepth.org/"
+            }
+          ],
+          "children": [
+            {
+              "domain": "cde.seekdepth.org",
+              "label": "Compiled Domain Expertise",
+              "kind": "book",
+              "note": "A public reader for deterministic AI and compiled domain expertise.",
+              "links": [
+                {
+                  "label": "Read",
+                  "url": "https://cde.seekdepth.org/",
+                  "primary": true
+                },
+                {
+                  "label": "About",
+                  "url": "https://cde.seekdepth.org/about/"
+                },
+                {
+                  "label": "PDF",
+                  "url": "https://cde.seekdepth.org/downloads/Compiled-Domain-Expertise-v1.2a.pdf"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

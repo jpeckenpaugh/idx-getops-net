@@ -21,6 +21,12 @@ The initial manifest lives in [`sites.json`](sites.json) and is organized under
 the parent network **SeekDepth** across five properties: `GetOps`, `Livibe`,
 `Livive`, `Lodolite`, and `SeekDepth`.
 
+[`landing.json`](landing.json) is an optional presentation overlay for the
+landing-page accordion. It can group domains into apps, reserved sections, and
+nested subdomains without changing the canonical site manifest. Properties
+without a landing entry keep the flat domain list. SeekDepth is currently the
+curated pilot.
+
 ## Cloudflare Worker
 
 [`worker.js`](worker.js) is the edge router that serves the published domains
@@ -120,11 +126,14 @@ dist/<domain>/favicon.ico
 dist/<domain>/CNAME
 ```
 
-Each `index.html` is the unified SeekDepth Network landing page. It lists all
-five properties with their roles and links to every site, highlights the
-property and domain currently being viewed, and intentionally omits per-site
-diagnostics. Each property card links to its first site alphabetically, and
-INDEX provides a one-time session greeting. Each `favicon.ico` is generated
+Each `index.html` is the unified SeekDepth Network landing page. Properties are
+rendered as an accordion; the current property starts open, and a small
+progressive-enhancement script closes the others when one opens. Curated groups
+can include app links, empty reserved domains, and nested subdomains. Properties
+without a `landing.json` entry fall back to a flat domain list. The page
+highlights the property and domain currently being viewed and intentionally
+omits raw per-site diagnostics. INDEX provides a one-time session greeting. Each
+`favicon.ico` is generated
 deterministically from the property's two-letter `mark` as a silver grey rounded
 square. The mature `livive.net` site is never overwritten by the generator, so
 `build` produces 10 domains.

@@ -4,9 +4,11 @@
 //! so repeated builds from the same manifest are byte-for-byte identical.
 
 use alloc::format;
-use alloc::string::String;
+use alloc::string::{String, ToString};
+use alloc::vec;
 use alloc::vec::Vec;
 
+use crate::landing::{Landing, LandingGroup, LandingLink};
 use crate::manifest::Manifest;
 
 /// Contents of a GitHub Pages style `CNAME` file.
@@ -23,6 +25,16 @@ pub fn cname_contents(domain: &str) -> String {
 /// their roles are listed, each property links to every site it owns, and the
 /// current property and domain are marked as active.
 pub fn render_network_page(manifest: &Manifest, current_domain: &str) -> String {
+    render_network_page_with_landing(manifest, None, current_domain)
+}
+
+/// Render the unified SeekDepth Network landing page with an optional curated
+/// landing hierarchy. Uncurated properties keep the flat domain list.
+pub fn render_network_page_with_landing(
+    manifest: &Manifest,
+    landing: Option<&Landing>,
+    current_domain: &str,
+) -> String {
     let network = escape_html(&manifest.network);
     let page_title = escape_html(&format!("{current_domain} — {network} Network"));
     let description = escape_html(&format!(
@@ -42,66 +54,260 @@ pub fn render_network_page(manifest: &Manifest, current_domain: &str) -> String 
     ));
     out.push_str("<style>\n");
     out.push_str(
-        ":root{color-scheme:light dark;--muted:#6b7280;--line:#d1d5db;--accent:#2563eb;--surface:#fff}*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;line-height:1.6;background:#f9fafb;color:#111827}main{max-width:48rem;margin:0 auto;padding:4rem 1.5rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.properties{list-style:none;margin:0;padding:0;display:grid;gap:1rem}.property{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.25rem 1.5rem;cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}.property:not(.is-active):hover,.property:not(.is-active):focus-within{border-color:#9ca3af;background:#fcfdff;box-shadow:0 3px 12px rgba(15,23,42,.08)}.property h3{margin:0;font-size:1.15rem}.property-link{color:inherit;text-decoration:none}.property-link::after{content:\"\";position:absolute;inset:0;border-radius:.75rem}.role{display:inline-block;margin:.35rem 0;padding:.15rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.8rem}.links{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 0}.links a{display:inline-block;padding:.25rem .65rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:.95rem}.links a.is-current{background:var(--accent);border-color:var(--accent);color:#fff}.links a:not(.is-current):hover{border-color:var(--accent)}.property.is-active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.property.is-active:hover,.property.is-active:focus-within{box-shadow:0 0 0 1px var(--accent),0 4px 14px rgba(37,99,235,.16)}.property.is-active h3{color:var(--accent)}a{color:var(--accent)}\n",
+        r#":root{color-scheme:light dark;--muted:#6b7280;--line:#d1d5db;--accent:#2563eb;--surface:#fff}*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;background:#f9fafb;color:#111827}main{max-width:48rem;margin:0 auto;padding:4rem 1.5rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.properties{list-style:none;margin:0;padding:0;display:grid;gap:1rem}.property{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;overflow:hidden}.property:not(.is-active):hover{border-color:#9ca3af;box-shadow:0 3px 12px rgba(15,23,42,.06)}.property.is-active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.property-details{display:block}.property-summary{display:flex;align-items:center;gap:.8rem;padding:1.05rem 1.25rem;cursor:pointer;list-style:none}.property-summary::-webkit-details-marker{display:none}.property-summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.property-mark{display:inline-grid;place-items:center;width:2rem;height:2rem;flex:0 0 auto;border-radius:.55rem;background:#eef2ff;color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:.04em}.property-title-wrap{display:flex;flex-direction:column;min-width:0;flex:1}.property-name{font-size:1.15rem;font-weight:650;line-height:1.3}.property.is-active .property-name{color:var(--accent)}.property-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.18rem;color:var(--muted);font-size:.8rem}.role{display:inline-block;padding:.12rem .5rem;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.76rem}.property-count{white-space:nowrap;color:var(--muted);font-size:.78rem}.chevron{width:.55rem;height:.55rem;flex:0 0 auto;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s ease;margin-left:.2rem;margin-right:.2rem}.property-details[open] .chevron{transform:rotate(-135deg)}.property-panel{padding:0 1.25rem 1.25rem}.property-note{margin:.1rem 0 .8rem;color:#4b5563;font-size:.92rem}.domain-groups{display:grid;gap:.65rem}.domain-group{border:1px solid #e5e7eb;border-radius:.65rem;padding:.8rem .9rem;background:#fff}.domain-group.is-current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.domain-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem}.domain-label{font-weight:650}.domain-host{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.76rem;color:var(--muted)}.domain-kind,.status{display:inline-block;padding:.08rem .42rem;border-radius:999px;font-size:.68rem;font-weight:600;line-height:1.4}.domain-kind{background:#eef2ff;color:#3730a3}.status-live{background:#dcfce7;color:#166534}.status-coming-soon{background:#fef3c7;color:#92400e}.status-offline,.status-tls-error{background:#fee2e2;color:#991b1b}.status-parked{background:#f3f4f6;color:#4b5563}.domain-note{margin:.35rem 0 0;color:#6b7280;font-size:.86rem;line-height:1.45}.action-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}.action-link{display:inline-block;padding:.25rem .62rem;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:.82rem;font-weight:600;text-decoration:none}.action-link:hover,.action-link:focus-visible{border-color:var(--accent);outline:none}.action-link.primary{background:var(--accent);border-color:var(--accent);color:#fff}.domain-children{display:grid;gap:.55rem;margin:.7rem 0 0 .8rem;padding-left:.8rem;border-left:2px solid #e5e7eb}.domain-empty{margin:.3rem 0 0;color:var(--muted);font-size:.86rem}a{color:var(--accent)}"#,
     );
     out.push_str("</style>\n</head>\n<body>\n<main>\n");
     out.push_str(&format!("<h1 class=\"sr-only\">{network} Network</h1>\n"));
     out.push_str("<ul class=\"properties\">\n");
 
     for property in &manifest.properties {
-        let name = escape_html(&property.name);
-        let mut roles: Vec<&str> = Vec::new();
-        for site in &property.sites {
-            let role = site.tld_role.label();
-            if !roles.contains(&role) {
-                roles.push(role);
-            }
-        }
-
-        let first_site = property
-            .sites
-            .iter()
-            .min_by(|left, right| left.domain.cmp(&right.domain))
-            .expect("validated property has at least one site");
-        let first_url = escape_html(&first_site.final_url);
-        let is_active = property
-            .sites
-            .iter()
-            .any(|site| site.domain == current_domain);
-        let property_class = if is_active {
-            "property is-active"
-        } else {
-            "property"
-        };
-
-        out.push_str(&format!("<li class=\"{property_class}\">\n"));
-        out.push_str(&format!(
-            "<h3><a class=\"property-link\" href=\"{first_url}\">{name}</a></h3>\n"
+        out.push_str(&render_property(
+            manifest,
+            landing,
+            property,
+            current_domain,
         ));
-        out.push_str(&format!(
-            "<p class=\"role\">{}</p>\n",
-            escape_html(&roles.join(" · "))
-        ));
-
-        out.push_str("<p class=\"links\">\n");
-        for site in &property.sites {
-            let url = escape_html(&site.final_url);
-            let label = escape_html(&site.domain);
-            if site.domain == current_domain {
-                out.push_str(&format!(
-                    "<a class=\"site is-current\" href=\"{url}\" aria-current=\"page\">{label}</a>\n"
-                ));
-            } else {
-                out.push_str(&format!("<a class=\"site\" href=\"{url}\">{label}</a>\n"));
-            }
-        }
-        out.push_str("</p>\n");
-        out.push_str("</li>\n");
     }
 
     out.push_str("</ul>\n</main>\n");
     out.push_str(&render_avatar_placeholder(current_domain));
+    out.push_str("<script>\n");
+    out.push_str(
+        "document.querySelectorAll('details.property-details').forEach(function (item) {\n",
+    );
+    out.push_str("  item.addEventListener('toggle', function () {\n");
+    out.push_str("    if (!item.open) return;\n");
+    out.push_str(
+        "    document.querySelectorAll('details.property-details').forEach(function (other) {\n",
+    );
+    out.push_str("      if (other !== item) other.open = false;\n");
+    out.push_str("    });\n");
+    out.push_str("  });\n");
+    out.push_str("});\n");
+    out.push_str("</script>\n");
     out.push_str("</body>\n</html>\n");
+    out
+}
+
+fn render_property(
+    manifest: &Manifest,
+    landing: Option<&Landing>,
+    property: &crate::model::Property,
+    current_domain: &str,
+) -> String {
+    let name = escape_html(&property.name);
+    let mark = escape_html(&property.mark);
+    let mut roles: Vec<&str> = Vec::new();
+    for site in &property.sites {
+        let role = site.tld_role.label();
+        if !roles.contains(&role) {
+            roles.push(role);
+        }
+    }
+    let is_active = property
+        .sites
+        .iter()
+        .any(|site| site.domain == current_domain);
+    let property_class = if is_active {
+        "property is-active"
+    } else {
+        "property"
+    };
+    let curated = landing.and_then(|value| value.property(&property.name));
+
+    let mut out = String::new();
+    out.push_str(&format!("<li class=\"{property_class}\">\n"));
+    out.push_str("<details class=\"property-details\"");
+    if is_active {
+        out.push_str(" open");
+    }
+    out.push_str(">\n");
+    out.push_str("<summary class=\"property-summary\">\n");
+    out.push_str(&format!("<span class=\"property-mark\">{mark}</span>\n"));
+    out.push_str("<span class=\"property-title-wrap\">\n");
+    out.push_str(&format!("<span class=\"property-name\">{name}</span>\n"));
+    out.push_str("<span class=\"property-meta\">\n");
+    out.push_str(&format!(
+        "<span class=\"role\">{}</span>\n",
+        escape_html(&roles.join(" · "))
+    ));
+    out.push_str(&format!(
+        "<span class=\"property-count\">{} domain{}</span>\n",
+        property.sites.len(),
+        if property.sites.len() == 1 { "" } else { "s" }
+    ));
+    out.push_str("</span>\n</span>\n");
+    out.push_str("<span class=\"chevron\" aria-hidden=\"true\"></span>\n");
+    out.push_str("</summary>\n");
+    out.push_str("<div class=\"property-panel\">\n");
+
+    if let Some(curated) = curated {
+        if !curated.note.is_empty() {
+            out.push_str(&format!(
+                "<p class=\"property-note\">{}</p>\n",
+                escape_html(&curated.note)
+            ));
+        }
+        out.push_str("<div class=\"domain-groups\">\n");
+        for group in &curated.groups {
+            out.push_str(&render_group(manifest, group, current_domain));
+        }
+        out.push_str("</div>\n");
+    } else {
+        out.push_str("<div class=\"domain-groups\">\n");
+        for site in &property.sites {
+            out.push_str(&render_flat_site(manifest, site, current_domain));
+        }
+        out.push_str("</div>\n");
+    }
+
+    out.push_str("</div>\n</details>\n</li>\n");
+    out
+}
+
+fn render_flat_site(
+    manifest: &Manifest,
+    site: &crate::model::Site,
+    current_domain: &str,
+) -> String {
+    let group = LandingGroup {
+        domain: site.domain.clone(),
+        label: String::new(),
+        kind: String::new(),
+        note: String::new(),
+        empty: false,
+        links: Vec::new(),
+        children: Vec::new(),
+    };
+    render_group(manifest, &group, current_domain)
+}
+
+fn render_group(manifest: &Manifest, group: &LandingGroup, current_domain: &str) -> String {
+    let site = if group.domain.is_empty() {
+        None
+    } else {
+        manifest.site(&group.domain)
+    };
+    let label = if !group.label.is_empty() {
+        group.label.as_str()
+    } else if let Some(site) = site {
+        if site.domain.is_empty() {
+            "Domain"
+        } else {
+            site.domain.as_str()
+        }
+    } else if !group.domain.is_empty() {
+        group.domain.as_str()
+    } else {
+        "Group"
+    };
+    let note = if !group.note.is_empty() {
+        group.note.as_str()
+    } else if let Some(site) = site {
+        if site.status.as_str() == "tls-error" {
+            "This domain is currently unreachable."
+        } else {
+            site.summary.as_str()
+        }
+    } else {
+        ""
+    };
+    let is_current = !group.domain.is_empty() && group.domain == current_domain;
+    let mut out = String::new();
+    out.push_str("<div class=\"domain-group");
+    if is_current {
+        out.push_str(" is-current");
+    }
+    out.push_str("\">\n");
+    out.push_str("<div class=\"domain-head\">\n");
+    out.push_str(&format!(
+        "<span class=\"domain-label\">{}</span>\n",
+        escape_html(label)
+    ));
+    if !group.domain.is_empty() {
+        out.push_str(&format!(
+            "<span class=\"domain-host\">{}</span>\n",
+            escape_html(&group.domain)
+        ));
+    }
+    if !group.empty {
+        if let Some(site) = site {
+            out.push_str(&format!(
+                "<span class=\"status status-{}\">{}</span>\n",
+                escape_html(site.status.as_str()),
+                escape_html(site.status.as_str())
+            ));
+        } else if !group.kind.is_empty() {
+            out.push_str(&format!(
+                "<span class=\"domain-kind\">{}</span>\n",
+                escape_html(&group.kind)
+            ));
+        }
+    }
+    out.push_str("</div>\n");
+    if group.empty {
+        let empty_note = if note.is_empty() {
+            "No public app yet."
+        } else {
+            note
+        };
+        out.push_str(&format!(
+            "<p class=\"domain-empty\">{}</p>\n",
+            escape_html(empty_note)
+        ));
+    } else {
+        if !note.is_empty() {
+            out.push_str(&format!(
+                "<p class=\"domain-note\">{}</p>\n",
+                escape_html(note)
+            ));
+        }
+        let links = if !group.links.is_empty() {
+            group.links.clone()
+        } else if let Some(site) = site {
+            vec![LandingLink {
+                label: "Open".to_string(),
+                url: site.final_url.clone(),
+                primary: true,
+            }]
+        } else {
+            Vec::new()
+        };
+        if !links.is_empty() {
+            out.push_str("<div class=\"action-links\">\n");
+            for link in &links {
+                let external = link.url.starts_with("https://");
+                let link_current = is_current
+                    && !group.domain.is_empty()
+                    && link.url.starts_with(&format!("https://{}/", group.domain));
+                out.push_str(&format!(
+                    "<a class=\"action-link{}\" href=\"{}\"{}{}>{}</a>\n",
+                    if link.primary { " primary" } else { "" },
+                    escape_html(&link.url),
+                    if link_current {
+                        " aria-current=\"page\""
+                    } else {
+                        ""
+                    },
+                    if external {
+                        " target=\"_blank\" rel=\"noopener noreferrer\""
+                    } else {
+                        ""
+                    },
+                    escape_html(&link.label)
+                ));
+            }
+            out.push_str("</div>\n");
+        }
+    }
+    if !group.children.is_empty() {
+        out.push_str("<div class=\"domain-children\">\n");
+        for child in &group.children {
+            out.push_str(&render_group(manifest, child, current_domain));
+        }
+        out.push_str("</div>\n");
+    }
+    out.push_str("</div>\n");
     out
 }
 
@@ -146,6 +352,7 @@ mod tests {
     use super::*;
 
     const SEED: &str = include_str!("../../../sites.json");
+    const LANDING: &str = include_str!("../../../landing.json");
 
     #[test]
     fn cname_is_exact() {
@@ -172,23 +379,17 @@ mod tests {
 
         assert_eq!(first.matches("class=\"property is-active\"").count(), 1);
         assert_eq!(first.matches("aria-current=\"page\"").count(), 1);
-        assert_eq!(first.matches("class=\"site is-current\"").count(), 1);
         assert!(first.contains(
-            "<a class=\"site is-current\" href=\"https://getops.net/\" aria-current=\"page\">getops.net</a>"
+            "<li class=\"property is-active\">\n<details class=\"property-details\" open>"
         ));
+        assert!(first.contains("<span class=\"property-name\">GetOps</span>"));
         assert!(first.contains(
-            "<li class=\"property is-active\">\n<h3><a class=\"property-link\" href=\"https://getops.net/\">GetOps</a></h3>"
+            "<a class=\"action-link primary\" href=\"https://getops.net/\" aria-current=\"page\" target=\"_blank\" rel=\"noopener noreferrer\">Open</a>"
         ));
 
-        for (property, url) in [
-            ("GetOps", "https://getops.net/"),
-            ("Livibe", "https://livibe.org/"),
-            ("Livive", "https://www.livive.net/"),
-            ("Lodolite", "https://lodolite.net/"),
-            ("SeekDepth", "https://seek-depth.net/"),
-        ] {
-            let link = format!("<h3><a class=\"property-link\" href=\"{url}\">{property}</a></h3>");
-            assert!(first.contains(&link), "missing property link {link}");
+        for property in ["GetOps", "Livibe", "Livive", "Lodolite", "SeekDepth"] {
+            let label = format!("<span class=\"property-name\">{property}</span>");
+            assert!(first.contains(&label), "missing property {label}");
         }
 
         for property in ["SeekDepth", "Livive", "Lodolite", "Livibe", "GetOps"] {
@@ -207,7 +408,7 @@ mod tests {
             "https://lodolite.net/",
             "https://lodolite.studio/",
             "https://seek-depth.net/",
-            "https://seekdepth.net/",
+            "seekdepth.net",
             "https://seekdepth.org/",
         ] {
             assert!(first.contains(url), "missing site link {url}");
@@ -234,13 +435,14 @@ mod tests {
         let page = render_network_page(&manifest, "livibe.org");
 
         assert!(page.contains(
-            "<li class=\"property is-active\">\n<h3><a class=\"property-link\" href=\"https://livibe.org/\">Livibe</a></h3>"
+            "<li class=\"property is-active\">\n<details class=\"property-details\" open>"
         ));
+        assert!(page.contains("<span class=\"property-name\">Livibe</span>"));
         assert!(page.contains(
-            "<a class=\"site is-current\" href=\"https://livibe.org/\" aria-current=\"page\">livibe.org</a>"
+            "<a class=\"action-link primary\" href=\"https://livibe.org/\" aria-current=\"page\" target=\"_blank\" rel=\"noopener noreferrer\">Open</a>"
         ));
-        assert!(page
-            .contains("<a class=\"site\" href=\"https://www.livibe.studio/\">livibe.studio</a>"));
+        assert!(page.contains("href=\"https://www.livibe.studio/\""));
+        assert!(page.contains("<span class=\"domain-host\">livibe.studio</span>"));
         assert_eq!(page.matches("class=\"property is-active\"").count(), 1);
         assert_eq!(page.matches("aria-current=\"page\"").count(), 1);
     }
@@ -281,5 +483,23 @@ mod tests {
         assert!(page.contains("bad&lt;&amp;&gt;.net"));
         assert!(!page.contains("bad<&>.net"));
         assert!(!page.contains("aria-current=\"page\""));
+    }
+    #[test]
+    fn network_page_uses_curated_landing_groups() {
+        let manifest = Manifest::from_json(SEED).unwrap();
+        let landing = Landing::from_json(LANDING).unwrap();
+        let page = render_network_page_with_landing(&manifest, Some(&landing), "seek-depth.net");
+
+        assert!(page.contains("<span class=\"property-name\">SeekDepth</span>"));
+        assert!(page.contains("SeekDepth — the game"));
+        assert!(page.contains("No public app yet."));
+        assert!(page.contains("cde.seekdepth.org"));
+        assert!(page.contains("Compiled Domain Expertise"));
+        assert!(page.contains("href=\"https://github.com/jpeckenpaugh/seekdepth-game\""));
+        assert!(page.contains("aria-current=\"page\""));
+
+        let flat = render_network_page_with_landing(&manifest, Some(&landing), "getops.net");
+        assert!(flat.contains("<span class=\"property-name\">GetOps</span>"));
+        assert!(flat.contains("This domain is currently unreachable."));
     }
 }
