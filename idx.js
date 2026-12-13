@@ -33,10 +33,65 @@
     "sm3.seekdepth.net",
     "seekdepth.org",
   ]);
-  const SEEK_PARAMS = new URLSearchParams(window.location.search);
-  const IS_LODOLITE_EMBED =
-    window.self !== window.top &&
-    SEEK_PARAMS.get("index_embed") === "lodolite";
+  const PAGE_PARAMS = new URLSearchParams(window.location.search);
+  const IS_INDEX_EMBED =
+    window.self !== window.top && Boolean(PAGE_PARAMS.get("index_embed"));
+  const EMBED_AUTOSTART =
+    IS_INDEX_EMBED && PAGE_PARAMS.get("autostart") === "1";
+  const EMBED_PROJECTS = {
+    "seekdepth-game": {
+      title: "SeekDepth",
+      url: "https://seek-depth.net/",
+    },
+    "cupcake-livive-net": {
+      title: "2048 Cupcakes",
+      url: "https://cupcake.livive.net/",
+    },
+    "gemini-chess": {
+      title: "Gemini Chess",
+      url: "https://gemini-chess.livibe.studio/",
+    },
+    "rl-livive-net": {
+      title: "LunarLander Policy Lab",
+      url: "https://lunar.livive.net/",
+    },
+    aom: {
+      title: "Age of Mycology",
+      url: "https://aom.livive.net/",
+    },
+    "pri-livive-net": {
+      title: "Princess Play Time",
+      url: "https://pri.livive.net/",
+    },
+    "wwyd-livive-net": {
+      title: "What Would You Do?",
+      url: "https://wwyd.livive.net/",
+    },
+    "pp-livive-net": {
+      title: "Play Park",
+      url: "https://pp.livive.net/",
+    },
+    "vt-livive-net": {
+      title: "Vacuum Town",
+      url: "https://vt.livive.net/",
+    },
+    "rj-livive-net": {
+      title: "Rooftop Rush",
+      url: "https://rj.livive.net/",
+    },
+    "game-pending": {
+      title: "Game Pending",
+      url: "https://gp.livive.net/",
+    },
+    lumentera: {
+      title: "Lumentera",
+      url: "https://lum.livive.net/",
+    },
+    "gm-livive-net": {
+      title: "Gem Miner",
+      url: "https://gm.livive.net/",
+    },
+  };
   const GAME_HAPTICS = {
     turnWin: [18, 30, 18],
     gameWin: [30, 40, 30, 40, 70],
@@ -450,6 +505,7 @@
     const stopMethod = config.stopMethod || "stopDemo";
     const demoLabel = config.demoLabel || "Take the wheel";
     const welcomeDelay = config.welcomeDelay || 2600;
+    const embedded = IS_INDEX_EMBED;
 
     const stopDemo = (message = "") => {
       if (!driving && !message) {
@@ -605,16 +661,31 @@
 
     const backButton = `<button type="button" class="back" data-action="back">← Back</button>`;
 
-    const homePanel = () => `
+    const guestPanel = () => `
       <div class="prompt">${escapeHtml(config.title)}</div>
-      <p class="experience-copy">${config.blurb}</p>
+      <p class="experience-copy">I'm INDEX. Want a quick demo? I can take the wheel for ${escapeHtml(config.title)}, or explain how it works first.</p>
       <div class="chips">
         <button type="button" class="chip experience-action" data-experience-action="demo">${escapeHtml(demoLabel)}</button>
-        <button type="button" class="chip experience-action" data-experience-action="panel:rules">Controls</button>
-        ${config.story ? `<button type="button" class="chip experience-action" data-experience-action="panel:story">How this was made</button>` : ""}
-        <button type="button" class="chip experience-action" data-experience-action="network">Other games</button>
+        <button type="button" class="chip experience-action" data-experience-action="panel:rules">Explain the game</button>
+        <button type="button" class="chip experience-action" data-experience-action="dismiss">Not now</button>
       </div>
     `;
+
+    const homePanel = () => {
+      if (embedded) {
+        return guestPanel();
+      }
+      return `
+        <div class="prompt">${escapeHtml(config.title)}</div>
+        <p class="experience-copy">${config.blurb}</p>
+        <div class="chips">
+          <button type="button" class="chip experience-action" data-experience-action="demo">${escapeHtml(demoLabel)}</button>
+          <button type="button" class="chip experience-action" data-experience-action="panel:rules">Controls</button>
+          ${config.story ? `<button type="button" class="chip experience-action" data-experience-action="panel:story">How this was made</button>` : ""}
+          <button type="button" class="chip experience-action" data-experience-action="network">Other games</button>
+        </div>
+      `;
+    };
 
     const rulesPanel = () => `
       ${backButton}
@@ -676,7 +747,9 @@
         return;
       }
       if (action === "network") {
-        ctx.openNetwork();
+        if (!embedded) {
+          ctx.openNetwork();
+        }
         return;
       }
       if (action === "dismiss") {
@@ -697,6 +770,19 @@
       window.addEventListener(config.eventName || `${config.id}:event`, eventHandler);
       window.addEventListener("keydown", onInput, true);
       window.addEventListener("pointerdown", onInput, true);
+      if (embedded) {
+        window.setTimeout(
+          () => {
+            if (ctx.isDismissed()) {
+              return;
+            }
+            ctx.hideGameNote();
+            ctx.navigate(homeView, { reset: true });
+          },
+          EMBED_AUTOSTART ? 450 : 1200,
+        );
+        return;
+      }
       window.setTimeout(() => {
         if (ctx.isDismissed()) {
           return;
@@ -734,7 +820,7 @@
     },
     {
       id: "seekdepth-game",
-      eyesOnly: !IS_LODOLITE_EMBED,
+      eyesOnly: !IS_INDEX_EMBED,
       defaultAvatar: "game",
       match: ({ host }) => /(^|\.)seek-depth\.net$/i.test(host),
       create: createSeekDepthExperience,
@@ -1130,78 +1216,6 @@
 
     let stage = "greeting";
 
-    function openSeekDepthFrame() {
-      if (document.getElementById("ldlt-frame-overlay")) {
-        return;
-      }
-      const overlay = document.createElement("div");
-      overlay.id = "ldlt-frame-overlay";
-      overlay.setAttribute("role", "dialog");
-      overlay.setAttribute("aria-label", "SeekDepth 3D Minesweeper");
-      overlay.innerHTML = `
-        <style>
-          #ldlt-frame-overlay {
-            position: fixed;
-            top: 10px;
-            left: 10px;
-            right: 10px;
-            bottom: 120px;
-            z-index: 9000;
-            border-radius: 14px;
-            overflow: hidden;
-            background: #0d1117;
-            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12);
-          }
-          #ldlt-frame-close {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            z-index: 2;
-            width: 32px;
-            height: 32px;
-            border: none;
-            border-radius: 999px;
-            background: rgba(15, 23, 42, 0.78);
-            color: #f8fafc;
-            font: 600 18px/1 system-ui, sans-serif;
-            cursor: pointer;
-            display: grid;
-            place-items: center;
-          }
-          #ldlt-frame-overlay iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            display: block;
-          }
-        </style>
-        <button type="button" id="ldlt-frame-close" aria-label="Close game">×</button>
-        <iframe
-          src="https://seek-depth.net/?index_embed=lodolite&autostart=1"
-          title="SeekDepth 3D Minesweeper"
-          allow="autoplay; fullscreen"
-        ></iframe>
-      `;
-      const close = () => {
-        overlay.remove();
-        document.removeEventListener("keydown", onKeyDown);
-        const mascot = document
-          .getElementById("idx-agent")
-          ?.shadowRoot?.querySelector(".mascot");
-        if (mascot instanceof HTMLElement) {
-          mascot.click();
-        }
-      };
-      const onKeyDown = (event) => {
-        if (event.key === "Escape") {
-          close();
-        }
-      };
-      overlay.querySelector("#ldlt-frame-close").addEventListener("click", close);
-      document.addEventListener("keydown", onKeyDown);
-      document.body.appendChild(overlay);
-    }
-
     const render = (panel) => {
       if (panel !== "home") {
         return null;
@@ -1238,8 +1252,7 @@
         return true;
       }
       if (action === "play-seekdepth") {
-        ctx.hideAssistant();
-        openSeekDepthFrame();
+        ctx.openGameFrame(EMBED_PROJECTS["seekdepth-game"]);
         return true;
       }
       if (action === "topics") {
@@ -1271,8 +1284,8 @@
   }
 
   function createSeekDepthExperience(ctx) {
-    const embedded = IS_LODOLITE_EMBED;
-    const autostart = embedded && SEEK_PARAMS.get("autostart") === "1";
+    const embedded = IS_INDEX_EMBED;
+    const autostart = EMBED_AUTOSTART;
     let embedAutostartTimer = 0;
     let idlePromptTimer = 0;
     let activeTurnData = null;
@@ -2252,6 +2265,7 @@
     let driving = false;
     let driveToken = 0;
     let coachDirection = null;
+    const embedded = IS_INDEX_EMBED;
 
     const homeView = {
       type: "experience",
@@ -2508,18 +2522,33 @@
 
     const backButton = `<button type="button" class="back" data-action="back">← Back</button>`;
 
-    const homePanel = () => `
+    const guestPanel = () => `
       <div class="prompt">2048 Cupcakes</div>
-      <p class="experience-copy">I can take the wheel, coach you through a move, explain the strategy, or tell you how this one was made.</p>
+      <p class="experience-copy">I'm INDEX. I can take the wheel and play a round, or explain how the game works first.</p>
       <div class="chips">
         <button type="button" class="chip experience-action" data-experience-action="drive">Take the wheel</button>
-        <button type="button" class="chip experience-action" data-experience-action="coach">Coach me</button>
-        <button type="button" class="chip experience-action" data-experience-action="panel:rules">Rules</button>
-        <button type="button" class="chip experience-action" data-experience-action="panel:strategy">Strategy</button>
-        <button type="button" class="chip experience-action" data-experience-action="panel:story">How this was made</button>
-        <button type="button" class="chip experience-action" data-experience-action="network">Other games</button>
+        <button type="button" class="chip experience-action" data-experience-action="panel:rules">Explain the game</button>
+        <button type="button" class="chip experience-action" data-experience-action="dismiss">Not now</button>
       </div>
     `;
+
+    const homePanel = () => {
+      if (embedded) {
+        return guestPanel();
+      }
+      return `
+        <div class="prompt">2048 Cupcakes</div>
+        <p class="experience-copy">I can take the wheel, coach you through a move, explain the strategy, or tell you how this one was made.</p>
+        <div class="chips">
+          <button type="button" class="chip experience-action" data-experience-action="drive">Take the wheel</button>
+          <button type="button" class="chip experience-action" data-experience-action="coach">Coach me</button>
+          <button type="button" class="chip experience-action" data-experience-action="panel:rules">Rules</button>
+          <button type="button" class="chip experience-action" data-experience-action="panel:strategy">Strategy</button>
+          <button type="button" class="chip experience-action" data-experience-action="panel:story">How this was made</button>
+          <button type="button" class="chip experience-action" data-experience-action="network">Other games</button>
+        </div>
+      `;
+    };
 
     const rulesPanel = () => `
       ${backButton}
@@ -2615,7 +2644,9 @@
         return;
       }
       if (action === "network") {
-        ctx.openNetwork();
+        if (!embedded) {
+          ctx.openNetwork();
+        }
         return;
       }
       if (action === "dismiss") {
@@ -2668,6 +2699,19 @@
       ctx.blink();
       window.addEventListener("keydown", userTookOver, true);
       document.addEventListener("click", userTookOver, true);
+      if (embedded) {
+        window.setTimeout(
+          () => {
+            if (ctx.isDismissed()) {
+              return;
+            }
+            ctx.hideGameNote();
+            ctx.navigate(homeView, { reset: true });
+          },
+          EMBED_AUTOSTART ? 450 : 1200,
+        );
+        return;
+      }
       window.setTimeout(() => {
         if (ctx.isDismissed()) {
           return;
@@ -3279,10 +3323,14 @@
       .map(techTagHtml)
       .filter(Boolean)
       .join("");
+    const embed = EMBED_PROJECTS[project.id];
     const linkHtml = [
-      links.live
-        ? `<a class="detail-link primary" href="${escapeHtml(links.live)}" target="_blank" rel="noopener noreferrer">Open live demo</a>`
-        : "",
+      embed
+        ? `<button type="button" class="detail-link primary" data-embed-project="${escapeHtml(project.id)}">Open live demo</button>
+          <a class="detail-link" href="${escapeHtml(embed.url)}" target="_blank" rel="noopener noreferrer">Open in a new tab</a>`
+        : links.live
+          ? `<a class="detail-link primary" href="${escapeHtml(links.live)}" target="_blank" rel="noopener noreferrer">Open live demo</a>`
+          : "",
       links.github
         ? `<a class="detail-link" href="${escapeHtml(links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>`
         : "",
@@ -3953,6 +4001,12 @@
         .detail-link:focus-visible {
           border-color: #2563eb;
           outline: none;
+        }
+        button.detail-link {
+          font-family: inherit;
+          font-size: .88rem;
+          font-weight: 600;
+          cursor: pointer;
         }
         .detail-link.primary {
           background: #2563eb;
@@ -6047,6 +6101,9 @@
     };
 
     const openNetwork = () => {
+      if (IS_INDEX_EMBED) {
+        return;
+      }
       hideTip();
       ensureCatalog().then((catalog) => {
         if (!catalog || dismissed) {
@@ -6054,6 +6111,102 @@
         }
         navigate({ type: "topics", key: "topics" });
       });
+    };
+
+    const openGameFrame = ({ url, title }) => {
+      if (!url || document.getElementById("idx-game-frame-overlay")) {
+        return;
+      }
+      const frameUrl = new URL(url, window.location.href);
+      frameUrl.searchParams.set("index_embed", "network");
+      frameUrl.searchParams.set("index_from", window.location.hostname);
+      frameUrl.searchParams.set("autostart", "1");
+      const label = title || "Game";
+      const overlay = document.createElement("div");
+      overlay.id = "idx-game-frame-overlay";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-label", label);
+      overlay.innerHTML = `
+        <style>
+          #idx-game-frame-overlay {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 120px;
+            z-index: 9000;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0d1117;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12);
+          }
+          #idx-game-frame-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 2;
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #f8fafc;
+            font: 600 18px/1 system-ui, sans-serif;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+          }
+          #idx-game-frame-overlay iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+          }
+          #idx-game-frame-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #cbd5e1;
+            font: 500 14px/1.4 system-ui, sans-serif;
+            pointer-events: none;
+          }
+        </style>
+        <button type="button" id="idx-game-frame-close" aria-label="Close game">×</button>
+        <div id="idx-game-frame-loading">Loading ${escapeHtml(label)}…</div>
+        <iframe
+          src="${escapeHtml(frameUrl.toString())}"
+          title="${escapeHtml(label)}"
+          allow="autoplay; fullscreen; gamepad"
+        ></iframe>
+      `;
+      const close = () => {
+        overlay.remove();
+        document.removeEventListener("keydown", onKeyDown);
+        if (bubble.hidden || !bubble.classList.contains("is-visible")) {
+          mascot.click();
+        }
+      };
+      const onKeyDown = (event) => {
+        if (event.key === "Escape") {
+          close();
+        }
+      };
+      const frame = overlay.querySelector("iframe");
+      if (frame) {
+        frame.addEventListener("load", () => {
+          const loading = overlay.querySelector("#idx-game-frame-loading");
+          if (loading) {
+            loading.remove();
+          }
+        });
+      }
+      overlay
+        .querySelector("#idx-game-frame-close")
+        .addEventListener("click", close);
+      document.addEventListener("keydown", onKeyDown);
+      hide();
+      document.body.appendChild(overlay);
     };
 
     if (experienceDefinition) {
@@ -6067,6 +6220,7 @@
         isDismissed: () => dismissed,
         haptic: requestHaptic,
         openNetwork,
+        openGameFrame,
         setDriving,
         controllerMove,
         controllerPress,
@@ -6248,6 +6402,13 @@
       }
       if (button.dataset.action === "back") {
         back();
+        return;
+      }
+      if (button.dataset.embedProject) {
+        const embed = EMBED_PROJECTS[button.dataset.embedProject];
+        if (embed) {
+          openGameFrame(embed);
+        }
         return;
       }
       if (!catalogData) {

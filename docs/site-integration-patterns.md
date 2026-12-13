@@ -231,21 +231,35 @@ Before building an INDEX module, answer:
 ## Nested INDEX (embedded guest)
 
 Some experiences open another network site in an iframe and keep the primary
-INDEX visible below it. The embed protocol belongs to `idx.js` on **both**
-sides; the embedded site only loads the normal script.
+INDEX visible below it. This is a network-wide capability, not a Lodolite-only
+path. The embed protocol belongs to central `idx.js` on **both** sides; the
+embedded site only loads the normal script.
 
-- The host experience owns the overlay. On lodolite.studio / lodolite.net,
-  **Yes** opens SeekDepth in a fixed overlay inset above the primary mascot so
-  the primary INDEX stays exposed, and closing the overlay restores the host
-  panel.
+- Central `ctx.openGameFrame({ url, title })` owns the overlay. It creates one
+  fixed iframe inset above the primary mascot, owns the close button and Escape
+  handling, and keeps the primary INDEX exposed at the bottom of the viewport.
+  Closing restores the bubble that was open before launch, and a second launch
+  does not stack frames.
 - The host passes an explicit contract in the iframe URL:
-  `?index_embed=lodolite&autostart=1`.
-- The sub-INDEX reads that contract inside `createSeekDepthExperience`. When
-  `index_embed` matches and the page is actually framed, it:
-  - shows a guest wake-up panel instead of the network topic catalog,
-  - offers **Start a round**, **Explain the rules**, and **Not now**,
-  - never calls `openNetwork()` and never renders "which topic" navigation,
-  - uses the normal rules and autoplay beats once the round starts.
+
+  ```text
+  ?index_embed=network
+  &index_from=<hostname>
+  &autostart=1
+  ```
+
+  `index_embed=network` is canonical; legacy `index_embed=lodolite` is still
+  accepted. `index_from` records which host launched the frame. `autostart=1`
+  opens the guest panel promptly but does not start a demo without the visitor's
+  confirmation.
+- Embedded detection requires a real iframe: `window.self !== window.top`.
+  `?index_embed=...` on a direct visit is ignored.
+- When embedded, the sub-INDEX shows a compact guest panel instead of the network
+  topic catalog, offering **Start**, **Rules** / controls, and **Not now**. It
+  hides all network navigation and never calls `openNetwork()`, so an embedded
+  experience cannot nest another network site. Starting the demo uses the game's
+  existing control API and leaves takeover, haptics, and game-over behavior
+  intact.
 
 Do not implement the contract with page-side `MutationObserver`s, bubble
 `innerHTML` rewrites, synthetic mascot clicks, or query-string handlers in the

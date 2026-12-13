@@ -40,6 +40,29 @@ Central implementation:
 | 11 | Vacuum Town | Deployed | https://vt.livive.net/ | `1aad896` | Simple movement/eating bot |
 | 12 | What Would You Do? | Deployed | https://wwyd.livive.net/ | `0e06ffb` | Guided day-plan tour |
 
+## Embeddable games (network embeds)
+
+The network embed registry is being implemented in central `idx.js`; these
+games are planned to support **Open live demo** from a project detail bubble.
+This list is the intended coverage, not a verified status.
+
+- SeekDepth
+- 2048 Cupcakes
+- Gemini Chess
+- LunarLander
+- Age of Mycology
+- Princess Play Time
+- What Would You Do?
+- Play Park
+- Vacuum Town
+- Rooftop Rush
+- Game Pending
+- Lumentera
+- Gem Miner
+
+Lokarta modern and Lokarta classic are deferred until their canonical hosts are
+settled. See `docs/network-game-embeds.md` for the registry and contract.
+
 ## Game-side API shape
 
 Most games expose:
