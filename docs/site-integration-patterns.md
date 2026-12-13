@@ -228,6 +228,29 @@ Before building an INDEX module, answer:
 - **Livive**: when the site is already an index, INDEX must navigate it, not
   replace it.
 
+## Nested INDEX (embedded guest)
+
+Some experiences open another network site in an iframe and keep the primary
+INDEX visible below it. The embed protocol belongs to `idx.js` on **both**
+sides; the embedded site only loads the normal script.
+
+- The host experience owns the overlay. On lodolite.studio / lodolite.net,
+  **Yes** opens SeekDepth in a fixed overlay inset above the primary mascot so
+  the primary INDEX stays exposed, and closing the overlay restores the host
+  panel.
+- The host passes an explicit contract in the iframe URL:
+  `?index_embed=lodolite&autostart=1`.
+- The sub-INDEX reads that contract inside `createSeekDepthExperience`. When
+  `index_embed` matches and the page is actually framed, it:
+  - shows a guest wake-up panel instead of the network topic catalog,
+  - offers **Start a round**, **Explain the rules**, and **Not now**,
+  - never calls `openNetwork()` and never renders "which topic" navigation,
+  - uses the normal rules and autoplay beats once the round starts.
+
+Do not implement the contract with page-side `MutationObserver`s, bubble
+`innerHTML` rewrites, synthetic mascot clicks, or query-string handlers in the
+destination repo. A site may skin the avatar; it must not script INDEX state.
+
 ## The one-line rule
 
 **The more the site already is an index, the less INDEX should render and the

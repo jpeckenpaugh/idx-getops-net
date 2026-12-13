@@ -33,6 +33,10 @@
     "sm3.seekdepth.net",
     "seekdepth.org",
   ]);
+  const SEEK_PARAMS = new URLSearchParams(window.location.search);
+  const IS_LODOLITE_EMBED =
+    window.self !== window.top &&
+    SEEK_PARAMS.get("index_embed") === "lodolite";
   const GAME_HAPTICS = {
     turnWin: [18, 30, 18],
     gameWin: [30, 40, 30, 40, 70],
@@ -725,12 +729,12 @@
     {
       id: "lodolite-studio",
       defaultAvatar: "web-apps",
-      match: ({ host }) => /^(www\.)?lodolite\.studio$/i.test(host),
+      match: ({ host }) => /^(www\.)?lodolite\.(studio|net)$/i.test(host),
       create: createLodoliteStudioExperience,
     },
     {
       id: "seekdepth-game",
-      eyesOnly: true,
+      eyesOnly: !IS_LODOLITE_EMBED,
       defaultAvatar: "game",
       match: ({ host }) => /(^|\.)seek-depth\.net$/i.test(host),
       create: createSeekDepthExperience,
@@ -1115,12 +1119,14 @@
       type: "experience",
       key: "lodolite:home",
       experienceId: "lodolite-studio",
+      panel: "home",
     };
 
     function openSeekDepthFrame() {
-      let overlay = document.getElementById("ldlt-frame-overlay");
-      if (overlay) return;
-      overlay = document.createElement("div");
+      if (document.getElementById("ldlt-frame-overlay")) {
+        return;
+      }
+      const overlay = document.createElement("div");
       overlay.id = "ldlt-frame-overlay";
       overlay.setAttribute("role", "dialog");
       overlay.setAttribute("aria-label", "SeekDepth 3D Minesweeper");
@@ -1162,54 +1168,83 @@
           }
         </style>
         <button type="button" id="ldlt-frame-close" aria-label="Close game">×</button>
-        <iframe src="https://seek-depth.net/?ref=lodolite&auto_start=1" title="SeekDepth 3D Minesweeper" allow="autoplay; fullscreen"></iframe>
+        <iframe
+          src="https://seek-depth.net/?index_embed=lodolite&autostart=1"
+          title="SeekDepth 3D Minesweeper"
+          allow="autoplay; fullscreen"
+        ></iframe>
       `;
       const close = () => {
         overlay.remove();
         document.removeEventListener("keydown", onKeyDown);
+        const mascot = document
+          .getElementById("idx-agent")
+          ?.shadowRoot?.querySelector(".mascot");
+        if (mascot instanceof HTMLElement) {
+          mascot.click();
+        }
       };
-      const onKeyDown = (e) => {
-        if (e.key === "Escape") close();
+      const onKeyDown = (event) => {
+        if (event.key === "Escape") {
+          close();
+        }
       };
       overlay.querySelector("#ldlt-frame-close").addEventListener("click", close);
       document.addEventListener("keydown", onKeyDown);
       document.body.appendChild(overlay);
     }
 
-    return {
-      id: "lodolite-studio",
-      homeLabel: "Lodolite Tour",
-      homeView,
-      open() {
-        ctx.navigate(homeView, { reset: true });
-      },
-      render() {
-        return `
+    const render = (panel) => {
+      if (panel !== "home") {
+        return null;
+      }
+      return {
+        html: `
           <div class="prompt">Hi, welcome to Lodolite. I'm <strong>INDEX</strong>! Some might call me a state machine parading as a paperclip… You can call me your In-Browser Artificial Intelligence Agentic Tour Guide, if you like.</div>
           <div class="prompt" style="margin-top: 8px">So, want to play a game? How about a vibe-coded, 3-dimensional take on the classic Minesweeper PC game?</div>
           <div class="chips" style="margin-top: 10px">
-            <button type="button" class="chip chip-action" data-experience-action="play-seekdepth">Yes</button>
-            <button type="button" class="chip" data-experience-action="topics">Show me something else</button>
+            <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">Yes</button>
+            <button type="button" class="chip experience-action" data-experience-action="topics">Show me something else</button>
           </div>
-        `;
+        `,
+        accessory: "web-apps",
+        avatar: "web-apps",
+      };
+    };
+
+    const onAction = (action) => {
+      if (action === "play-seekdepth") {
+        ctx.hideAssistant();
+        openSeekDepthFrame();
+        return true;
+      }
+      if (action === "topics") {
+        ctx.openNetwork();
+        return true;
+      }
+      return false;
+    };
+
+    return {
+      id: "lodolite-studio",
+      defaultAvatar: "web-apps",
+      homeLabel: "Lodolite Tour",
+      openOnClick: true,
+      open() {
+        ctx.navigate(homeView, { reset: true });
       },
-      onAction(action) {
-        if (action === "play-seekdepth") {
-          ctx.close?.();
-          openSeekDepthFrame();
-          return true;
-        }
-        if (action === "topics") {
-          ctx.navigate({ type: "topic", topic: "" });
-          return true;
-        }
-        return false;
+      render,
+      onAction,
+      mount() {
+        ctx.blink();
       },
-      mount() {},
     };
   }
 
   function createSeekDepthExperience(ctx) {
+    const embedded = IS_LODOLITE_EMBED;
+    const autostart = embedded && SEEK_PARAMS.get("autostart") === "1";
+    let embedAutostartTimer = 0;
     let idlePromptTimer = 0;
     let activeTurnData = null;
     let autoplayActive = false;
@@ -1321,8 +1356,54 @@
       experienceId: "seekdepth-game",
       panel,
     });
+    const embedView = {
+      type: "experience",
+      key: "seekdepth:embed",
+      experienceId: "seekdepth-game",
+      panel: "home",
+    };
+
+    const clearEmbedAutostart = () => {
+      if (embedAutostartTimer) {
+        window.clearTimeout(embedAutostartTimer);
+        embedAutostartTimer = 0;
+      }
+    };
+
+    const startEmbeddedGame = () => {
+      clearEmbedAutostart();
+      ctx.hideAssistant();
+      const actions = gameActions();
+      if (actions && typeof actions.takeWheel === "function") {
+        actions.takeWheel(60);
+      } else {
+        ctx.showGameNote("The game controls are not ready yet.", "", null, 3500);
+      }
+    };
+
+    const dismissEmbedded = () => {
+      clearEmbedAutostart();
+      ctx.hideAssistant();
+    };
+
+    const embedPanel = () => `
+      <div class="prompt">Oh hi there! I'm <strong>INDEX</strong> (oh wait, you already knew that). They say a picture is worth a thousand words… Wanna watch me play a round?</div>
+      <p class="experience-copy">This is Seek-Depth: a 3D take on classic minesweeper. I can start a round, or explain the rules first.</p>
+      <div class="chips">
+        <button type="button" class="chip experience-action" data-experience-action="embed-start">Start a round</button>
+        <button type="button" class="chip experience-action" data-experience-action="embed-rules">Explain the rules</button>
+        <button type="button" class="chip experience-action" data-experience-action="embed-dismiss">Not now</button>
+      </div>
+    `;
 
     const render = (panel) => {
+      if (embedded && (panel === "home" || panel === "embed")) {
+        return {
+          html: embedPanel(),
+          accessory: null,
+          avatar: "game",
+        };
+      }
       if (panel === "rules") {
         return {
           html: `
@@ -1371,8 +1452,21 @@
 
     const onAction = (action) => {
       const actions = gameActions();
+      if (action === "embed-start") {
+        startEmbeddedGame();
+        return;
+      }
+      if (action === "embed-rules") {
+        clearEmbedAutostart();
+        ctx.navigate(panelView("rules", "rules"));
+        return;
+      }
+      if (action === "embed-dismiss") {
+        dismissEmbedded();
+        return;
+      }
       if (action === "home") {
-        ctx.navigate(homeView, { reset: true });
+        ctx.navigate(embedded ? embedView : homeView, { reset: true });
         return;
       }
       if (action === "rules") {
@@ -1404,7 +1498,9 @@
         return;
       }
       if (action === "network") {
-        ctx.openNetwork();
+        if (!embedded) {
+          ctx.openNetwork();
+        }
       }
     };
 
@@ -1521,19 +1617,14 @@
       }
     };
 
-    const summonParams = new URLSearchParams(window.location.search);
-    const isLodoliteSummon =
-      summonParams.get("ref") === "lodolite" &&
-      summonParams.get("auto_start") === "1";
-
     return {
       id: "seekdepth-game",
-      eyesOnly: !isLodoliteSummon,
       homeLabel: "Game intro",
+      openOnClick: embedded,
       homeView,
       open() {
         ctx.hideGameNote();
-        ctx.navigate(homeView, { reset: true });
+        ctx.navigate(embedded ? embedView : homeView, { reset: true });
       },
       onWake() {
         if (autoplayActive) {
@@ -1550,31 +1641,15 @@
       onAction,
       onEvent,
       mount() {
-        if (isLodoliteSummon) {
-          setTimeout(() => {
-            ctx.open?.();
-            const bubble = document
-              .getElementById("idx-agent")
-              ?.shadowRoot?.querySelector(".bubble");
-            const body = bubble?.querySelector(".bubble-body, .bubble-content") || bubble;
-            if (body) {
-              body.innerHTML = `
-                <div class="prompt">Oh hi there! I'm <strong>INDEX</strong> (oh wait, you already knew that). They say a picture is worth a thousand words… Wanna watch me play a round?</div>
-                <div class="chips" style="margin-top: 10px">
-                  <button type="button" class="chip chip-action" data-sd-summon="yes">Yes</button>
-                  <button type="button" class="chip" data-sd-summon="no">No</button>
-                </div>
-              `;
-              body.addEventListener("click", (e) => {
-                const btn = e.target.closest("[data-sd-summon]");
-                if (!btn) return;
-                ctx.close?.();
-                if (btn.getAttribute("data-sd-summon") === "yes") {
-                  gameActions()?.takeWheel?.(60);
-                }
-              });
+        if (embedded) {
+          embedAutostartTimer = window.setTimeout(() => {
+            embedAutostartTimer = 0;
+            if (ctx.isDismissed()) {
+              return;
             }
-          }, 300);
+            ctx.hideGameNote();
+            ctx.navigate(embedView, { reset: true });
+          }, autostart ? 450 : 1200);
         }
         window.addEventListener("seekdepth:event", (event) => {
           const detail = event.detail;
