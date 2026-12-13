@@ -723,6 +723,12 @@
 
   const EXPERIENCE_DEFINITIONS = [
     {
+      id: "lodolite-studio",
+      defaultAvatar: "web-apps",
+      match: ({ host }) => /^(www\.)?lodolite\.studio$/i.test(host),
+      create: createLodoliteStudioExperience,
+    },
+    {
       id: "seekdepth-game",
       eyesOnly: true,
       defaultAvatar: "game",
@@ -1104,6 +1110,104 @@
     },
   ];
 
+  function createLodoliteStudioExperience(ctx) {
+    const homeView = {
+      type: "experience",
+      key: "lodolite:home",
+      experienceId: "lodolite-studio",
+    };
+
+    function openSeekDepthFrame() {
+      let overlay = document.getElementById("ldlt-frame-overlay");
+      if (overlay) return;
+      overlay = document.createElement("div");
+      overlay.id = "ldlt-frame-overlay";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-label", "SeekDepth 3D Minesweeper");
+      overlay.innerHTML = `
+        <style>
+          #ldlt-frame-overlay {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 120px;
+            z-index: 9000;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0d1117;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12);
+          }
+          #ldlt-frame-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 2;
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #f8fafc;
+            font: 600 18px/1 system-ui, sans-serif;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+          }
+          #ldlt-frame-overlay iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+          }
+        </style>
+        <button type="button" id="ldlt-frame-close" aria-label="Close game">×</button>
+        <iframe src="https://seek-depth.net/?ref=lodolite&auto_start=1" title="SeekDepth 3D Minesweeper" allow="autoplay; fullscreen"></iframe>
+      `;
+      const close = () => {
+        overlay.remove();
+        document.removeEventListener("keydown", onKeyDown);
+      };
+      const onKeyDown = (e) => {
+        if (e.key === "Escape") close();
+      };
+      overlay.querySelector("#ldlt-frame-close").addEventListener("click", close);
+      document.addEventListener("keydown", onKeyDown);
+      document.body.appendChild(overlay);
+    }
+
+    return {
+      id: "lodolite-studio",
+      homeLabel: "Lodolite Tour",
+      homeView,
+      open() {
+        ctx.navigate(homeView, { reset: true });
+      },
+      render() {
+        return `
+          <div class="prompt">Hi, welcome to Lodolite. I'm <strong>INDEX</strong>! Some might call me a state machine parading as a paperclip… You can call me your In-Browser Artificial Intelligence Agentic Tour Guide, if you like.</div>
+          <div class="prompt" style="margin-top: 8px">So, want to play a game? How about a vibe-coded, 3-dimensional take on the classic Minesweeper PC game?</div>
+          <div class="chips" style="margin-top: 10px">
+            <button type="button" class="chip chip-action" data-experience-action="play-seekdepth">Yes</button>
+            <button type="button" class="chip" data-experience-action="topics">Show me something else</button>
+          </div>
+        `;
+      },
+      onAction(action) {
+        if (action === "play-seekdepth") {
+          ctx.close?.();
+          openSeekDepthFrame();
+          return true;
+        }
+        if (action === "topics") {
+          ctx.navigate({ type: "topics" });
+          return true;
+        }
+        return false;
+      },
+    };
+  }
+
   function createSeekDepthExperience(ctx) {
     let idlePromptTimer = 0;
     let activeTurnData = null;
@@ -1416,9 +1520,14 @@
       }
     };
 
+    const summonParams = new URLSearchParams(window.location.search);
+    const isLodoliteSummon =
+      summonParams.get("ref") === "lodolite" &&
+      summonParams.get("auto_start") === "1";
+
     return {
       id: "seekdepth-game",
-      eyesOnly: true,
+      eyesOnly: !isLodoliteSummon,
       homeLabel: "Game intro",
       homeView,
       open() {
@@ -1440,6 +1549,32 @@
       onAction,
       onEvent,
       mount() {
+        if (isLodoliteSummon) {
+          setTimeout(() => {
+            ctx.open?.();
+            const bubble = document
+              .getElementById("idx-agent")
+              ?.shadowRoot?.querySelector(".bubble");
+            const body = bubble?.querySelector(".bubble-body, .bubble-content") || bubble;
+            if (body) {
+              body.innerHTML = `
+                <div class="prompt">Oh hi there! I'm <strong>INDEX</strong> (oh wait, you already knew that). They say a picture is worth a thousand words… Wanna watch me play a round?</div>
+                <div class="chips" style="margin-top: 10px">
+                  <button type="button" class="chip chip-action" data-sd-summon="yes">Yes</button>
+                  <button type="button" class="chip" data-sd-summon="no">No</button>
+                </div>
+              `;
+              body.addEventListener("click", (e) => {
+                const btn = e.target.closest("[data-sd-summon]");
+                if (!btn) return;
+                ctx.close?.();
+                if (btn.getAttribute("data-sd-summon") === "yes") {
+                  gameActions()?.takeWheel?.(60);
+                }
+              });
+            }
+          }, 300);
+        }
         window.addEventListener("seekdepth:event", (event) => {
           const detail = event.detail;
           if (!detail || detail.v !== 1) {
