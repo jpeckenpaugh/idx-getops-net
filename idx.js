@@ -1201,7 +1201,7 @@
   ];
 
   function createLodoliteStudioExperience(ctx) {
-    const DATA_URL = "lodolite-tour.json?v=6";
+    const DATA_URL = "lodolite-tour.json?v=7";
     const LEVEL_KEY = "idx-lodolite-level";
     const LEVELS = ["simple", "normal", "deep"];
     const LEVEL_LABELS = {
@@ -1873,13 +1873,10 @@
       tour.paused = wasPaused;
       tour.deadline = 0;
       dispatchScene({ mode: "focus", figure: entry.figure });
-      ctx.navigate(viewForPanel(tourPanelFor(next)), {
-        after: () => {
-          if (!tour.paused) {
-            scheduleTour();
-          }
-        },
-      });
+      ctx.navigate(viewForPanel(tourPanelFor(next)));
+      if (!tour.paused) {
+        scheduleTour();
+      }
     };
 
     const startTour = () => {
@@ -1897,10 +1894,8 @@
       tour.interrupted = -1;
       overviewReturning = false;
       dispatchScene({ mode: "emblem" });
-      ctx.navigate(viewForPanel("tour:welcome"), {
-        reset: true,
-        after: scheduleTour,
-      });
+      ctx.navigate(viewForPanel("tour:welcome"), { reset: true });
+      scheduleTour();
       return true;
     };
 
@@ -1927,13 +1922,10 @@
           ? { mode: "emblem" }
           : { mode: "focus", figure: entry.figure },
       );
-      ctx.navigate(viewForPanel(tourPanelFor(index)), {
-        after: () => {
-          if (!tour.paused) {
-            scheduleTour();
-          }
-        },
-      });
+      ctx.navigate(viewForPanel(tourPanelFor(index)));
+      if (!tour.paused) {
+        scheduleTour();
+      }
     };
 
     const finishTour = () => {
@@ -1969,14 +1961,10 @@
       if (!tour.active) {
         return;
       }
-      ctx.navigate(viewForPanel(currentPanel), {
-        replace: true,
-        after: () => {
-          if (!tour.paused && tour.autoplay) {
-            scheduleTour();
-          }
-        },
-      });
+      ctx.navigate(viewForPanel(currentPanel), { replace: true });
+      if (!tour.paused && tour.autoplay) {
+        scheduleTour();
+      }
     };
 
     const pauseTour = () => {
@@ -2054,9 +2042,21 @@
             tour.deadline = 0;
           }
         } else if (!tour.paused && tour.autoplay) {
-          scheduleTour();
+          rerenderTour();
         }
       });
+    };
+
+    const tourFillStyle = () => {
+      const entry = tourStopAt(tour.index);
+      const total = entry && entry.duration ? entry.duration : 6000;
+      const remaining = Math.max(
+        0,
+        Math.min(total, Number.isFinite(tour.remaining) ? tour.remaining : total),
+      );
+      const elapsed = Math.max(0, total - remaining);
+      const running = tour.active && tour.autoplay && !tour.paused;
+      return `style="--tour-duration:${total}ms;--tour-delay:-${elapsed}ms;--tour-state:${running ? "running" : "paused"}"`;
     };
 
     const tourControls = () => {
@@ -2065,6 +2065,10 @@
       }
       const paused = tour.paused;
       const playing = tour.autoplay && !tour.paused;
+      const nextLabel =
+        tour.index + 1 >= (onboarding ? onboarding.stops.length : 0)
+          ? "See all four"
+          : "Next";
       return `
         <div class="chips tour-controls">
           ${
@@ -2072,7 +2076,7 @@
               ? `<button type="button" class="chip experience-action" data-experience-action="tour:pause">Pause</button>`
               : `<button type="button" class="chip experience-action" data-experience-action="tour:play">${paused ? "Resume" : "Play tour"}</button>`
           }
-          <button type="button" class="chip experience-action" data-experience-action="tour:next">${tour.index + 1 >= (onboarding ? onboarding.stops.length : 0) ? "See all four" : "Next"}</button>
+          <button type="button" class="chip chip-timer experience-action" data-experience-action="tour:next" ${tourFillStyle()}><span class="chip-label">${nextLabel}</span></button>
           <button type="button" class="chip experience-action" data-experience-action="tour:skip">Skip tour</button>
         </div>
       `;
@@ -2258,6 +2262,18 @@
         ctx.openGameFrame(EMBED_PROJECTS["seekdepth-game"]);
         return true;
       }
+      if (action === "open-cde") {
+        ctx.openGameFrame({
+          url: "https://cde.seekdepth.org/",
+          title: "Compiled Domain Expertise",
+          embed: "lodolite",
+          params: {
+            index_nested: "lodolite",
+            index_walkthrough: "1",
+          },
+        });
+        return true;
+      }
       if (action === "topics") {
         ctx.openNetwork();
         return true;
@@ -2339,14 +2355,10 @@
           }
           if (tour.active) {
             if (tourIndexFromPanel(currentPanel) !== null) {
-              ctx.navigate(viewForPanel(currentPanel), {
-                replace: true,
-                after: () => {
-                  if (!tour.paused && tour.autoplay) {
-                    scheduleTour();
-                  }
-                },
-              });
+              ctx.navigate(viewForPanel(currentPanel), { replace: true });
+              if (!tour.paused && tour.autoplay) {
+                scheduleTour();
+              }
             } else {
               showOverview(false);
             }
@@ -3851,6 +3863,15 @@
       deep: "Deep",
     };
     const HOME_PANEL = "home";
+    const NESTED =
+      IS_INDEX_EMBED &&
+      (PAGE_PARAMS.get("index_embed") === "lodolite" ||
+        PAGE_PARAMS.get("index_nested") === "lodolite");
+    const WALKTHROUGH =
+      NESTED && PAGE_PARAMS.get("index_walkthrough") !== "0";
+    const NESTED_PANEL = "nested";
+    const WALKTHROUGH_END = "walkthrough-end";
+    let nestedTimer = 0;
 
     const asText = (value) =>
       typeof value === "string" ? value.trim() : "";
@@ -4040,6 +4061,58 @@
       ctx.navigate(viewForPanel("loading"));
     };
 
+    const clearNestedTimer = () => {
+      if (nestedTimer) {
+        window.clearTimeout(nestedTimer);
+        nestedTimer = 0;
+      }
+    };
+
+    const openNested = () => {
+      ensureData();
+      ctx.navigate(viewForPanel(NESTED_PANEL), { reset: true });
+      clearNestedTimer();
+      nestedTimer = window.setTimeout(() => {
+        nestedTimer = 0;
+        if (!ctx.isDismissed() && currentPanel === NESTED_PANEL) {
+          openWithData(nodePanel("start"));
+        }
+      }, 3000);
+    };
+
+    const walkthroughOrder = () => {
+      if (!nodes || !nodes.start) {
+        return [];
+      }
+      return ["start", ...(nodes.start.children || [])].filter(
+        (id, index, list) => nodes[id] && list.indexOf(id) === index,
+      );
+    };
+
+    const walkthroughHtml = (node) => {
+      if (!WALKTHROUGH) {
+        return "";
+      }
+      const order = walkthroughOrder();
+      const index = order.indexOf(node.id);
+      if (index < 0) {
+        return "";
+      }
+      const total = order.length;
+      const nextId = order[index + 1];
+      const next = nextId ? nodes[nextId] : null;
+      const action = next ? "walkthrough-next" : "walkthrough-finish";
+      const label = next
+        ? `Next: ${escapeHtml(next.label)} →`
+        : "Finish walkthrough";
+      return `
+        <div class="section-label">Walkthrough · ${index + 1} of ${total}</div>
+        <div class="chips">
+          <button type="button" class="chip chip-primary experience-action" data-experience-action="${action}">${label}</button>
+        </div>
+      `;
+    };
+
     const avatar = "ai-ml";
     const accessory = "ai-ml";
     const levelChips = () => `
@@ -4096,6 +4169,34 @@
         .join("");
       return `<div class="section-label">Sources</div><div class="detail-links">${links}</div>`;
     };
+
+    const renderNestedGreeting = () => ({
+      html: `
+        <div class="prompt">CDE, opened from Lodolite</div>
+        <p class="experience-copy">I'm INDEX, the CDE guide. You came here from Lodolite Studio, so I'll start with the book's main idea and then walk through the chapters in order. You can take over at any time.</p>
+        <div class="chips">
+          <button type="button" class="chip chip-primary experience-action" data-experience-action="nested-start">Start the introduction</button>
+          <button type="button" class="chip experience-action" data-experience-action="browse">Browse questions</button>
+        </div>
+      `,
+      accessory,
+      avatar,
+    });
+
+    const renderWalkthroughEnd = () => ({
+      html: `
+        <div class="prompt">Walkthrough complete</div>
+        <p class="experience-copy">You've followed the book's main thread. From here you can browse the full question set, check the glossary, or open a chapter.</p>
+        <div class="chips">
+          <button type="button" class="chip chip-primary experience-action" data-experience-action="browse">Browse questions</button>
+          <button type="button" class="chip experience-action" data-experience-action="glossary">Glossary</button>
+          <button type="button" class="chip experience-action" data-experience-action="chapters">Chapter map</button>
+          <button type="button" class="chip experience-action" data-experience-action="nested-start">Replay introduction</button>
+        </div>
+      `,
+      accessory,
+      avatar,
+    });
 
     const renderHome = () => ({
       html: `
@@ -4208,6 +4309,7 @@
           <div class="prompt">${escapeHtml(node.title)}</div>
           ${levelChips()}
           ${answerHtml(answer)}
+          ${walkthroughHtml(node)}
           ${relatedHtml(node)}
           ${sourcesHtml(node)}
         `,
@@ -4220,6 +4322,8 @@
       currentPanel = panel;
       if (
         panel === HOME_PANEL ||
+        panel === NESTED_PANEL ||
+        panel === WALKTHROUGH_END ||
         panel === "browse" ||
         panel.startsWith("node:")
       ) {
@@ -4227,6 +4331,12 @@
       }
       if (panel === HOME_PANEL) {
         return renderHome();
+      }
+      if (panel === NESTED_PANEL) {
+        return renderNestedGreeting();
+      }
+      if (panel === WALKTHROUGH_END) {
+        return renderWalkthroughEnd();
       }
       if (panel === "browse") {
         return renderBrowse();
@@ -4244,8 +4354,32 @@
     };
 
     const onAction = (action) => {
+      clearNestedTimer();
       if (action === "home") {
         ctx.navigate(homeView, { reset: true });
+        return;
+      }
+      if (action === "nested-start") {
+        openWithData(nodePanel("start"));
+        return;
+      }
+      if (action === "walkthrough-next") {
+        const order = walkthroughOrder();
+        const currentId = currentPanel.startsWith("node:")
+          ? decodeNodeId(currentPanel)
+          : "start";
+        const index = order.indexOf(currentId);
+        const nextId =
+          index >= 0
+            ? order[index + 1]
+            : order[0];
+        if (nextId) {
+          openWithData(nodePanel(nextId));
+        }
+        return;
+      }
+      if (action === "walkthrough-finish") {
+        ctx.navigate(viewForPanel(WALKTHROUGH_END), { reset: true });
         return;
       }
       if (action === "start") {
@@ -4305,18 +4439,34 @@
 
     return {
       id: "cde",
-      eyesOnly: true,
+      eyesOnly: !IS_INDEX_EMBED,
       homeLabel: "Book intro",
       homeView,
       open() {
+        if (NESTED) {
+          openNested();
+          return;
+        }
         ensureData();
         ctx.navigate(homeView, { reset: true });
       },
       render,
       onAction,
+      onHide() {
+        clearNestedTimer();
+      },
       mount() {
         ensureData();
         ctx.blink();
+        if (NESTED && EMBED_AUTOSTART) {
+          clearNestedTimer();
+          nestedTimer = window.setTimeout(() => {
+            nestedTimer = 0;
+            if (!ctx.isDismissed()) {
+              openNested();
+            }
+          }, 450);
+        }
       },
     };
   }
@@ -4697,6 +4847,37 @@
           background: #1d4ed8;
           border-color: #1d4ed8;
           color: #fff;
+        }
+        .chip-timer {
+          position: relative;
+          overflow: hidden;
+          isolation: isolate;
+        }
+        .chip-timer::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          border-radius: inherit;
+          background: linear-gradient(
+            90deg,
+            rgba(37, 99, 235, .32),
+            rgba(96, 165, 250, .26)
+          );
+          transform: scaleX(0);
+          transform-origin: left center;
+          animation: idx-tour-fill var(--tour-duration, 6000ms) linear forwards;
+          animation-delay: var(--tour-delay, 0ms);
+          animation-play-state: var(--tour-state, running);
+          pointer-events: none;
+        }
+        .chip-timer .chip-label {
+          position: relative;
+          z-index: 1;
+        }
+        @keyframes idx-tour-fill {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
         }
         .tour-controls,
         .tour-next {
@@ -7270,15 +7451,28 @@
       });
     };
 
-    const openGameFrame = ({ url, title }) => {
+    const openGameFrame = ({
+      url,
+      title,
+      embed = "network",
+      autostart = true,
+      params = {},
+    }) => {
       if (!url || document.getElementById("idx-game-frame-overlay")) {
         return;
       }
       const frameUrl = new URL(url, window.location.href);
-      frameUrl.searchParams.set("index_embed", "network");
+      frameUrl.searchParams.set("index_embed", embed);
       frameUrl.searchParams.set("index_from", window.location.hostname);
-      frameUrl.searchParams.set("autostart", "1");
+      if (autostart) {
+        frameUrl.searchParams.set("autostart", "1");
+      }
       frameUrl.searchParams.set("index_open", String(Date.now()));
+      Object.entries(params).forEach(([key, value]) => {
+        if (value != null && value !== "") {
+          frameUrl.searchParams.set(key, String(value));
+        }
+      });
       const label = title || "Game";
       const overlay = document.createElement("div");
       overlay.id = "idx-game-frame-overlay";
