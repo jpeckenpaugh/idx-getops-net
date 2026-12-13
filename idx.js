@@ -1201,6 +1201,15 @@
   ];
 
   function createLodoliteStudioExperience(ctx) {
+    const DATA_URL = "lodolite-tour.json?v=1";
+    const LEVEL_KEY = "idx-lodolite-level";
+    const LEVELS = ["simple", "normal", "deep"];
+    const LEVEL_LABELS = {
+      simple: "Simple",
+      normal: "Normal",
+      deep: "Deep",
+    };
+    const MODEL_NAMES = new Set(["gem", "human", "chip", "buddha"]);
     const homeView = {
       type: "experience",
       key: "lodolite:home",
@@ -1213,42 +1222,454 @@
       experienceId: "lodolite-studio",
       panel: "home",
     };
+    const viewForPanel = (panel) => ({
+      type: "experience",
+      key: `lodolite:${panel}`,
+      experienceId: "lodolite-studio",
+      panel,
+    });
+    const nodePanel = (id) => `node:${encodeURIComponent(id)}`;
+    const decodeNodeId = (panel) => {
+      try {
+        return decodeURIComponent(panel.slice(5));
+      } catch (error) {
+        return "";
+      }
+    };
 
-    let stage = "greeting";
+    const asText = (value) =>
+      typeof value === "string" ? value.trim() : "";
+    const safeUrl = (value) => {
+      const href = asText(value);
+      return href && /^(?:https?:\/\/|\/(?!\/)|#)/i.test(href) ? href : "";
+    };
+    const inline = (value) =>
+      escapeHtml(value)
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+        .replace(/\n/g, "<br>");
 
-    const render = (panel) => {
-      if (panel !== "home") {
+    const normalizeBlocks = (raw) => {
+      if (!Array.isArray(raw)) {
+        return [];
+      }
+      return raw
+        .map((block) => {
+          if (!block || typeof block !== "object") {
+            return null;
+          }
+          const type = asText(block.type);
+          if (type === "p" || type === "h3" || type === "h4") {
+            const text = asText(block.text);
+            return text ? { type, text } : null;
+          }
+          if (type === "ul") {
+            const items = (Array.isArray(block.items) ? block.items : [])
+              .map((item) => asText(item))
+              .filter(Boolean);
+            return items.length ? { type, items } : null;
+          }
+          return null;
+        })
+        .filter(Boolean);
+    };
+
+    const normalizeTour = (raw) => {
+      if (!raw || typeof raw !== "object" || !raw.nodes || typeof raw.nodes !== "object") {
         return null;
       }
-      if (stage === "greeting") {
-        return {
-          html: `
-            <div class="prompt">Hi, I'm <strong>INDEX</strong>.<br>I'll be your <strong>Agentic Guide</strong> today.</div>
-            <div class="chips" style="margin-top: 10px">
-              <button type="button" class="chip experience-action" data-experience-action="invite">Next</button>
-            </div>
-          `,
-          accessory: "web-apps",
-          avatar: "web-apps",
+      const source = raw.nodes;
+      const ids = Object.keys(source).filter((id) => asText(id));
+      const allowed = new Set(ids);
+      const nodes = Object.create(null);
+      ids.forEach((id) => {
+        const entry = source[id];
+        if (!entry || typeof entry !== "object") {
+          return;
+        }
+        const answers = {};
+        LEVELS.forEach((levelName) => {
+          answers[levelName] = normalizeBlocks(entry.answers?.[levelName]);
+        });
+        const children = (Array.isArray(entry.children) ? entry.children : [])
+          .map((child) => asText(child))
+          .filter((child) => child && child !== id && allowed.has(child));
+        const actions = (Array.isArray(entry.actions) ? entry.actions : [])
+          .map((item) => {
+            if (!item || typeof item !== "object") {
+              return null;
+            }
+            const label = asText(item.label);
+            if (!label) {
+              return null;
+            }
+            const url = safeUrl(item.url);
+            if (url) {
+              return { label, url };
+            }
+            const action = asText(item.action);
+            return action ? { label, action } : null;
+          })
+          .filter(Boolean);
+        const links = (Array.isArray(entry.links) ? entry.links : [])
+          .map((item) => {
+            if (!item || typeof item !== "object") {
+              return null;
+            }
+            const label = asText(item.label);
+            const url = safeUrl(item.url);
+            return label && url ? { label, url } : null;
+          })
+          .filter(Boolean);
+        const label = asText(entry.label) || asText(entry.title) || id;
+        nodes[id] = {
+          id,
+          label,
+          title: asText(entry.title) || label,
+          kind: asText(entry.kind),
+          model: MODEL_NAMES.has(asText(entry.model)) ? asText(entry.model) : "",
+          answers,
+          children,
+          actions,
+          links,
         };
+      });
+      if (!Object.keys(nodes).length) {
+        return null;
+      }
+      const start =
+        asText(raw.start) && nodes[raw.start]
+          ? asText(raw.start)
+          : Object.keys(nodes)[0];
+      return {
+        start,
+        defaultLevel: LEVELS.includes(raw.defaultLevel) ? raw.defaultLevel : "normal",
+        nodes,
+      };
+    };
+
+    const readLevel = () => {
+      try {
+        const stored = window.localStorage.getItem(LEVEL_KEY);
+        if (LEVELS.includes(stored)) {
+          return stored;
+        }
+      } catch (error) {}
+      return "normal";
+    };
+    const saveLevel = (value) => {
+      try {
+        window.localStorage.setItem(LEVEL_KEY, value);
+      } catch (error) {}
+    };
+
+    let stage = "greeting";
+    let level = readLevel();
+    let nodes = null;
+    let startNode = "studio";
+    let dataState = "idle";
+    let dataPromise = null;
+    let currentPanel = "home";
+    let pendingPanel = "";
+    let syncedModel = "";
+
+    const dispatchModel = (model) => {
+      if (!model || model === syncedModel) {
+        return;
+      }
+      syncedModel = model;
+      try {
+        window.dispatchEvent(
+          new CustomEvent("lodolite:model", { detail: { model } }),
+        );
+      } catch (error) {}
+    };
+
+    const ensureData = () => {
+      if (dataState === "ready") {
+        return Promise.resolve(nodes);
+      }
+      if (dataState === "error") {
+        return Promise.resolve(null);
+      }
+      if (dataPromise) {
+        return dataPromise;
+      }
+      dataState = "loading";
+      dataPromise = fetch(DATA_URL, { credentials: "omit" })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Lodolite tour request failed");
+          }
+          return response.json();
+        })
+        .then((raw) => {
+          const tour = normalizeTour(raw);
+          if (!tour) {
+            throw new Error("Lodolite tour data is empty");
+          }
+          nodes = tour.nodes;
+          startNode = tour.start;
+          level = LEVELS.includes(level) ? level : tour.defaultLevel;
+          dataState = "ready";
+          return nodes;
+        })
+        .catch(() => {
+          nodes = null;
+          dataState = "error";
+          return null;
+        });
+      return dataPromise;
+    };
+
+    const openWithData = (panel) => {
+      if (dataState === "ready") {
+        ctx.navigate(viewForPanel(panel));
+        return;
+      }
+      if (dataState === "error") {
+        ctx.navigate(viewForPanel("unavailable"));
+        return;
+      }
+      pendingPanel = panel;
+      ensureData().then(() => {
+        if (currentPanel !== "loading" || pendingPanel !== panel) {
+          return;
+        }
+        const next = dataState === "ready" ? panel : "unavailable";
+        ctx.navigate(viewForPanel(next), { replace: true });
+      });
+      ctx.navigate(viewForPanel("loading"));
+    };
+
+    const levelChips = () => `
+      <div class="chips" role="group" aria-label="Answer depth">
+        ${LEVELS.map(
+          (value) => `
+            <button type="button" class="chip experience-action" data-experience-action="level:${value}" aria-pressed="${value === level}">${LEVEL_LABELS[value]}</button>
+          `,
+        ).join("")}
+      </div>
+    `;
+
+    const blockHtml = (block) => {
+      if (block.type === "ul") {
+        return `<ul class="experience-list">${block.items
+          .map((item) => `<li>${inline(item)}</li>`)
+          .join("")}</ul>`;
+      }
+      if (block.type === "h3" || block.type === "h4") {
+        return `<div class="section-label">${inline(block.text)}</div>`;
+      }
+      return `<p class="experience-copy">${inline(block.text)}</p>`;
+    };
+
+    const answerHtml = (node) => {
+      const answer =
+        (node.answers[level] && node.answers[level].length
+          ? node.answers[level]
+          : null) ||
+        (node.answers.normal && node.answers.normal.length
+          ? node.answers.normal
+          : null) ||
+        (node.answers.simple && node.answers.simple.length
+          ? node.answers.simple
+          : null) ||
+        node.answers.deep ||
+        [];
+      if (!answer.length) {
+        return `<p class="experience-copy">No answer is available at this level yet.</p>`;
+      }
+      return answer.map(blockHtml).join("");
+    };
+
+    const relatedHtml = (node) => {
+      const children = node.children
+        .map((childId) => nodes[childId])
+        .filter(Boolean);
+      if (!children.length) {
+        return "";
+      }
+      const label = node.id === "studio" ? "The four figures" : "Related ideas";
+      return `
+        <div class="section-label">${label}</div>
+        <div class="chips">
+          ${children
+            .map(
+              (child) => `
+                <button type="button" class="chip experience-action" data-experience-action="node:${escapeHtml(encodeURIComponent(child.id))}">${escapeHtml(child.label)}</button>
+              `,
+            )
+            .join("")}
+        </div>
+      `;
+    };
+
+    const linksHtml = (node) => {
+      if (!node.links.length) {
+        return "";
+      }
+      return `
+        <div class="section-label">Continue</div>
+        <div class="detail-links">
+          ${node.links
+            .map(
+              (link) => `
+                <a class="detail-link" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>
+              `,
+            )
+            .join("")}
+        </div>
+      `;
+    };
+
+    const actionsHtml = (node) => {
+      if (!node.actions.length) {
+        return "";
+      }
+      const buttons = node.actions.filter((item) => item.action);
+      const links = node.actions.filter((item) => item.url);
+      return `
+        ${
+          buttons.length
+            ? `<div class="chips">
+                ${buttons
+                  .map(
+                    (item) => `
+                      <button type="button" class="chip experience-action" data-experience-action="${escapeHtml(item.action)}">${escapeHtml(item.label)}</button>
+                    `,
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
+        ${
+          links.length
+            ? `<div class="detail-links">
+                ${links
+                  .map(
+                    (item) => `
+                      <a class="detail-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label)}</a>
+                    `,
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
+      `;
+    };
+
+    const renderLoading = () => ({
+      html: `
+        <button type="button" class="back" data-action="back">← Back</button>
+        <div class="prompt">Loading Lodolite tour</div>
+        <p class="experience-copy">Fetching the guide…</p>
+      `,
+      accessory: "web-apps",
+      avatar: "web-apps",
+    });
+
+    const renderUnavailable = () => ({
+      html: `
+        <button type="button" class="back" data-action="back">← Back</button>
+        <div class="prompt">Lodolite tour is offline</div>
+        <p class="experience-copy">I couldn't load the tour just now. You can still play SeekDepth.</p>
+        <div class="chips">
+          <button type="button" class="chip experience-action" data-experience-action="retry">Try again</button>
+          <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">Play SeekDepth</button>
+          <button type="button" class="chip experience-action" data-experience-action="topics">Other projects</button>
+        </div>
+      `,
+      accessory: "web-apps",
+      avatar: "web-apps",
+    });
+
+    const renderTourNode = (panel) => {
+      if (dataState === "error") {
+        return renderUnavailable();
+      }
+      if (dataState !== "ready" || !nodes) {
+        return renderLoading();
+      }
+      const id =
+        panel === "studio" || panel === "closing"
+          ? panel
+          : decodeNodeId(panel);
+      const node = nodes[id] || nodes[startNode];
+      if (!node) {
+        return renderUnavailable();
+      }
+      if (node.model) {
+        dispatchModel(node.model);
       }
       return {
         html: `
-          <div class="prompt">How about a game then?</div>
-          <div class="chips" style="margin-top: 10px">
-            <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">SeekDepth - 3D Gem Miner</button>
-            <button type="button" class="chip experience-action" data-experience-action="topics">Something Else</button>
-          </div>
+          <button type="button" class="back" data-action="back">← Back</button>
+          <div class="prompt">${escapeHtml(node.title)}</div>
+          ${levelChips()}
+          ${answerHtml(node)}
+          ${relatedHtml(node)}
+          ${linksHtml(node)}
+          ${actionsHtml(node)}
         `,
         accessory: "web-apps",
         avatar: "web-apps",
       };
     };
 
+    const render = (panel) => {
+      currentPanel = panel;
+      if (panel === "home") {
+        if (stage === "greeting") {
+          return {
+            html: `
+              <div class="prompt">Hi, I'm <strong>INDEX</strong>.<br>I'll be your <strong>Agentic Guide</strong> today.</div>
+              <div class="chips" style="margin-top: 10px">
+                <button type="button" class="chip experience-action" data-experience-action="invite">Next</button>
+              </div>
+            `,
+            accessory: "web-apps",
+            avatar: "web-apps",
+          };
+        }
+        return {
+          html: `
+            <div class="prompt">How about a game then?</div>
+            <div class="chips" style="margin-top: 10px">
+              <button type="button" class="chip experience-action" data-experience-action="story">Tell me the Lodolite story</button>
+              <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">SeekDepth - 3D Gem Miner</button>
+              <button type="button" class="chip experience-action" data-experience-action="topics">Something Else</button>
+            </div>
+          `,
+          accessory: "web-apps",
+          avatar: "web-apps",
+        };
+      }
+      if (panel === "loading") {
+        return renderLoading();
+      }
+      if (panel === "unavailable") {
+        return renderUnavailable();
+      }
+      if (
+        panel === "studio" ||
+        panel === "closing" ||
+        panel.startsWith("node:")
+      ) {
+        return renderTourNode(panel);
+      }
+      return render("home");
+    };
+
     const onAction = (action) => {
       if (action === "invite") {
         stage = "invite";
         ctx.navigate(inviteView);
+        return true;
+      }
+      if (action === "story") {
+        syncedModel = "";
+        openWithData("studio");
         return true;
       }
       if (action === "play-seekdepth") {
@@ -1259,9 +1680,53 @@
         ctx.openNetwork();
         return true;
       }
+      if (action === "retry") {
+        dataPromise = null;
+        dataState = "idle";
+        nodes = null;
+        openWithData("studio");
+        return true;
+      }
       if (action === "home") {
         stage = "greeting";
+        syncedModel = "";
         ctx.navigate(homeView, { reset: true });
+        return true;
+      }
+      if (action.startsWith("level:")) {
+        const next = action.slice(6);
+        if (!LEVELS.includes(next) || next === level) {
+          return true;
+        }
+        level = next;
+        saveLevel(level);
+        if (
+          currentPanel === "studio" ||
+          currentPanel === "closing" ||
+          currentPanel.startsWith("node:")
+        ) {
+          ctx.navigate(viewForPanel(currentPanel), { replace: true });
+        }
+        return true;
+      }
+      if (action.startsWith("node:")) {
+        let id = "";
+        try {
+          id = decodeURIComponent(action.slice(5));
+        } catch (error) {
+          return true;
+        }
+        if (id) {
+          openWithData(nodePanel(id));
+        }
+        return true;
+      }
+      if (action === "studio") {
+        openWithData("studio");
+        return true;
+      }
+      if (action === "closing") {
+        openWithData("closing");
         return true;
       }
       return false;
@@ -1273,11 +1738,14 @@
       openOnClick: true,
       open() {
         stage = "greeting";
+        syncedModel = "";
+        ensureData();
         ctx.navigate(homeView, { reset: true });
       },
       render,
       onAction,
       mount() {
+        ensureData();
         ctx.blink();
       },
     };
@@ -3723,6 +4191,16 @@
           color: #4b5563;
           font-size: .96rem;
           line-height: 1.5;
+        }
+        .experience-list {
+          margin: 0 0 .85rem 1.1rem;
+          padding: 0;
+          color: #4b5563;
+          font-size: .94rem;
+          line-height: 1.45;
+        }
+        .experience-list li {
+          margin: .2rem 0;
         }
         .experience-form {
           display: flex;
