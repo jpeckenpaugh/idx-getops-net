@@ -5516,6 +5516,11 @@
       openTopic.subtopics.forEach((item) => {
         item.projects.forEach((id) => projectIds.add(id));
       });
+      Object.values(catalogData.projects).forEach((project) => {
+        if (project.category === openTopic.id) {
+          projectIds.add(project.id);
+        }
+      });
       const projects = [...projectIds]
         .map((id) => catalogData.projects[id])
         .filter(Boolean)
