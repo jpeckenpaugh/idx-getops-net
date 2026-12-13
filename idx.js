@@ -3597,8 +3597,9 @@
             0 4px 10px var(--cat-soft, rgba(37, 99, 235, .16)),
             inset 0 1px 0 #fff;
         }
-        .topic-row.is-open .topic-chevron {
-          transform: rotate(90deg);
+        .topic-close {
+          font-size: 1.25rem;
+          opacity: .7;
         }
         .topic-filters {
           display: flex;
@@ -5435,7 +5436,9 @@
               .map(
                 (topic) => `
                   <button type="button" class="chip chip-topic topic-row"
-                    data-topic="${escapeHtml(topic.id)}" aria-expanded="false"
+                    data-topic="${escapeHtml(topic.id)}"
+                    data-category="${escapeHtml(topic.id)}"
+                    aria-expanded="false"
                     data-tip-label="${escapeHtml(topic.label)}"${
                       topic.description
                         ? ` data-tip-summary="${escapeHtml(topic.description)}"`
@@ -5494,9 +5497,11 @@
       return `
         ${experienceHome}
         <button type="button" class="chip chip-topic topic-row is-open"
-          data-topic="${escapeHtml(openTopic.id)}" aria-expanded="true">
+          data-topic="${escapeHtml(openTopic.id)}"
+          data-category="${escapeHtml(openTopic.id)}"
+          aria-expanded="true" aria-label="Close ${escapeHtml(openTopic.label)}">
           ${escapeHtml(openTopic.label)}
-          <span class="topic-chevron" aria-hidden="true">›</span>
+          <span class="topic-chevron topic-close" aria-hidden="true">×</span>
         </button>
         <div class="topic-filters">${filters}</div>
         ${
@@ -6274,8 +6279,10 @@
           if (!catalogData.topics.some((topic) => topic.id === id)) {
             return;
           }
-          menuTopic = menuTopic === id ? null : id;
+          const opening = menuTopic !== id;
+          menuTopic = opening ? id : null;
           menuFilter = "";
+          turnAvatar(opening ? 1 : -1);
           renderAndShow(topView);
           return;
         }
