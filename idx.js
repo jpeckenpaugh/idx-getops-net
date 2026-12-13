@@ -127,7 +127,14 @@
     "Hello! I'm INDEX. Welcome to the SeekDepth Network — five properties across enterprise, education, and studio domains.";
   const PITCH =
     'Most of the Network is still taking shape, but <span class="idx-hint">livive.net</span> is live now with lots of apps, games, and learning experiences.';
-  const TOPIC_PROMPT = "So tell me — which topic piques your interest?";
+  const TOPIC_PROMPTS = [
+    "So tell me — which topic piques your interest?",
+    "What are we exploring today? Pick a drawer and I'll open it.",
+    "Which corner of the catalogue should we wander into?",
+    "Name a subject. I'll pull the file and we'll see what's inside.",
+    "What's caught your eye? Every project here started with a question.",
+    "Choose a topic — I'll bring the map, you bring the curiosity.",
+  ];
   const GAME_QUIPS = {
     big: [
       "Boomm shaka laka!",
@@ -2028,6 +2035,17 @@
       }
       sceneListening = true;
       window.addEventListener("lodolite:select", onSceneSelect);
+      window.addEventListener("lodolite:catalogue", () => {
+        if (tour.active) {
+          pauseTour();
+        }
+        if (ctx.isDismissed && ctx.isDismissed()) {
+          if (typeof ctx.showAssistant === "function") {
+            ctx.showAssistant();
+          }
+        }
+        ctx.openNetwork();
+      });
       document.addEventListener("visibilitychange", () => {
         if (!tour.active) {
           return;
@@ -5995,6 +6013,16 @@
     const viewStack = [];
     let menuTopic = null;
     let menuFilter = "";
+    let topicPrompt = TOPIC_PROMPTS[0];
+    let topicPromptIndex = 0;
+    const pickTopicPrompt = () => {
+      let next = Math.floor(Math.random() * TOPIC_PROMPTS.length);
+      if (TOPIC_PROMPTS.length > 1 && next === topicPromptIndex) {
+        next = (next + 1) % TOPIC_PROMPTS.length;
+      }
+      topicPromptIndex = next;
+      return TOPIC_PROMPTS[next];
+    };
     let activeExperience = null;
     let dismissed = false;
     let catalogPromise = null;
@@ -6804,7 +6832,7 @@
         menuFilter = "";
         return `
           ${experienceHome}
-          <div class="prompt">${TOPIC_PROMPT}</div>
+          <div class="prompt">${topicPrompt}</div>
           <div class="topic-accordion">
             ${catalogData.topics
               .map(
@@ -7327,6 +7355,7 @@
       if (view.type === "topics") {
         menuTopic = null;
         menuFilter = "";
+        topicPrompt = pickTopicPrompt();
       }
       const top = viewStack[viewStack.length - 1];
       if (options.reset) {
