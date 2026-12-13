@@ -1511,8 +1511,6 @@
       syncedScene = key;
       if (scene.figure) {
         sceneFigure = scene.figure;
-      } else if (scene.mode === "overview" || scene.mode === "emblem") {
-        sceneFigure = "";
       }
       try {
         window.dispatchEvent(
@@ -2021,6 +2019,11 @@
           tour.interrupted = stopIndex;
         }
       }
+      if (ctx.isDismissed && ctx.isDismissed()) {
+        if (typeof ctx.showAssistant === "function") {
+          ctx.showAssistant();
+        }
+      }
       openWithData(nodePanel(id));
     };
 
@@ -2082,6 +2085,11 @@
       const entry = tourStopAt(index);
       if (!entry) {
         return renderOverview();
+      }
+      if (index < 0) {
+        dispatchScene({ mode: "emblem" });
+      } else {
+        dispatchScene({ mode: "focus", figure: entry.figure });
       }
       return {
         html: `
@@ -2355,6 +2363,17 @@
       },
       render,
       onAction,
+      onHide() {
+        if (tour.active) {
+          if (tour.deadline) {
+            tour.remaining = Math.max(400, tour.deadline - Date.now());
+          }
+          tour.paused = true;
+          tour.deadline = 0;
+          clearTourTimer();
+        }
+        dispatchScene({ mode: "overview" });
+      },
       hideHome() {
         return true;
       },
@@ -7201,6 +7220,11 @@
         return;
       }
       dismissed = true;
+      if (activeExperience && typeof activeExperience.onHide === "function") {
+        try {
+          activeExperience.onHide();
+        } catch (error) {}
+      }
       if (pitchTimer) {
         window.clearTimeout(pitchTimer);
         pitchTimer = 0;
@@ -7353,6 +7377,28 @@
       document.body.appendChild(overlay);
     };
 
+    function revealAssistant() {
+      dismissed = false;
+      if (hideTimer) {
+        window.clearTimeout(hideTimer);
+        hideTimer = 0;
+      }
+      if (pitchTimer) {
+        window.clearTimeout(pitchTimer);
+        pitchTimer = 0;
+      }
+      if (topicsTimer) {
+        window.clearTimeout(topicsTimer);
+        topicsTimer = 0;
+      }
+      const current = viewStack[viewStack.length - 1];
+      if (current && current.type !== "topics") {
+        renderAndShow(current);
+        return;
+      }
+      openAssistant();
+    }
+
     if (experienceDefinition) {
       activeExperience = experienceDefinition.create({
         navigate,
@@ -7361,6 +7407,7 @@
         blink,
         wink,
         hideAssistant: hide,
+        showAssistant: revealAssistant,
         isDismissed: () => dismissed,
         haptic: requestHaptic,
         openNetwork,
