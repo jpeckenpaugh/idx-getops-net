@@ -3379,6 +3379,9 @@
 
     const host = document.createElement("div");
     host.id = "idx-agent";
+    if (IS_INDEX_EMBED) {
+      host.setAttribute("data-embedded", "");
+    }
     const shadow = host.attachShadow({ mode: "open" });
     shadow.innerHTML = `
       <style>
@@ -4165,6 +4168,10 @@
         }
         .mascot:active {
           transform: translateY(0) scale(.99);
+        }
+        :host([data-embedded]) .mascot {
+          scale: .6;
+          transform-origin: bottom right;
         }
         .mascot.is-eyes-only {
           filter: none;
