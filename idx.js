@@ -1223,7 +1223,7 @@
       if (stage === "greeting") {
         return {
           html: `
-            <div class="prompt">Hi, welcome to Lodolite. I'm <strong>INDEX</strong>! Some might call me a state machine parading as a paperclip… You can call me your In-Browser Artificial Intelligence Agentic Tour Guide, if you like.</div>
+            <div class="prompt">Hi, I'm <strong>INDEX</strong>.<br>I'll be your <strong>Agentic Guide</strong> today.</div>
             <div class="chips" style="margin-top: 10px">
               <button type="button" class="chip experience-action" data-experience-action="invite">Next</button>
             </div>
@@ -1234,10 +1234,10 @@
       }
       return {
         html: `
-          <div class="prompt">So, want to play a game? How about a vibe-coded, 3-dimensional take on the classic Minesweeper PC game?</div>
+          <div class="prompt">How about a game then?</div>
           <div class="chips" style="margin-top: 10px">
-            <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">Yes</button>
-            <button type="button" class="chip experience-action" data-experience-action="topics">Show me something else</button>
+            <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">SeekDepth - 3D Gem Miner</button>
+            <button type="button" class="chip experience-action" data-experience-action="topics">Something Else</button>
           </div>
         `,
         accessory: "web-apps",
