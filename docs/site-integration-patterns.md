@@ -261,6 +261,9 @@ embedded site only loads the normal script.
   existing control API and leaves takeover, haptics, and game-over behavior
   intact.
 
+Embedded sub-INDEX agents render their mascot at 60% size so the primary and
+guest agents remain distinguishable; the guest bubble stays full size.
+
 Do not implement the contract with page-side `MutationObserver`s, bubble
 `innerHTML` rewrites, synthetic mascot clicks, or query-string handlers in the
 destination repo. A site may skin the avatar; it must not script INDEX state.

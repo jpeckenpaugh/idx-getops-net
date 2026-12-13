@@ -69,6 +69,9 @@ It owns:
 - hiding the primary bubble while the game runs
 - reopening the current bubble on close
 - the iframe title and permissions (`autoplay`, `fullscreen`, `gamepad`)
+- a 60% mascot scale for the guest sub-INDEX, applied through
+  `:host([data-embedded])`, so the parent and child agents stay visually distinct
+  while bubbles remain full size
 
 ### 2. Embed registry
 
