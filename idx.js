@@ -1129,24 +1129,6 @@
     };
 
     let stage = "greeting";
-    let inviteTimer = 0;
-    const clearInviteTimer = () => {
-      if (inviteTimer) {
-        window.clearTimeout(inviteTimer);
-        inviteTimer = 0;
-      }
-    };
-    const scheduleInvite = () => {
-      clearInviteTimer();
-      inviteTimer = window.setTimeout(() => {
-        inviteTimer = 0;
-        if (ctx.isDismissed() || stage !== "greeting") {
-          return;
-        }
-        stage = "invite";
-        ctx.navigate(inviteView);
-      }, 2400);
-    };
 
     function openSeekDepthFrame() {
       if (document.getElementById("ldlt-frame-overlay")) {
@@ -1228,6 +1210,9 @@
         return {
           html: `
             <div class="prompt">Hi, welcome to Lodolite. I'm <strong>INDEX</strong>! Some might call me a state machine parading as a paperclip… You can call me your In-Browser Artificial Intelligence Agentic Tour Guide, if you like.</div>
+            <div class="chips" style="margin-top: 10px">
+              <button type="button" class="chip experience-action" data-experience-action="invite">Next</button>
+            </div>
           `,
           accessory: "web-apps",
           avatar: "web-apps",
@@ -1247,22 +1232,23 @@
     };
 
     const onAction = (action) => {
+      if (action === "invite") {
+        stage = "invite";
+        ctx.navigate(inviteView);
+        return true;
+      }
       if (action === "play-seekdepth") {
-        clearInviteTimer();
         ctx.hideAssistant();
         openSeekDepthFrame();
         return true;
       }
       if (action === "topics") {
-        clearInviteTimer();
         ctx.openNetwork();
         return true;
       }
       if (action === "home") {
-        clearInviteTimer();
         stage = "greeting";
         ctx.navigate(homeView, { reset: true });
-        scheduleInvite();
         return true;
       }
       return false;
@@ -1273,10 +1259,8 @@
       defaultAvatar: "web-apps",
       openOnClick: true,
       open() {
-        clearInviteTimer();
         stage = "greeting";
         ctx.navigate(homeView, { reset: true });
-        scheduleInvite();
       },
       render,
       onAction,
