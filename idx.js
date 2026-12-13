@@ -3576,6 +3576,45 @@
             0 1px 2px rgba(15, 23, 42, .12),
             inset 0 1px 2px rgba(15, 23, 42, .08);
         }
+        .topic-accordion {
+          display: grid;
+          gap: .4rem;
+        }
+        .topic-row {
+          width: 100%;
+          justify-content: flex-start;
+          text-align: left;
+        }
+        .topic-row .topic-chevron {
+          margin-left: auto;
+          font-size: 1.1rem;
+          line-height: 1;
+          opacity: .55;
+          transition: transform 120ms ease;
+        }
+        .topic-row.is-open {
+          box-shadow:
+            0 4px 10px var(--cat-soft, rgba(37, 99, 235, .16)),
+            inset 0 1px 0 #fff;
+        }
+        .topic-row.is-open .topic-chevron {
+          transform: rotate(90deg);
+        }
+        .topic-filters {
+          display: flex;
+          flex-wrap: wrap;
+          gap: .35rem;
+          margin: .55rem 0 .2rem;
+        }
+        .chip-filter {
+          font-size: .84rem;
+          padding: .26rem .58rem;
+        }
+        .topic-empty {
+          margin: .5rem 0;
+          color: #6b7280;
+          font-size: .92rem;
+        }
         .bubble-content[data-category] .chip:not(.chip-topic):hover,
         .bubble-content[data-category] .chip:not(.chip-topic):focus-visible {
           border-color: var(--cat-accent);
@@ -4579,6 +4618,8 @@
     let transitionAnims = [];
     let revealTimer = 0;
     const viewStack = [];
+    let menuTopic = null;
+    let menuFilter = "";
     let activeExperience = null;
     let dismissed = false;
     let catalogPromise = null;
@@ -5380,26 +5421,89 @@
         activeExperience && activeExperience.homeLabel
           ? `<button type="button" class="back" data-experience-action="home">← ${escapeHtml(activeExperience.homeLabel)}</button>`
           : "";
+      const openTopic = menuTopic
+        ? catalogData.topics.find((item) => item.id === menuTopic)
+        : null;
+      if (!openTopic) {
+        menuTopic = null;
+        menuFilter = "";
+        return `
+          ${experienceHome}
+          <div class="prompt">${TOPIC_PROMPT}</div>
+          <div class="topic-accordion">
+            ${catalogData.topics
+              .map(
+                (topic) => `
+                  <button type="button" class="chip chip-topic topic-row"
+                    data-topic="${escapeHtml(topic.id)}" aria-expanded="false"
+                    data-tip-label="${escapeHtml(topic.label)}"${
+                      topic.description
+                        ? ` data-tip-summary="${escapeHtml(topic.description)}"`
+                        : ""
+                    }>
+                    ${escapeHtml(topic.label)}
+                    <span class="topic-chevron" aria-hidden="true">›</span>
+                  </button>`,
+              )
+              .join("")}
+          </div>
+        `;
+      }
+      const subtopic = menuFilter
+        ? openTopic.subtopics.find((item) => item.id === menuFilter)
+        : null;
+      if (menuFilter && !subtopic) {
+        menuFilter = "";
+      }
+      const projectIds = new Set(openTopic.projects);
+      openTopic.subtopics.forEach((item) => {
+        item.projects.forEach((id) => projectIds.add(id));
+      });
+      const projects = [...projectIds]
+        .map((id) => catalogData.projects[id])
+        .filter(Boolean)
+        .filter(
+          (project) =>
+            !subtopic || subtopic.projects.includes(project.id),
+        )
+        .sort((a, b) =>
+          String(a.title || "").localeCompare(
+            String(b.title || ""),
+            undefined,
+            { sensitivity: "base" },
+          ),
+        );
+      const cards = projects
+        .map((project) =>
+          projectHtml(project, {
+            topic: openTopic.id,
+            subtopic: subtopic ? subtopic.id : "",
+          }),
+        )
+        .join("");
+      const filters = [
+        `<button type="button" class="chip chip-filter"
+          data-topic-filter="all" aria-pressed="${menuFilter ? "false" : "true"}">All</button>`,
+        ...openTopic.subtopics.map(
+          (item) => `
+            <button type="button" class="chip chip-filter"
+              data-topic-filter="${escapeHtml(item.id)}"
+              aria-pressed="${menuFilter === item.id ? "true" : "false"}">${escapeHtml(item.label)}</button>`,
+        ),
+      ].join("");
       return `
         ${experienceHome}
-        <div class="prompt">${TOPIC_PROMPT}</div>
-        <div class="chips">
-          ${catalogData.topics
-            .map((topic) =>
-              chip(
-                {
-                  topic: topic.id,
-                  category: topic.id,
-                  "tip-label": topic.label,
-                  "tip-summary":
-                    topic.description || "",
-                },
-                topic.label,
-                "chip chip-topic",
-              ),
-            )
-            .join("")}
-        </div>
+        <button type="button" class="chip chip-topic topic-row is-open"
+          data-topic="${escapeHtml(openTopic.id)}" aria-expanded="true">
+          ${escapeHtml(openTopic.label)}
+          <span class="topic-chevron" aria-hidden="true">›</span>
+        </button>
+        <div class="topic-filters">${filters}</div>
+        ${
+          cards
+            ? `<div class="projects">${cards}</div>`
+            : `<p class="topic-empty">No projects match this filter yet.</p>`
+        }
       `;
     };
 
@@ -5729,12 +5833,20 @@
           return { html: GREETING, accessory: null, avatar: null };
         case "pitch":
           return { html: PITCH, accessory: null, avatar: null };
-        case "topics":
+        case "topics": {
+          const html = topicMenuHtml();
+          const openTopic =
+            menuTopic && catalogData
+              ? catalogData.topics.find(
+                  (topic) => topic.id === menuTopic,
+                )
+              : null;
           return {
-            html: topicMenuHtml(),
-            accessory: null,
-            avatar: null,
+            html,
+            accessory: openTopic ? openTopic.id : null,
+            avatar: openTopic ? openTopic.id : null,
           };
+        }
         case "topic":
           return {
             html: topicHtml(view.topicId),
@@ -5819,6 +5931,10 @@
     const navigate = (view, options = {}) => {
       if (dismissed) {
         return;
+      }
+      if (view.type === "topics") {
+        menuTopic = null;
+        menuFilter = "";
       }
       const top = viewStack[viewStack.length - 1];
       if (options.reset) {
@@ -6144,6 +6260,25 @@
           });
         }
         return;
+      }
+      const topView = viewStack[viewStack.length - 1];
+      if (topView && topView.type === "topics") {
+        if (button.hasAttribute("data-topic-filter")) {
+          const filter = button.getAttribute("data-topic-filter");
+          menuFilter = filter === "all" ? "" : filter;
+          renderAndShow(topView);
+          return;
+        }
+        if (button.hasAttribute("data-topic")) {
+          const id = button.getAttribute("data-topic");
+          if (!catalogData.topics.some((topic) => topic.id === id)) {
+            return;
+          }
+          menuTopic = menuTopic === id ? null : id;
+          menuFilter = "";
+          renderAndShow(topView);
+          return;
+        }
       }
       const topicId = button.dataset.topic;
       const subtopicId = button.dataset.subtopic;
