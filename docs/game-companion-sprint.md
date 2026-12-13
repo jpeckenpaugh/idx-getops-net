@@ -42,9 +42,10 @@ Central implementation:
 
 ## Embeddable games (network embeds)
 
-The network embed registry is being implemented in central `idx.js`; these
-games are planned to support **Open live demo** from a project detail bubble.
-This list is the intended coverage, not a verified status.
+The network embed registry is implemented in central `idx.js`; these games
+support **Open live demo** from a project detail bubble. The shared overlay and
+guest panel were smoke-tested across the generic companion, Cupcake,
+LunarLander, AOM, Gem Miner, Vacuum Town, Gemini Chess, and SeekDepth.
 
 - SeekDepth
 - 2048 Cupcakes

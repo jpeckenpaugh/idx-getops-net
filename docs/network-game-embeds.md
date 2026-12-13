@@ -1,6 +1,6 @@
 # Network game embeds
 
-Status: implementation plan
+Status: implemented
 
 ## Goal
 
@@ -196,3 +196,27 @@ Regression checks:
 - **Batch 4**: Lokarta modern/classic after resolving the host map.
 
 Each batch ends with a cache-busting version bump and a live smoke test.
+
+## Verified
+
+The shared overlay and guest mode are live at `idx.js?v=66`. The following
+normal flows were exercised in a browser:
+
+- network project detail → Open live demo → guest panel → Start demo → close
+  restores the project detail (Lumentera)
+- Cupcake custom drive mode (2048 Cupcakes)
+- Gemini Chess guest panel
+- LunarLander guest panel
+- Age of Mycology AutoGuide
+- Gem Miner survey
+- Vacuum Town eating demo
+- Lodolite → Next → Yes → SeekDepth guest → close restores the invitation
+- direct game visits and direct `?index_embed=...` visits stay in normal mode
+
+AOM still logs its own cross-origin Pygame console warning when framed; it does
+not affect the guest panel or AutoGuide.
+
+The topic panel now includes every project whose primary category matches, not
+only the curated subtopic lists. That makes the previously uncategorized demo
+games reachable from Games: Age of Mycology, Game Pending, Play Park, Princess
+Play Time, Rooftop Rush, Vacuum Town, and What Would You Do?
