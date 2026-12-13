@@ -1201,7 +1201,7 @@
   ];
 
   function createLodoliteStudioExperience(ctx) {
-    const DATA_URL = "lodolite-tour.json?v=1";
+    const DATA_URL = "lodolite-tour.json?v=2";
     const LEVEL_KEY = "idx-lodolite-level";
     const LEVELS = ["simple", "normal", "deep"];
     const LEVEL_LABELS = {
@@ -1442,15 +1442,32 @@
       ctx.navigate(viewForPanel("loading"));
     };
 
-    const levelChips = () => `
-      <div class="chips" role="group" aria-label="Answer depth">
-        ${LEVELS.map(
-          (value) => `
-            <button type="button" class="chip experience-action" data-experience-action="level:${value}" aria-pressed="${value === level}">${LEVEL_LABELS[value]}</button>
-          `,
-        ).join("")}
-      </div>
-    `;
+    const availableLevels = (node) =>
+      LEVELS.filter(
+        (value) => Array.isArray(node.answers[value]) && node.answers[value].length,
+      );
+
+    const effectiveLevel = (node) => {
+      const available = availableLevels(node);
+      return available.includes(level) ? level : available[0] || "deep";
+    };
+
+    const levelChips = (node) => {
+      const available = availableLevels(node);
+      const selected = effectiveLevel(node);
+      if (!available.length) {
+        return "";
+      }
+      return `
+        <div class="chips" role="group" aria-label="Answer depth">
+          ${available.map(
+            (value) => `
+              <button type="button" class="chip experience-action" data-experience-action="level:${value}" aria-pressed="${value === selected}">${LEVEL_LABELS[value]}</button>
+            `,
+          ).join("")}
+        </div>
+      `;
+    };
 
     const blockHtml = (block) => {
       if (block.type === "ul") {
@@ -1466,17 +1483,7 @@
 
     const answerHtml = (node) => {
       const answer =
-        (node.answers[level] && node.answers[level].length
-          ? node.answers[level]
-          : null) ||
-        (node.answers.normal && node.answers.normal.length
-          ? node.answers.normal
-          : null) ||
-        (node.answers.simple && node.answers.simple.length
-          ? node.answers.simple
-          : null) ||
-        node.answers.deep ||
-        [];
+        node.answers[effectiveLevel(node)] || node.answers.deep || [];
       if (!answer.length) {
         return `<p class="experience-copy">No answer is available at this level yet.</p>`;
       }
@@ -1484,9 +1491,15 @@
     };
 
     const relatedHtml = (node) => {
+      const current = effectiveLevel(node);
       const children = node.children
         .map((childId) => nodes[childId])
-        .filter(Boolean);
+        .filter(
+          (child) =>
+            child &&
+            Array.isArray(child.answers[current]) &&
+            child.answers[current].length,
+        );
       if (!children.length) {
         return "";
       }
@@ -1606,7 +1619,7 @@
         html: `
           <button type="button" class="back" data-action="back">← Back</button>
           <div class="prompt">${escapeHtml(node.title)}</div>
-          ${levelChips()}
+          ${levelChips(node)}
           ${answerHtml(node)}
           ${relatedHtml(node)}
           ${linksHtml(node)}
