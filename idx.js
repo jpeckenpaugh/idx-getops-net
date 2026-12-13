@@ -6133,6 +6133,7 @@
       frameUrl.searchParams.set("index_embed", "network");
       frameUrl.searchParams.set("index_from", window.location.hostname);
       frameUrl.searchParams.set("autostart", "1");
+      frameUrl.searchParams.set("index_open", String(Date.now()));
       const label = title || "Game";
       const overlay = document.createElement("div");
       overlay.id = "idx-game-frame-overlay";
