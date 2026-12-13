@@ -1201,7 +1201,7 @@
   ];
 
   function createLodoliteStudioExperience(ctx) {
-    const DATA_URL = "lodolite-tour.json?v=2";
+    const DATA_URL = "lodolite-tour.json?v=3";
     const LEVEL_KEY = "idx-lodolite-level";
     const LEVELS = ["simple", "normal", "deep"];
     const LEVEL_LABELS = {
