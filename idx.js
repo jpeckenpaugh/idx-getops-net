@@ -1121,6 +1121,32 @@
       experienceId: "lodolite-studio",
       panel: "home",
     };
+    const inviteView = {
+      type: "experience",
+      key: "lodolite:invite",
+      experienceId: "lodolite-studio",
+      panel: "home",
+    };
+
+    let stage = "greeting";
+    let inviteTimer = 0;
+    const clearInviteTimer = () => {
+      if (inviteTimer) {
+        window.clearTimeout(inviteTimer);
+        inviteTimer = 0;
+      }
+    };
+    const scheduleInvite = () => {
+      clearInviteTimer();
+      inviteTimer = window.setTimeout(() => {
+        inviteTimer = 0;
+        if (ctx.isDismissed() || stage !== "greeting") {
+          return;
+        }
+        stage = "invite";
+        ctx.navigate(inviteView);
+      }, 2400);
+    };
 
     function openSeekDepthFrame() {
       if (document.getElementById("ldlt-frame-overlay")) {
@@ -1198,10 +1224,18 @@
       if (panel !== "home") {
         return null;
       }
+      if (stage === "greeting") {
+        return {
+          html: `
+            <div class="prompt">Hi, welcome to Lodolite. I'm <strong>INDEX</strong>! Some might call me a state machine parading as a paperclip… You can call me your In-Browser Artificial Intelligence Agentic Tour Guide, if you like.</div>
+          `,
+          accessory: "web-apps",
+          avatar: "web-apps",
+        };
+      }
       return {
         html: `
-          <div class="prompt">Hi, welcome to Lodolite. I'm <strong>INDEX</strong>! Some might call me a state machine parading as a paperclip… You can call me your In-Browser Artificial Intelligence Agentic Tour Guide, if you like.</div>
-          <div class="prompt" style="margin-top: 8px">So, want to play a game? How about a vibe-coded, 3-dimensional take on the classic Minesweeper PC game?</div>
+          <div class="prompt">So, want to play a game? How about a vibe-coded, 3-dimensional take on the classic Minesweeper PC game?</div>
           <div class="chips" style="margin-top: 10px">
             <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">Yes</button>
             <button type="button" class="chip experience-action" data-experience-action="topics">Show me something else</button>
@@ -1214,12 +1248,21 @@
 
     const onAction = (action) => {
       if (action === "play-seekdepth") {
+        clearInviteTimer();
         ctx.hideAssistant();
         openSeekDepthFrame();
         return true;
       }
       if (action === "topics") {
+        clearInviteTimer();
         ctx.openNetwork();
+        return true;
+      }
+      if (action === "home") {
+        clearInviteTimer();
+        stage = "greeting";
+        ctx.navigate(homeView, { reset: true });
+        scheduleInvite();
         return true;
       }
       return false;
@@ -1228,10 +1271,12 @@
     return {
       id: "lodolite-studio",
       defaultAvatar: "web-apps",
-      homeLabel: "Lodolite Tour",
       openOnClick: true,
       open() {
+        clearInviteTimer();
+        stage = "greeting";
         ctx.navigate(homeView, { reset: true });
+        scheduleInvite();
       },
       render,
       onAction,
@@ -5347,9 +5392,10 @@
       if (!catalogData) {
         return "";
       }
-      const experienceHome = activeExperience
-        ? `<button type="button" class="back" data-experience-action="home">← ${escapeHtml(activeExperience.homeLabel)}</button>`
-        : "";
+      const experienceHome =
+        activeExperience && activeExperience.homeLabel
+          ? `<button type="button" class="back" data-experience-action="home">← ${escapeHtml(activeExperience.homeLabel)}</button>`
+          : "";
       return `
         ${experienceHome}
         <div class="prompt">${TOPIC_PROMPT}</div>
@@ -5972,7 +6018,7 @@
       }
       if (activeExperience && activeExperience.openOnClick) {
         const current = viewStack[viewStack.length - 1];
-        if (current) {
+        if (current && current.type !== "topics") {
           renderAndShow(current);
           return;
         }
