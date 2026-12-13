@@ -1200,11 +1200,12 @@
           return true;
         }
         if (action === "topics") {
-          ctx.navigate({ type: "topics" });
+          ctx.navigate({ type: "topic", topic: "" });
           return true;
         }
         return false;
       },
+      mount() {},
     };
   }
 
