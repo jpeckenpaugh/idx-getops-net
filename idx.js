@@ -1201,7 +1201,7 @@
   ];
 
   function createLodoliteStudioExperience(ctx) {
-    const DATA_URL = "lodolite-tour.json?v=4";
+    const DATA_URL = "lodolite-tour.json?v=5";
     const LEVEL_KEY = "idx-lodolite-level";
     const LEVELS = ["simple", "normal", "deep"];
     const LEVEL_LABELS = {
@@ -1274,6 +1274,70 @@
         .filter(Boolean);
     };
 
+    const normalizeOnboarding = (raw) => {
+      if (!raw || typeof raw !== "object") {
+        return null;
+      }
+      const stop = (entry, fallbackPosition = "") => {
+        if (!entry || typeof entry !== "object") {
+          return null;
+        }
+        const figure = asText(entry.figure);
+        if (!MODEL_NAMES.has(figure)) {
+          return null;
+        }
+        const text = asText(entry.text);
+        if (!text) {
+          return null;
+        }
+        const duration = Number(entry.duration);
+        return {
+          figure,
+          node: asText(entry.node),
+          title: asText(entry.title),
+          position: asText(entry.position) || fallbackPosition,
+          duration:
+            Number.isFinite(duration) && duration >= 800 ? duration : 6000,
+          text,
+        };
+      };
+      const welcomeEntry = stop(
+        { ...((raw.welcome && typeof raw.welcome === "object") ? raw.welcome : {}), figure: "gem" },
+        "Welcome",
+      );
+      if (!welcomeEntry) {
+        return null;
+      }
+      const stops = (Array.isArray(raw.stops) ? raw.stops : [])
+        .map((entry, index) => stop(entry, `${index + 1} of ${raw.stops.length}`))
+        .filter(Boolean);
+      if (!stops.length) {
+        return null;
+      }
+      const overviewRaw =
+        raw.overview && typeof raw.overview === "object" ? raw.overview : {};
+      return {
+        welcome: {
+          ...welcomeEntry,
+          duration:
+            welcomeEntry.duration === 6000 ? 3000 : welcomeEntry.duration,
+          title:
+            asText((raw.welcome && raw.welcome.title) || "") || "Lodolite Studio",
+          position: asText((raw.welcome && raw.welcome.position) || "") || "Welcome",
+        },
+        stops,
+        overview: {
+          title: asText(overviewRaw.title) || "All four figures",
+          text:
+            asText(overviewRaw.text) ||
+            "That's Lodolite. What would you like to explore?",
+          returning:
+            asText(overviewRaw.returning) ||
+            "Welcome back. What would you like to explore today?",
+        },
+      };
+    };
+
     const normalizeTour = (raw) => {
       if (!raw || typeof raw !== "object" || !raw.nodes || typeof raw.nodes !== "object") {
         return null;
@@ -1328,6 +1392,7 @@
           title: asText(entry.title) || label,
           kind: asText(entry.kind),
           model: MODEL_NAMES.has(asText(entry.model)) ? asText(entry.model) : "",
+          next: asText(entry.next),
           answers,
           children,
           actions,
@@ -1345,6 +1410,7 @@
         start,
         defaultLevel: LEVELS.includes(raw.defaultLevel) ? raw.defaultLevel : "normal",
         nodes,
+        onboarding: normalizeOnboarding(raw.onboarding),
       };
     };
 
@@ -1366,12 +1432,97 @@
     let stage = "greeting";
     let level = readLevel();
     let nodes = null;
+    let onboarding = null;
     let startNode = "studio";
     let dataState = "idle";
     let dataPromise = null;
     let currentPanel = "home";
     let pendingPanel = "";
     let syncedModel = "";
+    let syncedScene = "";
+    let sceneFigure = "";
+    let tourStarted = false;
+    let sessionSeen = false;
+    let overviewReturning = false;
+    const TOUR_KEY = "idx-lodolite-tour-v1";
+    const FIGURE_NODES = {
+      gem: "crystal",
+      human: "human",
+      chip: "chip",
+      buddha: "agent",
+    };
+    const reducedMotion = () =>
+      typeof matchMedia === "function" &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tour = {
+      active: false,
+      index: -1,
+      paused: false,
+      autoplay: false,
+      remaining: 0,
+      deadline: 0,
+      timer: 0,
+      interrupted: -1,
+    };
+
+    const readSeen = () => {
+      try {
+        return window.localStorage.getItem(TOUR_KEY) === "done";
+      } catch (error) {
+        return sessionSeen;
+      }
+    };
+    const markSeen = () => {
+      sessionSeen = true;
+      try {
+        window.localStorage.setItem(TOUR_KEY, "done");
+      } catch (error) {}
+    };
+    const clearTourTimer = () => {
+      if (tour.timer) {
+        window.clearTimeout(tour.timer);
+        tour.timer = 0;
+      }
+    };
+    const stopTour = () => {
+      clearTourTimer();
+      if (!tour.active) {
+        return;
+      }
+      const now = Date.now();
+      if (tour.deadline) {
+        tour.remaining = Math.max(0, tour.deadline - now);
+      }
+      tour.active = false;
+      tour.interrupted = tour.index;
+      tour.paused = false;
+      tour.autoplay = false;
+      tour.deadline = 0;
+    };
+
+    const dispatchScene = (scene) => {
+      if (!scene || !scene.mode) {
+        return;
+      }
+      const key = `${scene.mode}:${scene.figure || ""}`;
+      if (key === syncedScene) {
+        return;
+      }
+      syncedScene = key;
+      if (scene.figure) {
+        sceneFigure = scene.figure;
+      } else if (scene.mode === "overview" || scene.mode === "emblem") {
+        sceneFigure = "";
+      }
+      try {
+        window.dispatchEvent(
+          new CustomEvent("lodolite:scene", { detail: scene }),
+        );
+      } catch (error) {}
+      if (scene.mode === "focus" && scene.figure) {
+        dispatchModel(scene.figure);
+      }
+    };
 
     const dispatchModel = (model) => {
       if (!model || model === syncedModel) {
@@ -1409,6 +1560,7 @@
             throw new Error("Lodolite tour data is empty");
           }
           nodes = tour.nodes;
+          onboarding = tour.onboarding;
           startNode = tour.start;
           level = LEVELS.includes(level) ? level : tour.defaultLevel;
           dataState = "ready";
@@ -1540,7 +1692,11 @@
       if (!node.actions.length) {
         return "";
       }
-      const buttons = node.actions.filter((item) => item.action);
+      const buttons = node.actions.filter(
+        (item) =>
+          item.action &&
+          !(node.next === "overview" && item.action === "overview"),
+      );
       const links = node.actions.filter((item) => item.url);
       return `
         ${
@@ -1570,6 +1726,34 @@
             : ""
         }
       `;
+    };
+
+    const nextHtml = (node) => {
+      const chips = [];
+      if (node.next === "overview") {
+        chips.push(
+          `<button type="button" class="chip chip-primary experience-action" data-experience-action="overview">Back to overview →</button>`,
+        );
+      } else if (node.next && nodes && nodes[node.next]) {
+        const target = nodes[node.next];
+        chips.push(
+          `<button type="button" class="chip chip-primary experience-action" data-experience-action="node:${escapeHtml(encodeURIComponent(target.id))}">Next: ${escapeHtml(target.title)} →</button>`,
+        );
+      }
+      if (node.id !== "studio" && node.next !== "overview") {
+        chips.push(
+          `<button type="button" class="chip experience-action" data-experience-action="overview">All four figures</button>`,
+        );
+      }
+      if (tour.interrupted >= 0 && !tour.active) {
+        chips.push(
+          `<button type="button" class="chip experience-action" data-experience-action="tour:resume">Resume tour</button>`,
+        );
+      }
+      if (!chips.length) {
+        return "";
+      }
+      return `<div class="chips tour-next">${chips.join("")}</div>`;
     };
 
     const renderLoading = () => ({
@@ -1612,8 +1796,14 @@
       if (!node) {
         return renderUnavailable();
       }
-      if (node.model) {
-        dispatchModel(node.model);
+      if (id === "studio") {
+        dispatchScene({ mode: "overview" });
+      } else if (node.model) {
+        dispatchScene({ mode: "focus", figure: node.model });
+      } else if (sceneFigure) {
+        dispatchScene({ mode: "focus", figure: sceneFigure });
+      } else {
+        dispatchScene({ mode: "overview" });
       }
       return {
         html: `
@@ -1621,6 +1811,7 @@
           <div class="prompt">${escapeHtml(node.title)}</div>
           ${levelChips(node)}
           ${answerHtml(node)}
+          ${nextHtml(node)}
           ${relatedHtml(node)}
           ${linksHtml(node)}
           ${actionsHtml(node)}
@@ -1630,8 +1821,327 @@
       };
     };
 
+    const tourPanelFor = (index) =>
+      index < 0 ? "tour:welcome" : `tour:stop:${index}`;
+    const tourStopAt = (index) => {
+      if (!onboarding) {
+        return null;
+      }
+      if (index < 0) {
+        return onboarding.welcome;
+      }
+      return onboarding.stops[index] || null;
+    };
+    const tourIndexFromPanel = (panel) => {
+      if (panel === "tour:welcome") {
+        return -1;
+      }
+      const match = /^tour:stop:(\d+)$/.exec(panel);
+      return match ? Number(match[1]) : null;
+    };
+
+    const scheduleTour = () => {
+      clearTourTimer();
+      if (
+        !tour.active ||
+        tour.paused ||
+        !tour.autoplay ||
+        currentPanel !== tourPanelFor(tour.index)
+      ) {
+        return;
+      }
+      const wait = Math.max(400, Math.round(tour.remaining));
+      tour.deadline = Date.now() + wait;
+      tour.timer = window.setTimeout(() => {
+        tour.timer = 0;
+        advanceTour(false);
+      }, wait);
+    };
+
+    const advanceTour = (manual) => {
+      if (!tour.active) {
+        return;
+      }
+      const wasPaused = tour.paused;
+      clearTourTimer();
+      const next = tour.index + 1;
+      if (!onboarding || next >= onboarding.stops.length) {
+        finishTour();
+        return;
+      }
+      const entry = onboarding.stops[next];
+      tour.index = next;
+      tour.remaining = entry.duration;
+      tour.paused = wasPaused;
+      tour.deadline = 0;
+      dispatchScene({ mode: "focus", figure: entry.figure });
+      ctx.navigate(viewForPanel(tourPanelFor(next)), {
+        after: () => {
+          if (!tour.paused) {
+            scheduleTour();
+          }
+        },
+      });
+    };
+
+    const startTour = () => {
+      if (!onboarding) {
+        return false;
+      }
+      tourStarted = true;
+      clearTourTimer();
+      tour.active = true;
+      tour.index = -1;
+      tour.paused = false;
+      tour.autoplay = !reducedMotion();
+      tour.remaining = onboarding.welcome.duration;
+      tour.deadline = 0;
+      tour.interrupted = -1;
+      overviewReturning = false;
+      dispatchScene({ mode: "emblem" });
+      ctx.navigate(viewForPanel("tour:welcome"), {
+        reset: true,
+        after: scheduleTour,
+      });
+      return true;
+    };
+
+    const startTourAt = (index) => {
+      if (!onboarding) {
+        return;
+      }
+      const entry = tourStopAt(index);
+      if (!entry) {
+        startTour();
+        return;
+      }
+      const wasPaused = tour.paused;
+      clearTourTimer();
+      tour.active = true;
+      tour.index = index;
+      tour.paused = wasPaused;
+      tour.autoplay = true;
+      tour.remaining = entry.duration;
+      tour.deadline = 0;
+      tour.interrupted = -1;
+      dispatchScene(
+        index < 0
+          ? { mode: "emblem" }
+          : { mode: "focus", figure: entry.figure },
+      );
+      ctx.navigate(viewForPanel(tourPanelFor(index)), {
+        after: () => {
+          if (!tour.paused) {
+            scheduleTour();
+          }
+        },
+      });
+    };
+
+    const finishTour = () => {
+      clearTourTimer();
+      tour.active = false;
+      tour.paused = false;
+      tour.autoplay = false;
+      tour.deadline = 0;
+      tour.interrupted = -1;
+      tourStarted = true;
+      overviewReturning = false;
+      markSeen();
+      dispatchScene({ mode: "overview" });
+      ctx.navigate(viewForPanel("tour:overview"), { reset: true });
+    };
+
+    const showOverview = (seen) => {
+      clearTourTimer();
+      tour.active = false;
+      tour.paused = false;
+      tour.autoplay = false;
+      tour.deadline = 0;
+      tour.interrupted = -1;
+      tourStarted = true;
+      if (seen) {
+        markSeen();
+      }
+      dispatchScene({ mode: "overview" });
+      ctx.navigate(viewForPanel("tour:overview"), { reset: true });
+    };
+
+    const rerenderTour = () => {
+      if (!tour.active) {
+        return;
+      }
+      ctx.navigate(viewForPanel(currentPanel), {
+        replace: true,
+        after: () => {
+          if (!tour.paused && tour.autoplay) {
+            scheduleTour();
+          }
+        },
+      });
+    };
+
+    const pauseTour = () => {
+      if (!tour.active || tour.paused) {
+        return;
+      }
+      const now = Date.now();
+      tour.remaining = tour.deadline
+        ? Math.max(400, tour.deadline - now)
+        : tour.remaining;
+      tour.paused = true;
+      tour.deadline = 0;
+      clearTourTimer();
+      rerenderTour();
+    };
+
+    const playTour = () => {
+      if (!tour.active) {
+        startTour();
+        return;
+      }
+      tour.paused = false;
+      tour.autoplay = true;
+      tour.deadline = 0;
+      rerenderTour();
+    };
+
+    const openFigure = (figure) => {
+      const id = FIGURE_NODES[figure];
+      if (!id) {
+        return;
+      }
+      const stopIndex = onboarding
+        ? onboarding.stops.findIndex((entry) => entry.figure === figure)
+        : -1;
+      const wasActive = tour.active;
+      if (wasActive) {
+        stopTour();
+        if (stopIndex >= 0) {
+          tour.interrupted = stopIndex;
+        }
+      }
+      openWithData(nodePanel(id));
+    };
+
+    let sceneListening = false;
+    const onSceneSelect = (event) => {
+      const figure = event && event.detail && event.detail.figure;
+      if (typeof figure === "string" && FIGURE_NODES[figure]) {
+        openFigure(figure);
+      }
+    };
+    const listenForScene = () => {
+      if (sceneListening) {
+        return;
+      }
+      sceneListening = true;
+      window.addEventListener("lodolite:select", onSceneSelect);
+      document.addEventListener("visibilitychange", () => {
+        if (!tour.active) {
+          return;
+        }
+        if (document.hidden) {
+          if (tour.timer) {
+            tour.remaining = Math.max(
+              400,
+              tour.deadline - Date.now(),
+            );
+            clearTourTimer();
+            tour.deadline = 0;
+          }
+        } else if (!tour.paused && tour.autoplay) {
+          scheduleTour();
+        }
+      });
+    };
+
+    const tourControls = () => {
+      if (!tour.active) {
+        return "";
+      }
+      const paused = tour.paused;
+      const playing = tour.autoplay && !tour.paused;
+      return `
+        <div class="chips tour-controls">
+          ${
+            playing
+              ? `<button type="button" class="chip experience-action" data-experience-action="tour:pause">Pause</button>`
+              : `<button type="button" class="chip experience-action" data-experience-action="tour:play">${paused ? "Resume" : "Play tour"}</button>`
+          }
+          <button type="button" class="chip experience-action" data-experience-action="tour:next">${tour.index + 1 >= (onboarding ? onboarding.stops.length : 0) ? "See all four" : "Next"}</button>
+          <button type="button" class="chip experience-action" data-experience-action="tour:skip">Skip tour</button>
+        </div>
+      `;
+    };
+
+    const renderTourCard = (index) => {
+      if (!onboarding) {
+        return null;
+      }
+      const entry = tourStopAt(index);
+      if (!entry) {
+        return renderOverview();
+      }
+      return {
+        html: `
+          <div class="prompt">${escapeHtml(entry.title || "Lodolite Studio")}</div>
+          <div class="section-label">${escapeHtml(entry.position || "")}</div>
+          <p class="experience-copy">${inline(entry.text)}</p>
+          ${tourControls()}
+        `,
+        accessory: "web-apps",
+        avatar: "web-apps",
+      };
+    };
+
+    const renderOverview = () => {
+      if (!onboarding) {
+        return render("home");
+      }
+      const seen = overviewReturning;
+      const figures = [
+        ["gem", "The Crystal"],
+        ["human", "The Human"],
+        ["chip", "The Chip"],
+        ["buddha", "The Agent"],
+      ]
+        .filter(([figure]) => nodes && nodes[FIGURE_NODES[figure]])
+        .map(([figure]) => {
+          const node = nodes[FIGURE_NODES[figure]];
+          return `<button type="button" class="chip experience-action" data-experience-action="node:${escapeHtml(encodeURIComponent(node.id))}">${escapeHtml(node.title)}</button>`;
+        })
+        .join("");
+      return {
+        html: `
+          <div class="prompt">${escapeHtml(onboarding.overview.title)}</div>
+          <p class="experience-copy">${escapeHtml(seen ? onboarding.overview.returning : onboarding.overview.text)}</p>
+          <div class="chips">
+            <button type="button" class="chip chip-primary experience-action" data-experience-action="story">Explore the ideas</button>
+            <button type="button" class="chip experience-action" data-experience-action="topics">Explore projects</button>
+            <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">Play a game</button>
+            <button type="button" class="chip experience-action" data-experience-action="dismiss">Explore on my own</button>
+          </div>
+          <div class="section-label">Or choose a figure</div>
+          <div class="chips">${figures}</div>
+          <div class="chips">
+            <button type="button" class="chip experience-action" data-experience-action="tour:replay">Replay introduction</button>
+          </div>
+        `,
+        accessory: "web-apps",
+        avatar: "web-apps",
+      };
+    };
+
     const render = (panel) => {
       currentPanel = panel;
+      if (panel === "tour:overview") {
+        return renderOverview();
+      }
+      const tourIndex = tourIndexFromPanel(panel);
+      if (tourIndex !== null) {
+        return renderTourCard(tourIndex) || renderOverview();
+      }
       if (panel === "home") {
         if (stage === "greeting") {
           return {
@@ -1647,11 +2157,11 @@
         }
         return {
           html: `
-            <div class="prompt">How about a game then?</div>
+            <div class="prompt">What would you like to explore?</div>
             <div class="chips" style="margin-top: 10px">
-              <button type="button" class="chip experience-action" data-experience-action="story">Tell me the Lodolite story</button>
-              <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">SeekDepth - 3D Gem Miner</button>
-              <button type="button" class="chip experience-action" data-experience-action="topics">Something Else</button>
+              <button type="button" class="chip experience-action" data-experience-action="story">Explore the ideas</button>
+              <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">Play a game</button>
+              <button type="button" class="chip experience-action" data-experience-action="topics">Explore projects</button>
             </div>
           `,
           accessory: "web-apps",
@@ -1675,6 +2185,56 @@
     };
 
     const onAction = (action) => {
+      if (action === "tour:pause") {
+        pauseTour();
+        return true;
+      }
+      if (action === "tour:play") {
+        playTour();
+        return true;
+      }
+      if (action === "tour:next") {
+        if (tour.active) {
+          advanceTour(true);
+        } else {
+          startTourAt(tour.interrupted >= 0 ? tour.interrupted : 0);
+        }
+        return true;
+      }
+      if (action === "tour:skip") {
+        finishTour();
+        return true;
+      }
+      if (action === "tour:replay") {
+        tour.interrupted = -1;
+        startTour();
+        return true;
+      }
+      if (action === "tour:resume") {
+        const index = tour.interrupted >= 0 ? tour.interrupted : 0;
+        startTourAt(index);
+        return true;
+      }
+      if (action === "overview") {
+        showOverview(true);
+        return true;
+      }
+      if (action === "dismiss") {
+        markSeen();
+        tourStarted = true;
+        clearTourTimer();
+        tour.active = false;
+        tour.paused = false;
+        tour.autoplay = false;
+        tour.deadline = 0;
+        tour.interrupted = -1;
+        dispatchScene({ mode: "overview" });
+        if (onboarding) {
+          ctx.navigate(viewForPanel("tour:overview"), { reset: true });
+        }
+        ctx.hideAssistant();
+        return true;
+      }
       if (action === "invite") {
         stage = "invite";
         ctx.navigate(inviteView);
@@ -1682,6 +2242,7 @@
       }
       if (action === "story") {
         syncedModel = "";
+        stopTour();
         openWithData("studio");
         return true;
       }
@@ -1697,13 +2258,18 @@
         dataPromise = null;
         dataState = "idle";
         nodes = null;
+        onboarding = null;
         openWithData("studio");
         return true;
       }
       if (action === "home") {
         stage = "greeting";
         syncedModel = "";
-        ctx.navigate(homeView, { reset: true });
+        if (onboarding) {
+          showOverview(false);
+        } else {
+          ctx.navigate(homeView, { reset: true });
+        }
         return true;
       }
       if (action.startsWith("level:")) {
@@ -1730,6 +2296,7 @@
           return true;
         }
         if (id) {
+          stopTour();
           openWithData(nodePanel(id));
         }
         return true;
@@ -1750,14 +2317,49 @@
       defaultAvatar: "web-apps",
       openOnClick: true,
       open() {
-        stage = "greeting";
         syncedModel = "";
-        ensureData();
-        ctx.navigate(homeView, { reset: true });
+        listenForScene();
+        ensureData().then(() => {
+          if (!onboarding) {
+            if (dataState === "error") {
+              ctx.navigate(viewForPanel("unavailable"), { reset: true });
+              return;
+            }
+            stage = "greeting";
+            ctx.navigate(homeView, { reset: true });
+            return;
+          }
+          if (tour.active) {
+            if (tourIndexFromPanel(currentPanel) !== null) {
+              ctx.navigate(viewForPanel(currentPanel), {
+                replace: true,
+                after: () => {
+                  if (!tour.paused && tour.autoplay) {
+                    scheduleTour();
+                  }
+                },
+              });
+            } else {
+              showOverview(false);
+            }
+            return;
+          }
+          if (readSeen() || tourStarted) {
+            tourStarted = true;
+            overviewReturning = readSeen() && !tour.active;
+            showOverview(false);
+            return;
+          }
+          startTour();
+        });
       },
       render,
       onAction,
+      hideHome() {
+        return true;
+      },
       mount() {
+        listenForScene();
         ensureData();
         ctx.blink();
       },
@@ -4064,6 +4666,26 @@
           border-color: #2563eb;
           color: #2563eb;
           outline: none;
+        }
+        .chip-primary {
+          border-color: #2563eb;
+          background: #2563eb;
+          color: #fff;
+          font-weight: 600;
+        }
+        .chip-primary:hover,
+        .chip-primary:focus-visible {
+          background: #1d4ed8;
+          border-color: #1d4ed8;
+          color: #fff;
+        }
+        .tour-controls,
+        .tour-next {
+          margin-top: .6rem;
+        }
+        .tour-next + .section-label,
+        .tour-controls + .section-label {
+          margin-top: .75rem;
         }
         .chip-topic {
           display: inline-flex;
@@ -6479,6 +7101,14 @@
         view.type === "pitch" ||
         view.type === "topics" ||
         (view.type === "experience" && view.panel === "home");
+      if (
+        !homeButton.hidden &&
+        activeExperience &&
+        typeof activeExperience.hideHome === "function" &&
+        activeExperience.hideHome(view)
+      ) {
+        homeButton.hidden = true;
+      }
       if (bubble.hidden || !bubble.classList.contains("is-visible")) {
         showBubble(rendered.html);
         if (after) {
@@ -6687,7 +7317,17 @@
       const close = () => {
         overlay.remove();
         document.removeEventListener("keydown", onKeyDown);
-        if (bubble.hidden || !bubble.classList.contains("is-visible")) {
+        const launcher = bubble.querySelector(
+          '[data-experience-action="play-seekdepth"], [data-experience-action="demo"], [data-experience-action="embed-start"]',
+        );
+        if (
+          launcher &&
+          launcher.isConnected &&
+          !bubble.hidden &&
+          bubble.classList.contains("is-visible")
+        ) {
+          launcher.focus();
+        } else if (bubble.hidden || !bubble.classList.contains("is-visible")) {
           mascot.click();
         }
       };
