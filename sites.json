@@ -82,8 +82,8 @@
           "final_url": "https://lodolite.net/",
           "property": "Lodolite",
           "status": "live",
-          "summary": "Live network landing page (enterprise).",
-          "title": "lodolite.net — SeekDepth Network",
+          "summary": "Live Lodolite crate index: deterministic Rust crates grouped by family, with docs, source, and install links.",
+          "title": "Lodolite crates — deterministic Rust for computation, simulation, and agents",
           "tld_role": "enterprise"
         },
         {

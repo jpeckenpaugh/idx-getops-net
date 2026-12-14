@@ -18,6 +18,7 @@ That answer decides everything else.
 | Single book or artifact | `cde.seekdepth.org` | Read and understand | Reading guide | Source-linked Q&A graph, depth levels |
 | Single project plus story | `sm3.seekdepth.net` | Understand the project and its making-of | Start-here guide / witness | Orientation, panels, links to system and story |
 | Multi-project catalog | `www.livive.net` | Choose among many projects | Concierge / page-action controller | Drive the existing cards, rails, filters, and modal |
+| Crate index | `lodolite.net` | Find and install a crate | Librarian | One-time orientation, filter action, dynamic family anchors, companion link |
 
 The role should match the visitor's job. A game companion is wrong for a
 catalog. A reading guide is wrong for a game. A network directory is wrong for a
@@ -180,6 +181,7 @@ The more UI a site already has, the thinner INDEX should be.
 - **Book**: guide. Grounded, source-linked, depth-aware.
 - **Project story**: witness and docent. Explains the project and the making-of.
 - **Catalog**: concierge. Professional, concise, action-oriented.
+- **Crate index**: librarian. Quiet, one-time orientation, then filter and family anchors. Read counts and families from the rendered page; never hardcode them in the module.
 - **Network directory**: guide. Helps choose a property and move on.
 
 INDEX should not role-play the site's authors, characters, or subjects. It can

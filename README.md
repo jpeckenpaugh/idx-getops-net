@@ -62,7 +62,12 @@ takeover prompt, and autoplay handoff. Its **Other Projects** action opens the
 full network topic index, with a **Game intro** return path back to the game
 module. Modules are selected by host and provide their own home view, actions,
 event handlers, and cleanup; pages without a matching module keep the generic
-network experience. The CDE reading module fetches a deterministic, source-linked
+network experience. On `lodolite.net` the module is a librarian: it shows a
+one-time, dismissible orientation, then a compact index menu with a filter
+action, family chips read from the rendered page, a link to Lodolite Studio,
+and **Other projects** for the network catalogue. It reads crate families from
+the page DOM rather than hardcoding counts or family lists, so publishing a new
+crate or family does not require an `idx.js` change. The CDE reading module fetches a deterministic, source-linked
 question graph from `cde.seekdepth.org/api/idx-qa.json` and provides a
 Simple/Normal/Deep answer browser instead of free-form generation. The sm3
 witness module keeps INDEX outside the experiment’s roles and treats the root
