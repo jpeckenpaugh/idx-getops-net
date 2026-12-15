@@ -80,18 +80,18 @@ def build(sheet):
     <g class="motion">
       <!-- Smooth closed drift; roll and depth run on separate clocks. -->
       <animateMotion dur="18.7s" repeatCount="indefinite" rotate="0"
-        path="M0 0 C1 -1.6 2.1 -3.5 2.7 -2.3
-              C3.3 -1.1 1.4 2.9 .1 3
-              C-1.2 3.1 -2.8 -.7 -2.1 -2
-              C-1.4 -3.3 .9 -1.9 .5 -.5
-              C.1 .9 -1.9 3.4 -2.1 2.7
-              C-2.3 2 -1 1.6 0 0"/>
+        path="M0 0 C2 -3.2 4.2 -7 5.4 -4.6
+              C6.6 -2.2 2.8 5.8 0.2 6
+              C-2.4 6.2 -5.6 -1.4 -4.2 -4
+              C-2.8 -6.6 1.8 -3.8 1 -1
+              C0.2 1.8 -3.8 6.8 -4.2 5.4
+              C-4.6 4 -2 3.2 0 0"/>
       <animateTransform attributeName="transform" type="rotate" dur="13.1s"
-        values="-1.4;1.6;-1.4" keyTimes="0;.54;1" calcMode="spline"
+        values="-2.8;3.2;-2.8" keyTimes="0;.54;1" calcMode="spline"
         keySplines=".42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/>
       <g>
         <animateTransform attributeName="transform" type="scale" dur="11.3s"
-          values="1.012;.988;1.012" keyTimes="0;.46;1" calcMode="spline"
+          values="1.024;.976;1.024" keyTimes="0;.46;1" calcMode="spline"
           keySplines=".42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/>
         <g>
           <animateTransform attributeName="transform" type="scale" dur=".4s"
