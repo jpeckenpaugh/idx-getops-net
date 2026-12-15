@@ -43,18 +43,24 @@ def build(sheet):
         t = tick / 48
         pose = round(48 * t * t * (3 - 2 * t)) % 48
         poses.append(f"{-96 * (pose % 8)} {-96 * (pose // 8)}")
+    entrance_duration = .4
     clock = 0.6
+    blink_times = []
     beats = []
     for i, (duration, lines) in enumerate(DIALOGUE):
         if i == len(DIALOGUE) - 1:
-            blinks = f"{clock + .1:g}s;{clock + .46:g}s"
+            blink_times.extend([clock + .1, clock + .46])
             clock += .9
+        elif i in (2, 4):
+            # Center a single blink on the transition between bubbles.
+            blink_times.append(clock - .09)
         beats.append(
             f'<g opacity="0"><animate attributeName="opacity" begin="{clock:g}s" '
             f'dur="{duration:g}s" values="0;1;1;0" keyTimes="0;.04;.96;1"/>'
             + bubble(lines, i in (0, len(DIALOGUE) - 1)) + '</g>'
         )
         clock += duration
+    blinks = ";".join(f"{t:g}s" for t in blink_times)
     spin_duration = .8
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
     width="240" height="120" viewBox="0 0 240 120" role="img" aria-labelledby="title">
@@ -94,10 +100,12 @@ def build(sheet):
           values="1.024;.976;1.024" keyTimes="0;.46;1" calcMode="spline"
           keySplines=".42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/>
         <g>
-          <animateTransform attributeName="transform" type="scale" dur=".4s"
+          <animateTransform attributeName="transform" type="scale" dur="{entrance_duration:g}s"
             values="0;1.08;.98;1" keyTimes="0;.65;.88;1"/>
           <svg x="-40" y="-40" width="80" height="80" viewBox="0 0 96 96" overflow="hidden">
             <g>
+              <animateTransform attributeName="transform" type="translate" begin="0s"
+                dur="{entrance_duration:g}s" calcMode="discrete" values="{';'.join(poses)}"/>
               <animateTransform attributeName="transform" type="translate" begin="{clock:g}s"
                 dur="{spin_duration:g}s" calcMode="discrete" values="{';'.join(poses)}"/>
               <use xlink:href="#sheet"/>

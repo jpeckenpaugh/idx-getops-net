@@ -177,7 +177,8 @@ python3 scripts/build_faux_index.py ../lodolite-studio/index-cube.webp ../jpecke
 ```
 
 The profile README supplies the link to https://lodolite.studio/. The SVG uses
-SMIL for six messages, a double blink before the invitation and one final spin.
+SMIL to spin the cube as it grows into view. INDEX blinks after messages two
+and four, blinks twice before the invitation and spins again at the end.
 The cube and eyes drift together along a smooth loop, with slight independent
 changes in tilt and scale. Idle blinking continues after the spin. Reduced
 motion shows the greeting and resting pose. To check a new build, view the
