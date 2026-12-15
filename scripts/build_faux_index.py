@@ -43,8 +43,8 @@ def build(sheet):
         t = tick / 48
         pose = round(48 * t * t * (3 - 2 * t)) % 48
         poses.append(f"{-96 * (pose % 8)} {-96 * (pose // 8)}")
-    entrance_duration = .4
-    clock = 0.6
+    entrance_duration = 1.2
+    clock = entrance_duration + .2
     blink_times = []
     beats = []
     for i, (duration, lines) in enumerate(DIALOGUE):
