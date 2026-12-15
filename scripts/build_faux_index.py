@@ -5,6 +5,30 @@ import base64
 from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape
+
+
+# Seconds on screen and intentional line breaks for the 240 px profile image.
+DIALOGUE = [
+    (2.4, ["Hi, I'm INDEX!"]),
+    (4, ["I'm a little", "interactive agent", "that lives in", "your browser."]),
+    (3.6, ["Jarad built me to", "keep track of", "his projects."]),
+    (6, ["Well, that and", "show guests", "around, play a", "game or two,", "collect a little", "feedback…"]),
+    (3.2, ["You know,", "important agent", "stuff."]),
+    (3.6, ["Want to have", "a look around?"]),
+]
+
+
+def bubble(lines, bold):
+    height = 16 * len(lines) + 18
+    top = 60 - height // 2
+    style = 'font-size="16" font-weight="bold"' if bold else 'font-size="14"'
+    text = "".join(f'<text x="73" y="{top + 22 + 16 * i}">{escape(line)}</text>'
+                   for i, line in enumerate(lines))
+    return (f'<g {style}><rect x="2" y="{top}" width="142" height="{height}" rx="13" '
+            'fill="white" stroke="#9badc3" stroke-width="1.25"/>'
+            '<path d="M143 54L154 64L143 66" fill="white" stroke="#9badc3" stroke-width="1.25"/>'
+            + text + '</g>')
 
 
 def build(sheet):
@@ -19,9 +43,22 @@ def build(sheet):
         t = tick / 48
         pose = round(48 * t * t * (3 - 2 * t)) % 48
         poses.append(f"{-96 * (pose % 8)} {-96 * (pose // 8)}")
+    clock = 0.6
+    beats = []
+    for i, (duration, lines) in enumerate(DIALOGUE):
+        if i == len(DIALOGUE) - 1:
+            blinks = f"{clock + .1:g}s;{clock + .46:g}s"
+            clock += .9
+        beats.append(
+            f'<g opacity="0"><animate attributeName="opacity" begin="{clock:g}s" '
+            f'dur="{duration:g}s" values="0;1;1;0" keyTimes="0;.04;.96;1"/>'
+            + bubble(lines, i in (0, len(DIALOGUE) - 1)) + '</g>'
+        )
+        clock += duration
+    spin_duration = .8
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
     width="240" height="120" viewBox="0 0 240 120" role="img" aria-labelledby="title">
-  <title id="title">Hi I'm INDEX! Explore Lodolite Studio.</title>
+  <title id="title">Hi, I'm INDEX! Want to have a look around?</title>
   <style>
     .still {{ display:none }}
     @media (prefers-reduced-motion: reduce) {{
@@ -38,22 +75,6 @@ def build(sheet):
     <g id="eyes" fill="url(#ink)" opacity=".9">
       <circle cx="-6" cy="0" r="2.6"/><circle cx="6" cy="0" r="2.6"/>
     </g>
-    <g id="bubble">
-      <path d="M19 10H126Q141 10 141 25V43L154 56L138 53Q134 61 126 61H19Q4 61 4 46V25Q4 10 19 10Z"
-            fill="#fff" stroke="#9badc3" stroke-width="1.25"/>
-    </g>
-    <g id="hello">
-      <use xlink:href="#bubble"/>
-      <text x="72" y="41">Hi I'm INDEX!</text>
-    </g>
-    <g id="explore">
-      <use xlink:href="#bubble"/>
-      <text x="72" y="32" font-size="14">Let's explore a<tspan x="72" dy="17">project together.</tspan></text>
-    </g>
-    <g id="question">
-      <use xlink:href="#bubble"/>
-      <text x="72" y="32">So what will<tspan x="72" dy="18">it be?</tspan></text>
-    </g>
   </defs>
   <g transform="translate(192 66)">
     <g class="motion">
@@ -61,16 +82,16 @@ def build(sheet):
         values="0;1.08;.98;1" keyTimes="0;.65;.88;1"/>
       <svg x="-40" y="-40" width="80" height="80" viewBox="0 0 96 96" overflow="hidden">
         <g>
-          <animateTransform attributeName="transform" type="translate" begin="3.5s;7.3s"
-            dur=".8s" calcMode="discrete" values="{';'.join(poses)}"/>
+          <animateTransform attributeName="transform" type="translate" begin="{clock:g}s"
+            dur="{spin_duration:g}s" calcMode="discrete" values="{';'.join(poses)}"/>
           <use xlink:href="#sheet"/>
         </g>
       </svg>
       <g transform="scale(1.53846)">
         <g>
-          <animateTransform attributeName="transform" type="scale" begin=".61s" dur=".14s"
+          <animateTransform attributeName="transform" type="scale" begin="{blinks}" dur=".18s"
             values="1 1;1 .08;1 1"/>
-          <animateTransform attributeName="transform" type="scale" begin="10.6s" dur="22s"
+          <animateTransform attributeName="transform" type="scale" begin="{clock + spin_duration:g}s" dur="22s"
             repeatCount="indefinite" keyTimes="0;.233;.236;.239;.538;.541;.544;.738;.741;.744;.994;.997;1"
             values="1 1;1 1;1 .08;1 1;1 1;1 .08;1 1;1 1;1 .08;1 1;1 1;1 .08;1 1"/>
           <use xlink:href="#eyes"/>
@@ -84,19 +105,9 @@ def build(sheet):
       <use xlink:href="#eyes" transform="scale(1.53846)"/>
     </g>
   </g>
-  <g text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#14233c">
-    <g class="motion">
-      <use xlink:href="#hello" opacity="0">
-        <animate attributeName="opacity" begin="1s" dur="2.5s" values="0;1;1;0" keyTimes="0;.06;.94;1"/>
-      </use>
-      <use xlink:href="#explore" opacity="0">
-        <animate attributeName="opacity" begin="4.3s" dur="3s" values="0;1;1;0" keyTimes="0;.05;.95;1"/>
-      </use>
-      <use xlink:href="#question" opacity="0">
-        <animate attributeName="opacity" begin="8.1s" dur="2.5s" values="0;1;1;0" keyTimes="0;.06;.94;1"/>
-      </use>
-    </g>
-    <use class="still" xlink:href="#hello"/>
+  <g text-anchor="middle" font-family="Arial, sans-serif" fill="#14233c">
+    <g class="motion">{''.join(beats)}</g>
+    <g class="still">{bubble(DIALOGUE[0][1], True)}</g>
   </g>
 </svg>
 """

@@ -177,6 +177,6 @@ python3 scripts/build_faux_index.py ../lodolite-studio/index-cube.webp ../jpecke
 ```
 
 The profile README supplies the link to https://lodolite.studio/. The SVG uses
-SMIL for three messages separated by two spins, then repeats only the blink sequence. Reduced
+SMIL for six messages, a double blink before the invitation and one final spin, then repeats only the blink sequence. Reduced
 motion shows the greeting and resting pose. To check a new build, view the
 README on GitHub in both themes and verify the eyes stay upright during the turn.
