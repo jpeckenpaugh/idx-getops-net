@@ -61,7 +61,7 @@ def build(sheet):
         values="0;1.08;.98;1" keyTimes="0;.65;.88;1"/>
       <svg x="-40" y="-40" width="80" height="80" viewBox="0 0 96 96" overflow="hidden">
         <g>
-          <animateTransform attributeName="transform" type="translate" begin="9s"
+          <animateTransform attributeName="transform" type="translate" begin="3.5s;7.3s"
             dur=".8s" calcMode="discrete" values="{';'.join(poses)}"/>
           <use xlink:href="#sheet"/>
         </g>
@@ -70,7 +70,7 @@ def build(sheet):
         <g>
           <animateTransform attributeName="transform" type="scale" begin=".61s" dur=".14s"
             values="1 1;1 .08;1 1"/>
-          <animateTransform attributeName="transform" type="scale" begin="9.8s" dur="22s"
+          <animateTransform attributeName="transform" type="scale" begin="10.6s" dur="22s"
             repeatCount="indefinite" keyTimes="0;.233;.236;.239;.538;.541;.544;.738;.741;.744;.994;.997;1"
             values="1 1;1 1;1 .08;1 1;1 1;1 .08;1 1;1 1;1 .08;1 1;1 1;1 .08;1 1"/>
           <use xlink:href="#eyes"/>
@@ -90,10 +90,10 @@ def build(sheet):
         <animate attributeName="opacity" begin="1s" dur="2.5s" values="0;1;1;0" keyTimes="0;.06;.94;1"/>
       </use>
       <use xlink:href="#explore" opacity="0">
-        <animate attributeName="opacity" begin="3.5s" dur="3s" values="0;1;1;0" keyTimes="0;.05;.95;1"/>
+        <animate attributeName="opacity" begin="4.3s" dur="3s" values="0;1;1;0" keyTimes="0;.05;.95;1"/>
       </use>
       <use xlink:href="#question" opacity="0">
-        <animate attributeName="opacity" begin="6.5s" dur="2.5s" values="0;1;1;0" keyTimes="0;.06;.94;1"/>
+        <animate attributeName="opacity" begin="8.1s" dur="2.5s" values="0;1;1;0" keyTimes="0;.06;.94;1"/>
       </use>
     </g>
     <use class="still" xlink:href="#hello"/>
