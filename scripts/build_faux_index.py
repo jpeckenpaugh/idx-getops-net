@@ -78,23 +78,41 @@ def build(sheet):
   </defs>
   <g transform="translate(192 66)">
     <g class="motion">
-      <animateTransform attributeName="transform" type="scale" dur=".4s"
-        values="0;1.08;.98;1" keyTimes="0;.65;.88;1"/>
-      <svg x="-40" y="-40" width="80" height="80" viewBox="0 0 96 96" overflow="hidden">
+      <!-- Smooth closed drift; roll and depth run on separate clocks. -->
+      <animateMotion dur="18.7s" repeatCount="indefinite" rotate="0"
+        path="M0 0 C1 -1.6 2.1 -3.5 2.7 -2.3
+              C3.3 -1.1 1.4 2.9 .1 3
+              C-1.2 3.1 -2.8 -.7 -2.1 -2
+              C-1.4 -3.3 .9 -1.9 .5 -.5
+              C.1 .9 -1.9 3.4 -2.1 2.7
+              C-2.3 2 -1 1.6 0 0"/>
+      <animateTransform attributeName="transform" type="rotate" dur="13.1s"
+        values="-1.4;1.6;-1.4" keyTimes="0;.54;1" calcMode="spline"
+        keySplines=".42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/>
+      <g>
+        <animateTransform attributeName="transform" type="scale" dur="11.3s"
+          values="1.012;.988;1.012" keyTimes="0;.46;1" calcMode="spline"
+          keySplines=".42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/>
         <g>
-          <animateTransform attributeName="transform" type="translate" begin="{clock:g}s"
-            dur="{spin_duration:g}s" calcMode="discrete" values="{';'.join(poses)}"/>
-          <use xlink:href="#sheet"/>
-        </g>
-      </svg>
-      <g transform="scale(1.53846)">
-        <g>
-          <animateTransform attributeName="transform" type="scale" begin="{blinks}" dur=".18s"
-            values="1 1;1 .08;1 1"/>
-          <animateTransform attributeName="transform" type="scale" begin="{clock + spin_duration:g}s" dur="22s"
-            repeatCount="indefinite" keyTimes="0;.233;.236;.239;.538;.541;.544;.738;.741;.744;.994;.997;1"
-            values="1 1;1 1;1 .08;1 1;1 1;1 .08;1 1;1 1;1 .08;1 1;1 1;1 .08;1 1"/>
-          <use xlink:href="#eyes"/>
+          <animateTransform attributeName="transform" type="scale" dur=".4s"
+            values="0;1.08;.98;1" keyTimes="0;.65;.88;1"/>
+          <svg x="-40" y="-40" width="80" height="80" viewBox="0 0 96 96" overflow="hidden">
+            <g>
+              <animateTransform attributeName="transform" type="translate" begin="{clock:g}s"
+                dur="{spin_duration:g}s" calcMode="discrete" values="{';'.join(poses)}"/>
+              <use xlink:href="#sheet"/>
+            </g>
+          </svg>
+          <g transform="scale(1.53846)">
+            <g>
+              <animateTransform attributeName="transform" type="scale" begin="{blinks}" dur=".18s"
+                values="1 1;1 .08;1 1"/>
+              <animateTransform attributeName="transform" type="scale" begin="{clock + spin_duration:g}s" dur="22s"
+                repeatCount="indefinite" keyTimes="0;.233;.236;.239;.538;.541;.544;.738;.741;.744;.994;.997;1"
+                values="1 1;1 1;1 .08;1 1;1 1;1 .08;1 1;1 1;1 .08;1 1;1 1;1 .08;1 1"/>
+              <use xlink:href="#eyes"/>
+            </g>
+          </g>
         </g>
       </g>
     </g>
