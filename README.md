@@ -165,3 +165,18 @@ alter it.
 ```sh
 cargo test --workspace
 ```
+
+## GitHub profile mascot
+
+Build the self-contained SVG from Lodolite Studio's transparent 48-pose sheet.
+With the three sibling checkouts and Python 3 plus libwebp's cwebp installed,
+run from this repository:
+
+```sh
+python3 scripts/build_faux_index.py ../lodolite-studio/index-cube.webp ../jpeckenpaugh/assets/faux-index.svg
+```
+
+The profile README supplies the link to https://lodolite.studio/. The SVG uses
+SMIL for one greeting and spin, then repeats only the blink sequence. Reduced
+motion shows the greeting and resting pose. To check a new build, view the
+README on GitHub in both themes and verify the eyes stay upright during the turn.
