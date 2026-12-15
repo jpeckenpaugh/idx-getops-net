@@ -1,0 +1,7 @@
+{
+  "id": "cupcake",
+  "host": "cupcake.livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "game",
+  "module": "experiences/cupcake.js"
+}

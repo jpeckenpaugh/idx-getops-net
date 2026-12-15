@@ -1,0 +1,21 @@
+{
+  "id": "rooftop",
+  "host": "rj.livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "game",
+  "module": "experiences/demo-game.js",
+  "config": {
+    "id": "rooftop",
+    "api": "rooftopRush",
+    "eventName": "rooftopRush:event",
+    "title": "Rooftop Rush",
+    "blurb": "A three-lane endless runner across procedural rooftops, gaps, vents, and overhead bars.",
+    "controls": "Left/Right switch lanes, Up or Space jumps, Down ducks. INDEX can run a short stretch.",
+    "demoLabel": "Start a run",
+    "welcome": "I'm INDEX. I can run the rooftops for a bit.",
+    "playingNote": "INDEX is running the rooftops — press a key or click to take over.",
+    "avatar": "game",
+    "startMethod": "startDemo",
+    "stopMethod": "stopDemo"
+  }
+}

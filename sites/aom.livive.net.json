@@ -1,0 +1,21 @@
+{
+  "id": "aom",
+  "host": "aom.livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "game",
+  "module": "experiences/demo-game.js",
+  "config": {
+    "id": "aom",
+    "api": "ageOfMycology",
+    "eventName": "ageOfMycology:event",
+    "title": "Age of Mycology",
+    "blurb": "A cavern base-builder: explore, harvest lumen, and grow a fungal civilization.",
+    "controls": "WASD or arrow keys move, B opens the build menu, Enter/Esc opens options. INDEX uses the game's built-in AutoGuide.",
+    "demoLabel": "Start AutoGuide",
+    "welcome": "I'm INDEX. I can start AutoGuide and let the colony explore.",
+    "playingNote": "INDEX is following AutoGuide — press any key or click to take over.",
+    "avatar": "game",
+    "startMethod": "startDemo",
+    "stopMethod": "stopDemo"
+  }
+}

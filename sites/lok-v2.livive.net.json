@@ -1,0 +1,21 @@
+{
+  "id": "lokarta",
+  "host": "lok-v2.livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "game",
+  "module": "experiences/demo-game.js",
+  "config": {
+    "id": "lokarta",
+    "api": "lokarta",
+    "eventName": "lokarta:event",
+    "title": "Lokarta",
+    "blurb": "A full dungeon RPG: explore the crypt, claim starter gear, and fight your way down.",
+    "controls": "WASD or arrows move, attack with your weapon and spell slots. INDEX can run a scripted delve.",
+    "demoLabel": "Start a delve",
+    "welcome": "I'm INDEX. I can run a scripted delve into the crypt for you.",
+    "playingNote": "INDEX is delving into the crypt — press a key or click to take over.",
+    "avatar": "game",
+    "startMethod": "startDemo",
+    "stopMethod": "stopDemo"
+  }
+}

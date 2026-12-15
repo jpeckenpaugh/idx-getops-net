@@ -1,0 +1,7 @@
+{
+  "id": "cde",
+  "host": "cde.seekdepth.org",
+  "defaultAvatar": "ai-ml",
+  "eyesOnly": true,
+  "module": "experiences/cde.js"
+}

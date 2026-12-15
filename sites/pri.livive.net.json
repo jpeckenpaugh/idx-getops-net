@@ -1,0 +1,22 @@
+{
+  "id": "princess",
+  "host": "pri.livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "education",
+  "module": "experiences/demo-game.js",
+  "config": {
+    "id": "princess",
+    "api": "princess",
+    "eventName": "princess:event",
+    "title": "Princess Play Time",
+    "blurb": "A princess play studio: dress up, decorate, play piano, and follow story episodes.",
+    "controls": "Click the tabs and choices. INDEX can run a short guided story tour.",
+    "demoLabel": "Take a story tour",
+    "welcome": "I'm INDEX. I can walk you through a short story.",
+    "playingNote": "INDEX is taking a story tour — click or press any key to take over.",
+    "avatar": "education",
+    "outcomeMode": "tour",
+    "startMethod": "startTour",
+    "stopMethod": "stopTour"
+  }
+}

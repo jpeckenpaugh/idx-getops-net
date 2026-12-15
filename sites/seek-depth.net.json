@@ -1,0 +1,7 @@
+{
+  "id": "seekdepth-game",
+  "host": "seek-depth.net",
+  "defaultAvatar": "game",
+  "eyesOnly": "unlessEmbed",
+  "module": "experiences/seekdepth-game.js"
+}

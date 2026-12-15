@@ -1,0 +1,7 @@
+{
+  "id": "sm3",
+  "host": "sm3.seekdepth.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "ai-ml",
+  "module": "experiences/sm3.js"
+}

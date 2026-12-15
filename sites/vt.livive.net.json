@@ -1,0 +1,21 @@
+{
+  "id": "vacuum",
+  "host": "vt.livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "game",
+  "module": "experiences/demo-game.js",
+  "config": {
+    "id": "vacuum",
+    "api": "vacuumTown",
+    "eventName": "vacuumTown:event",
+    "title": "Vacuum Town",
+    "blurb": "Steer a hungry hole through a procedurally generated town and swallow everything in sight.",
+    "controls": "Arrow keys, WASD, mouse, or touch to move. INDEX can steer a short round.",
+    "demoLabel": "Start eating",
+    "welcome": "I'm INDEX. I can steer a round and see how much we can swallow.",
+    "playingNote": "INDEX is steering the hole — move or click to take over.",
+    "avatar": "game",
+    "startMethod": "startDemo",
+    "stopMethod": "stopDemo"
+  }
+}

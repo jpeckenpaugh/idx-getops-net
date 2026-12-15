@@ -1,0 +1,21 @@
+{
+  "id": "lunar",
+  "host": "lunar.livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "ai-ml",
+  "module": "experiences/demo-game.js",
+  "config": {
+    "id": "lunar",
+    "api": "lunarLander",
+    "eventName": "lunarLander:event",
+    "title": "LunarLander Policy Lab",
+    "blurb": "A browser LunarLander cabinet with nine trained pilots. Watch a policy land, or take the controls yourself.",
+    "controls": "Arrow keys fly the lander. Or let INDEX run the cabinet's own policy demo.",
+    "demoLabel": "Watch a landing",
+    "welcome": "I'm INDEX. I can run one of the cabinet's trained landers for you.",
+    "playingNote": "INDEX is flying a policy demo — press any key or click to take over.",
+    "avatar": "ai-ml",
+    "startMethod": "startDemo",
+    "stopMethod": "stopDemo"
+  }
+}

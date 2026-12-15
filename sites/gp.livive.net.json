@@ -1,0 +1,21 @@
+{
+  "id": "gamepending",
+  "host": "gp.livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "game",
+  "module": "experiences/demo-game.js",
+  "config": {
+    "id": "gamepending",
+    "api": "gamePending",
+    "eventName": "gamePending:event",
+    "title": "Game Pending",
+    "blurb": "A side-scrolling arena shooter with procedural arenas, three weapons, and tiered power-ups.",
+    "controls": "A/D or arrows move, X jumps, Space or click shoots. INDEX can run a short demo.",
+    "demoLabel": "Start a run",
+    "welcome": "I'm INDEX. I can take a run through the arena for you.",
+    "playingNote": "INDEX is playing the arena — press a key or click to take over.",
+    "avatar": "game",
+    "startMethod": "startDemo",
+    "stopMethod": "stopDemo"
+  }
+}

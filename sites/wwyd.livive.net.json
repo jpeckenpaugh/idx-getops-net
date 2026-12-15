@@ -1,0 +1,22 @@
+{
+  "id": "wwyd",
+  "host": "wwyd.livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "education",
+  "module": "experiences/demo-game.js",
+  "config": {
+    "id": "wwyd",
+    "api": "wwyd",
+    "eventName": "wwyd:event",
+    "title": "What Would You Do?",
+    "blurb": "A cozy day-planning story. Pick a day, follow the plan, and make choices.",
+    "controls": "Click objects, use the day plan, and advance the ring. INDEX can walk through a short day.",
+    "demoLabel": "Watch a day",
+    "welcome": "I'm INDEX. I can walk through a day for you.",
+    "playingNote": "INDEX is walking through a day — click or press any key to take over.",
+    "avatar": "education",
+    "outcomeMode": "tour",
+    "startMethod": "startTour",
+    "stopMethod": "stopTour"
+  }
+}

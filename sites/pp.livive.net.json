@@ -1,0 +1,22 @@
+{
+  "id": "playpark",
+  "host": "pp.livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "games",
+  "module": "experiences/demo-game.js",
+  "config": {
+    "id": "playpark",
+    "api": "playPark",
+    "eventName": "playpark:event",
+    "title": "Play Park",
+    "blurb": "A cozy social park: walk around, meet neighbours, and play minigames.",
+    "controls": "WASD or arrow keys move, E interacts. INDEX can greet a neighbour and start a game.",
+    "demoLabel": "Meet a neighbour",
+    "welcome": "I'm INDEX. I can introduce you to a neighbour and start a game.",
+    "playingNote": "INDEX is touring the park — move or click to take over.",
+    "avatar": "games",
+    "outcomeMode": "tour",
+    "startMethod": "startTour",
+    "stopMethod": "stopTour"
+  }
+}

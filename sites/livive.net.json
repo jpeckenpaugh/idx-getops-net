@@ -1,0 +1,7 @@
+{
+  "id": "livive",
+  "host": "livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "web-apps",
+  "module": "experiences/livive.js"
+}

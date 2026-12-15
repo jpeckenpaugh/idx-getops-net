@@ -1,0 +1,6 @@
+{
+  "id": "lodolite-studio",
+  "host": "lodolite.studio",
+  "defaultAvatar": "web-apps",
+  "module": "experiences/lodolite-studio.js"
+}

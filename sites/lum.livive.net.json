@@ -1,0 +1,22 @@
+{
+  "id": "lumentera",
+  "host": "lum.livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "game",
+  "module": "experiences/demo-game.js",
+  "config": {
+    "id": "lumentera",
+    "api": "lumentera",
+    "eventName": "lumentera:event",
+    "title": "Lumentera",
+    "blurb": "A four-world elemental platformer: run, jump, and use each hero's ability to restore the kingdoms.",
+    "controls": "Arrow keys or A/D move, Space jumps, Down pounds or rains, Up uses the air ability, Ctrl fires. INDEX can run a short demo.",
+    "demoLabel": "Run a demo",
+    "welcome": "I'm INDEX. I can run a short platforming demo through Lume.",
+    "playingNote": "INDEX is running through Lume — press a key or click to take over.",
+    "avatar": "game",
+    "eventFilterMode": "lose-only-lives-exhausted",
+    "startMethod": "startDemo",
+    "stopMethod": "stopDemo"
+  }
+}
