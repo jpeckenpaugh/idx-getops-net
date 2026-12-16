@@ -1,4 +1,5 @@
 export function createExperience(ctx, siteConfig) {
+  // v2: cache-bust bump
   const { chip, IS_INDEX_EMBED } = ctx;
 
   const GAME_CONTEXT =
