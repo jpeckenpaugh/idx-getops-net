@@ -3,12 +3,22 @@
     return;
   }
 
+  let resolveIdxReady = () => {};
+  window.idxReady = new Promise((resolve) => {
+    resolveIdxReady = resolve;
+  });
+
+  // A site can opt into its own experience on aliases and local previews.
+  const siteHost = document.currentScript?.dataset.idxSite || location.hostname;
   const SCRIPT_SRC =
     (document.currentScript && document.currentScript.src) ||
     "https://idx.getops.net/idx.js";
   const SCRIPT_URL = new URL(SCRIPT_SRC, window.location.href);
   const SCRIPT_BASE_URL = new URL(".", SCRIPT_URL).href;
   const SCRIPT_VERSION_QUERY = SCRIPT_URL.search || "";
+  const CONFIG_TIMEOUT_MS = 1500;
+  const MODULE_TIMEOUT_MS = 1500;
+  const SKIN_READY_TIMEOUT_MS = 1500;
 
   const NETWORK_HOSTS = new Set([
     "getops.net",
@@ -41,8 +51,9 @@
     "seekdepth.org",
   ]);
   const PAGE_PARAMS = new URLSearchParams(window.location.search);
+  const IS_IFRAME = window.self !== window.top;
   const IS_INDEX_EMBED =
-    window.self !== window.top && Boolean(PAGE_PARAMS.get("index_embed"));
+    IS_IFRAME && Boolean(PAGE_PARAMS.get("index_embed"));
   const EMBED_AUTOSTART =
     IS_INDEX_EMBED && PAGE_PARAMS.get("autostart") === "1";
   const EMBED_PROJECTS = {
@@ -318,7 +329,7 @@
 
   const avatarShapeKey = () =>
     avatarShapeKeyForSource(
-      `${location.hostname}${location.pathname}`,
+      `${siteHost}${location.pathname}`,
     ) || "diamond";
 
   const avatarShapeKeyForLink = (value) => {
@@ -428,6 +439,18 @@
       }
     });
 
+  async function withTimeout(promise, ms) {
+    let timer;
+    try {
+      return await Promise.race([
+        promise,
+        new Promise(resolve => { timer = setTimeout(() => resolve(null), ms); }),
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   /**
    * Page/app experience modules.
    *
@@ -443,7 +466,7 @@
     if (normalizedHost.endsWith(".seek-depth.net")) {
       normalizedHost = "seek-depth.net";
     }
-    if (!normalizedHost) {
+    if (!/^[a-z0-9.-]+$/.test(normalizedHost)) {
       return null;
     }
     try {
@@ -451,11 +474,19 @@
         "sites/" + normalizedHost + ".json" + SCRIPT_VERSION_QUERY,
         SCRIPT_BASE_URL,
       ).href;
-      const res = await fetch(configUrl, { credentials: "omit" });
-      if (!res.ok) {
+      const siteConfig = await withTimeout(
+        (async () => {
+          const res = await fetch(configUrl, { credentials: "omit" });
+          if (!res.ok) {
+            return null;
+          }
+          return res.json();
+        })(),
+        CONFIG_TIMEOUT_MS,
+      );
+      if (!siteConfig) {
         return null;
       }
-      const siteConfig = await res.json();
       if (
         Array.isArray(siteConfig.paths) &&
         !siteConfig.paths.includes(path)
@@ -473,8 +504,8 @@
         siteConfig.module + SCRIPT_VERSION_QUERY,
         SCRIPT_BASE_URL,
       ).href;
-      const mod = await import(modUrl);
-      if (typeof mod.createExperience !== "function") {
+      const mod = await withTimeout(import(modUrl), MODULE_TIMEOUT_MS);
+      if (!mod || typeof mod.createExperience !== "function") {
         return null;
       }
       return {
@@ -627,13 +658,7 @@
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const transitionMs = reduceMotion ? 0 : 500;
     const baseAvatarShapeKey = avatarShapeKey();
-    const experienceDefinition = await loadSiteExperience(
-      location.hostname,
-      location.pathname,
-    );
-    const eyesOnlyEntry = Boolean(
-      experienceDefinition && experienceDefinition.eyesOnly,
-    );
+    const loadingExperience = loadSiteExperience(siteHost, location.pathname);
     const initialAvatarShape = sampleAvatarShape(
       AVATAR_SHAPES[baseAvatarShapeKey],
     );
@@ -641,6 +666,8 @@
 
     const host = document.createElement("div");
     host.id = "idx-agent";
+    host.style.setProperty("--idx-avatar-size", `${IS_IFRAME ? 52 : 104}px`);
+    if (IS_IFRAME) host.setAttribute("data-in-frame", "");
     if (IS_INDEX_EMBED) {
       host.setAttribute("data-embedded", "");
     }
@@ -1475,8 +1502,8 @@
           --avatar-base: #c6cfdb;
           --avatar-edge: #a4b1c3;
           --avatar-glow: rgba(15, 23, 42, .2);
-          width: 104px;
-          height: 104px;
+          width: var(--idx-avatar-size, 104px);
+          height: var(--idx-avatar-size, 104px);
           padding: 0;
           border: 0;
           background: transparent;
@@ -1489,22 +1516,63 @@
         .mascot:hover {
           transform: translateY(-1px) scale(1.02);
         }
+        :host([data-in-frame]) .mascot:hover {
+          transform: translateY(-1px);
+        }
         .mascot:active {
           transform: translateY(0) scale(.99);
         }
-        :host([data-embedded]) .mascot {
-          scale: .6;
+        .mascot.is-entering {
+          position: relative;
+          width: 26px;
+          height: 26px;
           transform-origin: bottom right;
-        }
-        .mascot.is-eyes-only {
           filter: none;
         }
-        .mascot.is-eyes-only .avatar-body-group,
-        .mascot.is-eyes-only .accessory {
+        .mascot.is-entering::after {
+          content: "";
+          position: absolute;
+          inset: -10px;
+        }
+        .mascot.is-entering .eyes {
+          opacity: 1;
+          filter: drop-shadow(0 0 3px rgba(255, 255, 255, .5));
+        }
+        .mascot.is-entering > canvas,
+        .mascot.is-entering .avatar-body-group,
+        .mascot.is-entering .accessory {
           opacity: 0;
         }
-        .mascot.is-eyes-only .eyes {
-          filter: drop-shadow(0 0 3px rgba(255, 255, 255, .5));
+        .mascot.is-entering.is-entrance-play {
+          animation: idx-entrance-grow 800ms cubic-bezier(.45, 0, .2, 1) 300ms both;
+        }
+        .mascot.is-entering.is-entrance-play > canvas,
+        .mascot.is-entering.is-entrance-play .avatar-body-group,
+        .mascot.is-entering.is-entrance-play .accessory {
+          animation: idx-entrance-body 300ms ease both;
+        }
+        @keyframes idx-entrance-body {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+        @keyframes idx-entrance-grow {
+          0% {
+            width: 26px;
+            height: 26px;
+            transform: translate3d(0, 0, 0);
+          }
+          45% {
+            transform: translate3d(0, -5px, 0);
+          }
+          100% {
+            width: var(--idx-avatar-size, 104px);
+            height: var(--idx-avatar-size, 104px);
+            transform: translate3d(0, 0, 0);
+          }
         }
         .mascot:focus-visible {
           outline: 2px solid #2563eb;
@@ -1533,7 +1601,11 @@
             transition: none;
           }
           .mascot.is-driving .mouth-line,
-          .mascot.is-driving .mouth-smirk {
+          .mascot.is-driving .mouth-smirk,
+          .mascot.is-entering,
+          .mascot.is-entering.is-entrance-play,
+          .mascot.is-entering .avatar-body-group,
+          .mascot.is-entering .accessory {
             animation: none;
           }
         }
@@ -1552,7 +1624,7 @@
             <span aria-hidden="true">↺</span> Start over
           </button>
         </div>
-        <button class="mascot" type="button" aria-label="INDEX, network assistant">
+        <button class="mascot is-entering" type="button" aria-label="INDEX, network assistant">
           <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
             <defs>
               <radialGradient id="idx-avatar-gloss" cx="34%" cy="28%" r="72%">
@@ -1630,9 +1702,6 @@
     const homeButton = shadow.querySelector(".bubble-home");
     const content = shadow.querySelector(".bubble-content");
     const mascot = shadow.querySelector(".mascot");
-    if (eyesOnlyEntry) {
-      mascot.classList.add("is-eyes-only");
-    }
     const eyes = shadow.querySelector(".eyes");
     const accessory = shadow.querySelector("#idx-accessory");
     const tip = shadow.querySelector(".tip");
@@ -1651,6 +1720,24 @@
     const avatarShade = shadow.querySelector(".avatar-shade");
     const avatarGloss = shadow.querySelector(".avatar-gloss");
     const avatarFrame = shadow.querySelector(".avatar-frame");
+
+    // The host is ready before remote configuration. Keep the staged eyes
+    // usable while the site loads, and replay a single early activation.
+    let pendingActivation = false;
+    const queueActivation = () => { pendingActivation = true; };
+    mascot.addEventListener("click", queueActivation);
+    let settle;
+    host.idxSettled = new Promise(resolve => { settle = resolve; });
+    let finished = false;
+    let entranceTimer;
+    function finishEntrance() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(entranceTimer);
+      mascot.classList.remove("is-entering", "is-entrance-play");
+      settle(host);
+      window.dispatchEvent(new CustomEvent("idx:settled", { detail: { host } }));
+    }
 
     let gameNoteTimer = 0;
     let gameNoteHandler = null;
@@ -3614,6 +3701,9 @@
       openAssistant();
     }
 
+    const experienceDefinition = await loadingExperience;
+    // Legacy eyesOnly controls the first interaction, independently of appearance.
+    const eyesOnlyEntry = Boolean(experienceDefinition?.eyesOnly);
     if (experienceDefinition) {
       activeExperience = experienceDefinition.create({
         navigate,
@@ -3775,7 +3865,6 @@
         activeExperience.onWake();
       }
       avatarAwake = true;
-      mascot.classList.remove("is-eyes-only");
       hideGameNote();
       if (activeExperience) {
         activeExperience.open();
@@ -3784,7 +3873,9 @@
       }
     };
 
+    mascot.removeEventListener("click", queueActivation);
     mascot.addEventListener("click", () => {
+      finishEntrance();
       if (!avatarAwake) {
         wakeAvatar();
         return;
@@ -3795,6 +3886,7 @@
       if (event.pointerType === "touch") {
         return;
       }
+      finishEntrance();
       wakeAvatar();
     });
 
@@ -3988,8 +4080,31 @@
     if (activeExperience) {
       activeExperience.mount();
     } else if (!(seen || fromNetwork)) {
-      beginConversation();
+      host.idxSettled.then(() => {
+        if (!dismissed && bubble.hidden && !pendingActivation) beginConversation();
+      });
     }
+
+    resolveIdxReady(host);
+    window.dispatchEvent(new CustomEvent("idx:ready", { detail: { host } }));
+    // Let skin subscribers register their asset promise before inspecting it.
+    await Promise.resolve();
+    if (pendingActivation) mascot.click();
+    if (host.idxSkinReady) {
+      await withTimeout(host.idxSkinReady, SKIN_READY_TIMEOUT_MS).catch(() => {});
+    }
+    window.dispatchEvent(new CustomEvent("idx:skin-ready", { detail: { host } }));
+    if (finished || reduceMotion) {
+      finishEntrance();
+      return;
+    }
+    mascot.addEventListener("animationend", event => {
+      if (event.animationName === "idx-entrance-grow") finishEntrance();
+    });
+    mascot.classList.add("is-entrance-play");
+    window.dispatchEvent(new CustomEvent("idx:entrance-start", { detail: { host } }));
+    // Also settle if CSS animations are disabled or interrupted.
+    entranceTimer = window.setTimeout(finishEntrance, 1250);
   }
 
   if (document.readyState === "loading") {

@@ -47,7 +47,7 @@ pub fn render_network_page_with_landing(
     out.push_str("<meta charset=\"utf-8\">\n");
     out.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
     out.push_str("<link rel=\"icon\" href=\"favicon.ico\" sizes=\"any\">\n");
-    out.push_str("<script src=\"https://idx.getops.net/idx.js?v=80\" defer></script>\n");
+    out.push_str("<script src=\"https://idx.getops.net/idx.js?v=81\" defer></script>\n");
     out.push_str(&format!("<title>{page_title}</title>\n"));
     out.push_str(&format!(
         "<meta name=\"description\" content=\"{description}\">\n"
@@ -70,7 +70,7 @@ pub fn render_network_page_with_landing(
     }
 
     out.push_str("</ul>\n</main>\n");
-    out.push_str(&render_avatar_placeholder(current_domain));
+    out.push_str(&render_avatar_placeholder());
     out.push_str("<script>\n");
     out.push_str(
         "document.querySelectorAll('details.property-details').forEach(function (item) {\n",
@@ -338,25 +338,11 @@ fn render_group(manifest: &Manifest, group: &LandingGroup, current_domain: &str)
     out
 }
 
-/// Plain, non-interactive avatar silhouette rendered before JavaScript runs.
+/// Plain, non-interactive eyes rendered before JavaScript runs.
 ///
 /// `idx.js` removes this staged element after it mounts the interactive avatar.
-fn render_avatar_placeholder(current_domain: &str) -> String {
-    let domain = current_domain.to_ascii_lowercase();
-    let shape = if domain.contains("lodolite") {
-        "<polygon points=\"32.08,3.30 42.62,9.38 48.70,19.92 48.70,32.08 42.62,42.62 32.08,48.70 19.92,48.70 9.38,42.62 3.30,32.08 3.30,19.92 9.38,9.38 19.92,3.30\" fill=\"#c6cfdb\" stroke=\"#a4b1c3\" stroke-width=\"2\" stroke-linejoin=\"round\"></polygon>"
-    } else if domain.contains("seekdepth") || domain.contains("seek-depth") {
-        "<circle cx=\"26\" cy=\"26\" r=\"23.5\" fill=\"#c6cfdb\" stroke=\"#a4b1c3\" stroke-width=\"2\"></circle>"
-    } else if domain.contains("livive") || domain.contains("livibe") {
-        "<polygon points=\"26,2.5 49.5,26 26,49.5 2.5,26\" fill=\"#c6cfdb\" stroke=\"#a4b1c3\" stroke-width=\"2\" stroke-linejoin=\"round\"></polygon>"
-    } else if domain.contains("getops") {
-        "<polygon points=\"26,3 48.5,45.5 3.5,45.5\" fill=\"#c6cfdb\" stroke=\"#a4b1c3\" stroke-width=\"2\" stroke-linejoin=\"round\"></polygon>"
-    } else {
-        "<polygon points=\"26,2.5 49.5,26 26,49.5 2.5,26\" fill=\"#c6cfdb\" stroke=\"#a4b1c3\" stroke-width=\"2\" stroke-linejoin=\"round\"></polygon>"
-    };
-    format!(
-        "<div id=\"idx-avatar-stage\" aria-hidden=\"true\" style=\"position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:999998;width:104px;height:104px;line-height:0;pointer-events:none\"><svg viewBox=\"0 0 52 52\" aria-hidden=\"true\" focusable=\"false\" style=\"display:block;width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(15,23,42,.2))\">{shape}</svg></div>\n"
-    )
+fn render_avatar_placeholder() -> String {
+    "<div id=\"idx-avatar-stage\" aria-hidden=\"true\" style=\"position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:999998;width:26px;height:26px;line-height:0;pointer-events:none\"><svg viewBox=\"0 0 52 52\" aria-hidden=\"true\" focusable=\"false\" style=\"display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 3px rgba(255,255,255,.5))\"><circle cx=\"20\" cy=\"26\" r=\"2.6\" fill=\"#0a0b0e\"></circle><circle cx=\"32\" cy=\"26\" r=\"2.6\" fill=\"#0a0b0e\"></circle></svg></div>\n".to_string()
 }
 
 fn escape_html(value: &str) -> String {
@@ -398,7 +384,7 @@ mod tests {
         assert!(first.contains("getops.net"));
         assert!(first.contains("<link rel=\"icon\" href=\"favicon.ico\" sizes=\"any\">"));
         assert!(
-            first.contains("<script src=\"https://idx.getops.net/idx.js?v=80\" defer></script>")
+            first.contains("<script src=\"https://idx.getops.net/idx.js?v=81\" defer></script>")
         );
         assert!(first.contains("<title>getops.net — SeekDepth Network</title>"));
         assert!(!first.contains("Coming Soon"));
@@ -486,21 +472,22 @@ mod tests {
     }
 
     #[test]
-    fn network_page_stages_the_property_avatar_shape() {
+    fn network_page_stages_the_avatar_eyes() {
         let manifest = Manifest::from_json(SEED).unwrap();
 
-        let triangle = render_network_page(&manifest, "getops.net");
-        assert!(triangle.contains("id=\"idx-avatar-stage\""));
-        assert!(triangle.contains("points=\"26,3 48.5,45.5 3.5,45.5\""));
-
-        let diamond = render_network_page(&manifest, "livive.org");
-        assert!(diamond.contains("points=\"26,2.5 49.5,26 26,49.5 2.5,26\""));
-
-        let dodecagon = render_network_page(&manifest, "lodolite.net");
-        assert!(dodecagon.contains("32.08,3.30 42.62,9.38"));
-
-        let circle = render_network_page(&manifest, "seekdepth.net");
-        assert!(circle.contains("<circle cx=\"26\" cy=\"26\" r=\"23.5\""));
+        for domain in ["getops.net", "livive.org", "lodolite.net", "seekdepth.net"] {
+            let page = render_network_page(&manifest, domain);
+            assert!(page.contains("id=\"idx-avatar-stage\""));
+            assert!(page.contains("width:26px;height:26px"));
+            assert!(
+                page.contains("<circle cx=\"20\" cy=\"26\" r=\"2.6\" fill=\"#0a0b0e\"></circle>")
+            );
+            assert!(
+                page.contains("<circle cx=\"32\" cy=\"26\" r=\"2.6\" fill=\"#0a0b0e\"></circle>")
+            );
+            assert!(!page.contains("points=\"26,3 48.5,45.5 3.5,45.5\""));
+            assert!(!page.contains("32.08,3.30 42.62,9.38"));
+        }
     }
 
     #[test]
