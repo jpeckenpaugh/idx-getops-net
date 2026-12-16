@@ -33,6 +33,7 @@ jobs:
       - name: Check network agent syntax
         run: |
           node --check idx.js
+          node --test scripts/idx-singleton.test.mjs
           for f in experiences/*.js; do
             node --check "$f"
           done

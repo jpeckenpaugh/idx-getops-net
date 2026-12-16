@@ -1,9 +1,17 @@
 (() => {
-  if (window.__IDX_AGENT__ || document.getElementById("idx-agent")) {
+  // Claim this document before registering DOMContentLoaded or starting any
+  // work. A deferred second copy must leave the first copy's promise intact.
+  // Older builds publish idxReady before they set __IDX_AGENT__.
+  if (
+    window.__IDX_AGENT__ ||
+    typeof window.idxReady?.then === "function" ||
+    document.getElementById("idx-agent")
+  ) {
     return;
   }
 
-  let resolveIdxReady = () => {};
+  window.__IDX_AGENT__ = true;
+  let resolveIdxReady;
   window.idxReady = new Promise((resolve) => {
     resolveIdxReady = resolve;
   });
@@ -651,7 +659,6 @@
     if (document.getElementById("idx-agent")) {
       return;
     }
-    window.__IDX_AGENT__ = true;
 
     const reduceMotion =
       window.matchMedia &&
