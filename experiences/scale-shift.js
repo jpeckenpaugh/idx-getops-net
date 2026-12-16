@@ -95,6 +95,10 @@ export function createExperience(ctx, siteConfig) {
     getAgentLetter() {
       return LETTER_FROM_AGENT;
     },
+    mount() {},
+    unmount() {
+      this.stopDriving();
+    },
     setSkill(nextSkill) {
       if (SKILL_LEVELS[nextSkill]) skill = nextSkill;
       return skill;
