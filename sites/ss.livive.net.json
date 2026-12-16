@@ -1,0 +1,7 @@
+{
+  "id": "scale-shift",
+  "host": "ss.livive.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "game",
+  "module": "experiences/scale-shift.js"
+}
