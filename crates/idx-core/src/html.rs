@@ -47,7 +47,7 @@ pub fn render_network_page_with_landing(
     out.push_str("<meta charset=\"utf-8\">\n");
     out.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
     out.push_str("<link rel=\"icon\" href=\"favicon.ico\" sizes=\"any\">\n");
-    out.push_str("<script src=\"https://idx.getops.net/idx.js?v=81\" defer></script>\n");
+    out.push_str("<script src=\"https://idx.getops.net/idx.js?v=09b036b\" defer></script>\n");
     out.push_str(&format!("<title>{page_title}</title>\n"));
     out.push_str(&format!(
         "<meta name=\"description\" content=\"{description}\">\n"
@@ -383,9 +383,8 @@ mod tests {
         assert!(first.contains("SeekDepth Network"));
         assert!(first.contains("getops.net"));
         assert!(first.contains("<link rel=\"icon\" href=\"favicon.ico\" sizes=\"any\">"));
-        assert!(
-            first.contains("<script src=\"https://idx.getops.net/idx.js?v=81\" defer></script>")
-        );
+        assert!(first
+            .contains("<script src=\"https://idx.getops.net/idx.js?v=09b036b\" defer></script>"));
         assert!(first.contains("<title>getops.net — SeekDepth Network</title>"));
         assert!(!first.contains("Coming Soon"));
         assert!(!first.contains("is coming soon"));
