@@ -3,5 +3,11 @@
   "host": "rubyos.lodolite.studio",
   "paths": ["/", "/index.html"],
   "defaultAvatar": "web-apps",
-  "module": "experiences/rubyos.js"
+  "module": "experiences/rubyos.js?v=rubyos-host-1",
+  "config": {
+    "id": "rubyos",
+    "title": "RubyOS",
+    "api": "RubyOSHost",
+    "eventName": "rubyos:event"
+  }
 }
