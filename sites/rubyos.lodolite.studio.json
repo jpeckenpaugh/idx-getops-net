@@ -1,0 +1,7 @@
+{
+  "id": "rubyos",
+  "host": "rubyos.lodolite.studio",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "web-apps",
+  "module": "experiences/rubyos.js"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "lterm",
+  "host": "lterm.lodolite.studio",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "dev-tools",
+  "module": "experiences/lterm.js"
+}

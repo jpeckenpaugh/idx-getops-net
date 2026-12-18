@@ -1,0 +1,6 @@
+{
+  "id": "ldlt-arm",
+  "host": "arm.lodolite.studio",
+  "defaultAvatar": "web-apps",
+  "module": "experiences/ldlt-arm.js"
+}
