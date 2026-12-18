@@ -348,22 +348,7 @@ export function createExperience(ctx, siteConfig) {
   `;
   };
 
-  const runPanel = () => {
-    const snapshot = getSnapshot();
-    if (!snapshot) {
-      return `
-    <div class="prompt">RubyOS run</div>
-    <p class="experience-copy" data-rubyos-run-status role="status">The RubyOS hypervisor bridge isn't available yet. Launching devices and driving scenarios needs the page's bridge; you can still focus or full-screen any instance canvas on the page.</p>
-    ${panelChips([
-      { action: "panel:home", label: "Launch devices" },
-      { action: "panel:scenarios", label: "Scenarios" },
-      { action: "focus-screen", label: "Focus screen" },
-      { action: "fullscreen", label: "Full screen" },
-      { action: "network", label: "Other projects" },
-    ])}
-  `;
-    }
-
+  const runView = (snapshot) => {
     const phase = text(snapshot.phase, 32) || "idle";
     const paused = Boolean(snapshot.paused) || phase === "paused";
     const ended =
@@ -399,14 +384,12 @@ export function createExperience(ctx, siteConfig) {
         ? `<li>${escape(views.join(", "))} (booting or not ready)</li>`
         : "<li>No instances reported yet.</li>";
 
-    const progress =
-      stepIndex != null || stepCount != null || stepLabel
-        ? `<p class="experience-copy" data-rubyos-step>Step ${
-            stepIndex != null ? escape(stepIndex) : "?"
-          } / ${stepCount != null ? escape(stepCount) : "?"}${
-            stepLabel ? ` — ${escape(stepLabel)}` : ""
-          }</p>`
-        : "";
+    const hasProgress = stepIndex != null || stepCount != null || stepLabel;
+    const stepText = hasProgress
+      ? `Step ${stepIndex != null ? stepIndex : "?"} / ${
+          stepCount != null ? stepCount : "?"
+        }${stepLabel ? ` — ${stepLabel}` : ""}`
+      : "";
 
     const actions = [];
     if (paused || phase === "paused") {
@@ -425,17 +408,50 @@ export function createExperience(ctx, siteConfig) {
     actions.push({ action: "panel:home", label: "Launch / home" });
     actions.push({ action: "panel:scenarios", label: "Scenarios" });
 
+    return {
+      phase,
+      paused,
+      ended,
+      heading,
+      statusCopy,
+      scenarioText: scenarioName || scenarioId || "none",
+      deviceRows,
+      hasProgress,
+      stepText,
+      actions,
+    };
+  };
+
+  const runPanel = () => {
+    const snapshot = getSnapshot();
+    if (!snapshot) {
+      return `
+    <div class="prompt">RubyOS run</div>
+    <p class="experience-copy" data-rubyos-run-status role="status">The RubyOS hypervisor bridge isn't available yet. Launching devices and driving scenarios needs the page's bridge; you can still focus or full-screen any instance canvas on the page.</p>
+    ${panelChips([
+      { action: "panel:home", label: "Launch devices" },
+      { action: "panel:scenarios", label: "Scenarios" },
+      { action: "focus-screen", label: "Focus screen" },
+      { action: "fullscreen", label: "Full screen" },
+      { action: "network", label: "Other projects" },
+    ])}
+  `;
+    }
+
+    const view = runView(snapshot);
+    const progress = `<p class="experience-copy" data-rubyos-step${view.hasProgress ? "" : " hidden"}>${escape(view.stepText)}</p>`;
+
     return `
-    <div class="prompt">${escape(heading)}</div>
-    <p class="experience-copy" data-rubyos-run-status role="status">${escape(statusCopy)}</p>
-    <p class="experience-copy" data-rubyos-run-phase>Phase: <strong>${escape(phase)}</strong>${paused ? " · paused" : ""}</p>
-    <p class="experience-copy" data-rubyos-run-scenario>Scenario: ${escape(scenarioName || scenarioId || "none")}</p>
+    <div class="prompt">${escape(view.heading)}</div>
+    <p class="experience-copy" data-rubyos-run-status role="status">${escape(view.statusCopy)}</p>
+    <p class="experience-copy" data-rubyos-run-phase>Phase: <strong>${escape(view.phase)}</strong>${view.paused ? " · paused" : ""}</p>
+    <p class="experience-copy" data-rubyos-run-scenario>Scenario: ${escape(view.scenarioText)}</p>
     ${progress}
     <div class="prompt">Devices</div>
     <ul class="experience-copy" data-rubyos-devices>
-        ${deviceRows}
+        ${view.deviceRows}
     </ul>
-    ${panelChips(actions)}
+    ${panelChips(view.actions)}
   `;
   };
 
@@ -545,9 +561,41 @@ export function createExperience(ctx, siteConfig) {
       if (typeof context.isDismissed === "function" && context.isDismissed()) {
         return;
       }
-      if (typeof context.navigate === "function") {
-        context.navigate(viewForPanel("run"), { replace: true });
+      const snapshot = getSnapshot();
+      const doc = getDocument();
+      const shadow = doc && doc.getElementById ? doc.getElementById("idx-agent")?.shadowRoot : null;
+      const statusEl = shadow ? shadow.querySelector("[data-rubyos-run-status]") : null;
+      const phaseEl = shadow ? shadow.querySelector("[data-rubyos-run-phase]") : null;
+      const scenarioEl = shadow ? shadow.querySelector("[data-rubyos-run-scenario]") : null;
+      const stepEl = shadow ? shadow.querySelector("[data-rubyos-step]") : null;
+      const devicesEl = shadow ? shadow.querySelector("[data-rubyos-devices]") : null;
+      if (!snapshot || !statusEl || !phaseEl || !scenarioEl || !stepEl || !devicesEl) {
+        // No live panel DOM (first render or test harness): re-render once.
+        if (typeof context.navigate === "function") {
+          context.navigate(viewForPanel("run"), { replace: true });
+        }
+        return;
       }
+      const view = runView(snapshot);
+      const existingActions = Array.from(
+        shadow.querySelectorAll("[data-experience-action]"),
+      ).map((node) => text(node.dataset?.experienceAction, 80));
+      const wantedActions = view.actions.map((item) => item.action);
+      if (existingActions.join("|") !== wantedActions.join("|")) {
+        // Phase changes add/remove controls; re-render the panel once.
+        if (typeof context.navigate === "function") {
+          context.navigate(viewForPanel("run"), { replace: true });
+        }
+        return;
+      }
+      // Step/device updates patch the existing DOM in place so the bubble
+      // does not fade out and back in for every host event.
+      statusEl.textContent = view.statusCopy;
+      phaseEl.innerHTML = `Phase: <strong>${escape(view.phase)}</strong>${view.paused ? " · paused" : ""}`;
+      scenarioEl.textContent = `Scenario: ${view.scenarioText}`;
+      stepEl.textContent = view.stepText;
+      stepEl.hidden = !view.hasProgress;
+      devicesEl.innerHTML = view.deviceRows;
     } catch (error) {}
   };
 
@@ -868,11 +916,15 @@ export function createExperience(ctx, siteConfig) {
     }
   };
 
+  let lastEventSeq = null;
+
   const onHostEvent = (rawEnvelope) => {
     try {
       if (!rawEnvelope || typeof rawEnvelope !== "object") return;
       if (rawEnvelope.v !== 1) return;
       if (typeof rawEnvelope.type !== "string" || !rawEnvelope.type) return;
+      if (rawEnvelope.seq != null && rawEnvelope.seq === lastEventSeq) return;
+      if (rawEnvelope.seq != null) lastEventSeq = rawEnvelope.seq;
       refreshRun();
     } catch (error) {}
   };

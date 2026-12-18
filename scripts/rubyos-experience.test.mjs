@@ -153,7 +153,7 @@ test("rubyos site config and controller contract", () => {
     host: "rubyos.lodolite.studio",
     paths: ["/", "/index.html"],
     defaultAvatar: "web-apps",
-    module: "experiences/rubyos.js?v=rubyos-host-1",
+    module: "experiences/rubyos.js?v=rubyos-host-2",
     config: {
       id: "rubyos",
       title: "RubyOS",
