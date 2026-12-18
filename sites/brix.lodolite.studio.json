@@ -1,0 +1,12 @@
+{
+  "id": "brix",
+  "host": "brix.lodolite.studio",
+  "defaultAvatar": "web-apps",
+  "module": "experiences/brix.js",
+  "config": {
+    "id": "brix",
+    "title": "Brix",
+    "api": "BrixHost",
+    "eventName": "brix:event"
+  }
+}
