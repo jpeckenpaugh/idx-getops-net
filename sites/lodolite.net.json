@@ -2,5 +2,5 @@
   "id": "lodolite-index",
   "host": "lodolite.net",
   "defaultAvatar": "web-apps",
-  "module": "experiences/lodolite-index.js"
+  "module": "experiences/lodolite-index.js?v=embed-1"
 }

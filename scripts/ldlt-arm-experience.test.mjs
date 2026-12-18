@@ -20,7 +20,7 @@ test("arm site config and controller contract", () => {
     id: "ldlt-arm",
     host: "arm.lodolite.studio",
     defaultAvatar: "web-apps",
-    module: "experiences/ldlt-arm.js",
+    module: "experiences/ldlt-arm.js?v=embed-1",
   });
   const env = createEnv({
     pathname: "/",

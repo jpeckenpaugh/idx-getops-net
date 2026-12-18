@@ -77,6 +77,8 @@ export function createExperience(ctx, siteConfig) {
     site.config && typeof site.config === "object" ? site.config : {};
 
   const SITE_ID = text(config.id || site.id || "rubyos", 64) || "rubyos";
+  const embedded = Boolean(context.IS_INDEX_EMBED);
+  const autostart = Boolean(context.EMBED_AUTOSTART);
   const TITLE = text(config.title || "RubyOS", 64) || "RubyOS";
   const API_NAME = text(config.api || "RubyOSHost", 64) || "RubyOSHost";
   const EVENT_NAME =
@@ -116,6 +118,20 @@ export function createExperience(ctx, siteConfig) {
   let unmounted = false;
   let bridgeUnsubscribe = null;
   let pageHideHandler = null;
+  let embedAutostartTimer = 0;
+  let embedAutostarted = false;
+
+  const cancelEmbedAutostart = () => {
+    try {
+      if (embedAutostartTimer) {
+        const win = getWindow();
+        if (win && typeof win.clearTimeout === "function") {
+          win.clearTimeout(embedAutostartTimer);
+        }
+      }
+    } catch (error) {}
+    embedAutostartTimer = 0;
+  };
 
   const getWindow = () => {
     try {
@@ -248,9 +264,13 @@ export function createExperience(ctx, siteConfig) {
     }
   };
 
-  const panelChips = (items) => `
+  const panelChips = (items) => {
+    const visible = embedded
+      ? items.filter((item) => item.action !== "network")
+      : items;
+    return `
     <div class="chips">
-      ${items
+      ${visible
         .map(
           (item) =>
             `<button type="button" class="chip experience-action" data-experience-action="${escape(item.action)}">${escape(item.label)}</button>`,
@@ -258,10 +278,25 @@ export function createExperience(ctx, siteConfig) {
         .join("\n      ")}
     </div>
   `;
+  };
 
   const back = `<button type="button" class="back" data-action="back">← Back</button>`;
 
+  const guestHomePanel = () => `
+    <div class="prompt">${escape(TITLE)} in the browser</div>
+    <p class="experience-copy"><strong>${escape(TITLE)}</strong> is an independent project by Largo: an operating system written in Ruby, compiled to WebAssembly by Spinel and running locally in your browser.</p>
+    ${panelChips([
+      { action: "focus-screen", label: "Focus screen" },
+      { action: "fullscreen", label: "Full screen" },
+      { action: "panel:inside", label: "What's inside?" },
+      { action: "panel:controls", label: "Controls" },
+    ])}
+  `;
+
   const homePanel = () => {
+    if (embedded) {
+      return guestHomePanel();
+    }
     const scenarios = getScenarios();
     const scenarioCards = scenarios
       .map((scenario) => {
@@ -460,7 +495,11 @@ export function createExperience(ctx, siteConfig) {
     <div class="prompt">What's inside?</div>
     <p class="experience-copy">On a PC, RubyOS's kernel boots on x86-64. Here the same Ruby kernel is compiled to WebAssembly by Spinel and runs directly in your browser. A browser hypervisor boots independent Desktop, Tablet, and Mobile instances, each in its own worker with its own screen, input, and per-instance disk namespace. Scenarios wire those instances together, while the X-ray map shows what each instance is doing.</p>
     <p class="experience-copy">The OS also has drivers for screen, keyboard, mouse, clock, sound, disk, and network. The page supplies each instance's screen framebuffer and input events, keeps each disk in browser storage, and bridges network packets to web requests. Everything inside an instance's desktop is drawn to its own canvas.</p>
-    <p class="experience-copy"><a class="detail-link primary" href="${SOURCE_URL}" target="_blank" rel="noopener noreferrer">github.com/Largo/rubyos ↗</a></p>
+    ${
+      embedded
+        ? ""
+        : `<p class="experience-copy"><a class="detail-link primary" href="${SOURCE_URL}" target="_blank" rel="noopener noreferrer">github.com/Largo/rubyos ↗</a></p>`
+    }
     ${panelChips([
       { action: "panel:controls", label: "Controls" },
       { action: "panel:limits", label: "Requirements & limits" },
@@ -861,6 +900,9 @@ export function createExperience(ctx, siteConfig) {
     try {
       const action = text(rawAction, 300);
       if (!action) return false;
+      if (embedded) {
+        cancelEmbedAutostart();
+      }
       if (action.startsWith("devices:")) {
         return launchDevices(action.slice(8));
       }
@@ -881,6 +923,9 @@ export function createExperience(ctx, siteConfig) {
         return true;
       }
       if (action === "network") {
+        if (embedded) {
+          return true;
+        }
         try {
           if (typeof context.openNetwork === "function") {
             context.openNetwork();
@@ -953,6 +998,7 @@ export function createExperience(ctx, siteConfig) {
       if (bridgeUnsubscribe) bridgeUnsubscribe();
     } catch (error) {}
     bridgeUnsubscribe = null;
+    cancelEmbedAutostart();
   };
 
   const mount = () => {
@@ -982,6 +1028,23 @@ export function createExperience(ctx, siteConfig) {
       try {
         if (typeof context.blink === "function") context.blink();
       } catch (error) {}
+      if (embedded && autostart && !embedAutostarted && !embedAutostartTimer) {
+        const win = getWindow();
+        if (win && typeof win.setTimeout === "function") {
+          embedAutostartTimer = win.setTimeout(() => {
+            embedAutostartTimer = 0;
+            if (embedAutostarted || unmounted || !mounted) return;
+            if (typeof context.isDismissed === "function" && context.isDismissed()) {
+              return;
+            }
+            embedAutostarted = true;
+            navigatePanel("home", { reset: true });
+            try {
+              if (typeof context.blink === "function") context.blink();
+            } catch (error) {}
+          }, 450);
+        }
+      }
     } catch (error) {}
   };
 
@@ -1001,6 +1064,8 @@ export function createExperience(ctx, siteConfig) {
     openOnClick: true,
     open() {
       try {
+        embedAutostarted = true;
+        cancelEmbedAutostart();
         navigatePanel("home", { reset: true });
       } catch (error) {}
     },

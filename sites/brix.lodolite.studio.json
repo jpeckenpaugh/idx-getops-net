@@ -2,7 +2,7 @@
   "id": "brix",
   "host": "brix.lodolite.studio",
   "defaultAvatar": "web-apps",
-  "module": "experiences/brix.js",
+  "module": "experiences/brix.js?v=embed-1",
   "config": {
     "id": "brix",
     "title": "Brix",

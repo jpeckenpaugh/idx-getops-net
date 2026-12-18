@@ -1,7 +1,11 @@
 export function createExperience(ctx, siteConfig) {
-  const { escapeHtml, chip } = ctx;
+  const { escapeHtml, chip, IS_INDEX_EMBED, EMBED_AUTOSTART } = ctx;
+  const embedded = Boolean(IS_INDEX_EMBED);
+  const autostart = Boolean(EMBED_AUTOSTART);
   const INTRO_KEY = "idx-lodolite-index-intro-v1";
   const STUDIO_URL = "https://lodolite.studio/";
+  let embedAutostartTimer = 0;
+  let embedAutostarted = false;
 
   const viewForPanel = (panel) => ({
     type: "experience",
@@ -71,7 +75,20 @@ export function createExperience(ctx, siteConfig) {
     </div>
   `;
 
-  const homePanel = () => `
+  const guestHomePanel = () => `
+    <div class="prompt">Lodolite crate index</div>
+    <p class="experience-copy">The crate index: deterministic, mostly <code>no_std</code> Rust crates, grouped by family. Pick a family or let me focus the filter.</p>
+    <div class="chips">
+      <button type="button" class="chip experience-action" data-experience-action="focus-filter">Browse crates</button>
+      ${familyChips()}
+    </div>
+  `;
+
+  const homePanel = () => {
+    if (embedded) {
+      return guestHomePanel();
+    }
+    return `
     <div class="prompt">Lodolite index</div>
     <p class="experience-copy">What are you looking for?</p>
     <div class="chips">
@@ -84,13 +101,15 @@ export function createExperience(ctx, siteConfig) {
       <button type="button" class="chip experience-action" data-experience-action="replay">Replay intro</button>
     </div>
   `;
+  };
 
   const render = (panel) => {
-    currentPanel = panel;
-    if (panel === "intro") {
+    const effectivePanel = embedded && panel === "intro" ? "home" : panel;
+    currentPanel = effectivePanel;
+    if (effectivePanel === "intro") {
       return { html: introPanel(), accessory: "web-apps", avatar: "web-apps" };
     }
-    if (panel === "home") {
+    if (effectivePanel === "home") {
       return { html: homePanel(), accessory: "web-apps", avatar: "web-apps" };
     }
     return null;
@@ -139,15 +158,29 @@ export function createExperience(ctx, siteConfig) {
   };
 
   const onAction = (action) => {
+    if (embedded) {
+      embedAutostarted = true;
+      if (embedAutostartTimer) {
+        window.clearTimeout(embedAutostartTimer);
+        embedAutostartTimer = 0;
+      }
+    }
     if (action === "home") {
       ctx.navigate(homeView, { reset: true });
       return;
     }
     if (action === "intro") {
+      if (embedded) {
+        ctx.navigate(homeView, { reset: true });
+        return;
+      }
       ctx.navigate(introView, { reset: true });
       return;
     }
     if (action === "replay") {
+      if (embedded) {
+        return;
+      }
       clearSeen();
       ctx.navigate(introView, { reset: true });
       markSeen();
@@ -158,11 +191,17 @@ export function createExperience(ctx, siteConfig) {
       return;
     }
     if (action === "studio") {
+      if (embedded) {
+        return;
+      }
       leaveIntro();
       window.open(STUDIO_URL, "_blank", "noopener");
       return;
     }
     if (action === "network") {
+      if (embedded) {
+        return;
+      }
       currentPanel = "network";
       ctx.openNetwork();
       return;
@@ -192,7 +231,7 @@ export function createExperience(ctx, siteConfig) {
   };
 
   const scheduleIntro = () => {
-    if (readSeen() || ctx.isDismissed()) {
+    if (embedded || readSeen() || ctx.isDismissed()) {
       return;
     }
     let fromStudio = false;
@@ -237,6 +276,15 @@ export function createExperience(ctx, siteConfig) {
       return view.panel === "intro";
     },
     open() {
+      if (embedded) {
+        embedAutostarted = true;
+        if (embedAutostartTimer) {
+          window.clearTimeout(embedAutostartTimer);
+          embedAutostartTimer = 0;
+        }
+        ctx.navigate(homeView, { reset: true });
+        return;
+      }
       const first = !readSeen();
       ctx.navigate(first ? introView : homeView, { reset: true });
       if (first) {
@@ -260,6 +308,20 @@ export function createExperience(ctx, siteConfig) {
           },
           true,
         );
+      }
+      if (embedded) {
+        if (autostart && !embedAutostarted && !embedAutostartTimer) {
+          embedAutostartTimer = window.setTimeout(() => {
+            embedAutostartTimer = 0;
+            if (embedAutostarted || ctx.isDismissed()) {
+              return;
+            }
+            embedAutostarted = true;
+            ctx.navigate(homeView, { reset: true });
+            ctx.blink();
+          }, 450);
+        }
+        return;
       }
       scheduleIntro();
     },

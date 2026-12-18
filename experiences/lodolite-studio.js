@@ -1,6 +1,7 @@
 export function createExperience(ctx, siteConfig) {
   const { escapeHtml, chip, EMBED_PROJECTS } = ctx;
   const DATA_URL = "lodolite-tour.json?v=7";
+  const PROJECTS_URL = "lodolite-projects.json?v=1";
   const LEVEL_KEY = "idx-lodolite-level";
   const LEVELS = ["simple", "normal", "deep"];
   const LEVEL_LABELS = {
@@ -213,6 +214,103 @@ export function createExperience(ctx, siteConfig) {
     };
   };
 
+  const normalizeTextList = (raw) =>
+    (Array.isArray(raw) ? raw : []).map((value) => asText(value)).filter(Boolean);
+
+  const normalizeProjects = (raw) => {
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.projects)) {
+      return null;
+    }
+    const projects = [];
+    raw.projects.forEach((entry) => {
+      if (!entry || typeof entry !== "object") {
+        return;
+      }
+      const id = asText(entry.id);
+      const slot = asText(entry.slot);
+      const title = asText(entry.title);
+      const url = safeUrl(entry.url);
+      if (!id || !title || !url || !MODEL_NAMES.has(slot)) {
+        return;
+      }
+      if (projects.some((project) => project.id === id)) {
+        return;
+      }
+      const answers = {};
+      LEVELS.forEach((levelName) => {
+        answers[levelName] = normalizeBlocks(
+          entry.answers && entry.answers[levelName],
+        );
+      });
+      const links = (Array.isArray(entry.links) ? entry.links : [])
+        .map((item) => {
+          if (!item || typeof item !== "object") {
+            return null;
+          }
+          const label = asText(item.label);
+          const href = safeUrl(item.url);
+          return label && href ? { label, url: href } : null;
+        })
+        .filter(Boolean);
+      const rawEmbed =
+        entry.embed && typeof entry.embed === "object" ? entry.embed : {};
+      const embedUrl = safeUrl(rawEmbed.url) || url;
+      const embedTitle = asText(rawEmbed.title) || title;
+      const rawEmbedAllow = asText(rawEmbed.allow);
+      const embedAllow = /^[a-z0-9; -]+$/i.test(rawEmbedAllow)
+        ? rawEmbedAllow
+        : "";
+      const embedAutostart = rawEmbed.autostart !== false;
+      const stats = (Array.isArray(entry.stats) ? entry.stats : [])
+        .map((item) => {
+          if (!item || typeof item !== "object") {
+            return null;
+          }
+          const label = asText(item.label);
+          const value =
+            typeof item.value === "number" && Number.isFinite(item.value)
+              ? String(item.value)
+              : asText(item.value);
+          return label && value ? { label, value } : null;
+        })
+        .filter(Boolean);
+      projects.push({
+        id,
+        slot,
+        kind: asText(entry.kind),
+        title,
+        summary: asText(entry.summary),
+        seam: asText(entry.seam),
+        url,
+        cta: asText(entry.cta),
+        embed: {
+          url: embedUrl,
+          title: embedTitle,
+          allow: embedAllow,
+          autostart: embedAutostart,
+        },
+        links,
+        stats,
+        tags: normalizeTextList(entry.tags),
+        ideas: normalizeTextList(entry.ideas),
+        glyph: asText(entry.glyph),
+        status: asText(entry.status),
+        note: asText(entry.note),
+        answers,
+      });
+    });
+    if (!projects.length) {
+      return null;
+    }
+    return {
+      title: asText(raw.title) || "Lodolite projects",
+      lede:
+        asText(raw.lede) ||
+        "Four working seams where the ideas meet the machine.",
+      projects,
+    };
+  };
+
   const readLevel = () => {
     try {
       const stored = window.localStorage.getItem(LEVEL_KEY);
@@ -235,6 +333,15 @@ export function createExperience(ctx, siteConfig) {
   let startNode = "studio";
   let dataState = "idle";
   let dataPromise = null;
+  let projectsDataState = "idle";
+  let projectsPromise = null;
+  let projectsById = Object.create(null);
+  let projectsOrder = [];
+  let projectsBySlot = Object.create(null);
+  let projectsMeta = { title: "", lede: "" };
+  let projectToken = 0;
+  let pendingProjectId = "";
+  let pageMode = "figures";
   let currentPanel = "home";
   let pendingPanel = "";
   let syncedModel = "";
@@ -243,6 +350,7 @@ export function createExperience(ctx, siteConfig) {
   let tourStarted = false;
   let sessionSeen = false;
   let overviewReturning = false;
+  let launchingEmbed = false;
   const TOUR_KEY = "idx-lodolite-tour-v1";
   const FIGURE_NODES = {
     gem: "crystal",
@@ -263,6 +371,20 @@ export function createExperience(ctx, siteConfig) {
     timer: 0,
     interrupted: -1,
   };
+
+  const readPageMode = () =>
+    document.body &&
+    document.body.dataset &&
+    document.body.dataset.mode === "projects"
+      ? "projects"
+      : "figures";
+
+  const readPageProjectId = () =>
+    asText(
+      document.body && document.body.dataset
+        ? document.body.dataset.project
+        : "",
+    );
 
   const readSeen = () => {
     try {
@@ -316,7 +438,7 @@ export function createExperience(ctx, siteConfig) {
         new CustomEvent("lodolite:scene", { detail: scene }),
       );
     } catch (error) {}
-    if (scene.mode === "focus" && scene.figure) {
+    if (scene.mode === "focus" && scene.figure && pageMode !== "projects") {
       dispatchModel(scene.figure);
     }
   };
@@ -369,6 +491,64 @@ export function createExperience(ctx, siteConfig) {
         return null;
       });
     return dataPromise;
+  };
+
+  const ensureProjects = () => {
+    if (projectsDataState === "ready") {
+      return Promise.resolve(projectsOrder);
+    }
+    if (projectsDataState === "error") {
+      return Promise.resolve(null);
+    }
+    if (projectsPromise) {
+      return projectsPromise;
+    }
+    projectsDataState = "loading";
+    projectsPromise = fetch(PROJECTS_URL, { credentials: "omit" })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Lodolite projects request failed");
+        }
+        return response.json();
+      })
+      .then((raw) => {
+        const data = normalizeProjects(raw);
+        if (!data) {
+          throw new Error("Lodolite projects data is empty");
+        }
+        projectsById = Object.create(null);
+        projectsBySlot = Object.create(null);
+        projectsOrder = [];
+        projectsMeta = { title: data.title, lede: data.lede };
+        data.projects.forEach((project) => {
+          projectsById[project.id] = project;
+          projectsOrder.push(project);
+          if (!projectsBySlot[project.slot]) {
+            projectsBySlot[project.slot] = [];
+          }
+          projectsBySlot[project.slot].push(project);
+        });
+        projectsDataState = "ready";
+        return projectsOrder;
+      })
+      .catch(() => {
+        projectsById = Object.create(null);
+        projectsBySlot = Object.create(null);
+        projectsOrder = [];
+        projectsMeta = { title: "", lede: "" };
+        projectsDataState = "error";
+        return null;
+      });
+    return projectsPromise;
+  };
+
+  const projectPanel = (id) => `project:${encodeURIComponent(id)}`;
+  const decodeProjectId = (panel) => {
+    try {
+      return decodeURIComponent(panel.slice(8));
+    } catch (error) {
+      return "";
+    }
   };
 
   const openWithData = (panel) => {
@@ -571,7 +751,7 @@ export function createExperience(ctx, siteConfig) {
       <div class="chips">
         <button type="button" class="chip experience-action" data-experience-action="retry">Try again</button>
         <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">Play SeekDepth</button>
-        <button type="button" class="chip experience-action" data-experience-action="topics">Other projects</button>
+        <button type="button" class="chip experience-action" data-experience-action="topics">Network catalogue</button>
       </div>
     `,
     accessory: "web-apps",
@@ -814,6 +994,136 @@ export function createExperience(ctx, siteConfig) {
     openWithData(nodePanel(id));
   };
 
+  const isDismissed = () => !!(ctx.isDismissed && ctx.isDismissed());
+
+  const openProjectEmbed = (project) => {
+    if (!project) {
+      return false;
+    }
+    launchingEmbed = true;
+    try {
+      ctx.openGameFrame({
+        url: project.embed.url,
+        title: project.embed.title,
+        embed: "lodolite",
+        autostart: project.embed.autostart !== false,
+        allow: project.embed.allow || "",
+      });
+    } catch (error) {
+      console.warn("Lodolite project embed failed", error);
+    } finally {
+      launchingEmbed = false;
+    }
+    return true;
+  };
+
+  const cancelTourForProjects = () => {
+    clearTourTimer();
+    tour.active = false;
+    tour.paused = false;
+    tour.autoplay = false;
+    tour.deadline = 0;
+    tour.interrupted = -1;
+    tourStarted = true;
+    overviewReturning = false;
+    markSeen();
+  };
+
+  const requestMode = (detail) => {
+    try {
+      window.dispatchEvent(
+        new CustomEvent("lodolite:show-mode", { detail }),
+      );
+    } catch (error) {}
+  };
+
+  const navigateToProject = (id) => {
+    if (!id) {
+      return;
+    }
+    const token = ++projectToken;
+    const navigate = (list) => {
+      if (token !== projectToken || pageMode !== "projects") {
+        return;
+      }
+      if (pendingProjectId === id) {
+        pendingProjectId = "";
+      }
+      if (list && projectsById[id]) {
+        ctx.navigate(viewForPanel(projectPanel(id)));
+      } else {
+        ctx.navigate(viewForPanel("projects"));
+      }
+    };
+    if (projectsDataState === "ready") {
+      if (projectsById[id]) {
+        ctx.navigate(viewForPanel(projectPanel(id)));
+      } else {
+        ctx.navigate(viewForPanel("projects"));
+      }
+      return;
+    }
+    if (projectsDataState === "error") {
+      ctx.navigate(viewForPanel("projects"));
+      return;
+    }
+    pendingProjectId = id;
+    ensureProjects().then(navigate);
+    ctx.navigate(viewForPanel("projects"), { replace: true });
+  };
+
+  const onModeEvent = (event) => {
+    const detail = event && event.detail ? event.detail : {};
+    const mode = detail.mode === "projects" ? "projects" : "figures";
+    const changed = pageMode !== mode;
+    pageMode = mode;
+    if (changed) {
+      syncedModel = "";
+      syncedScene = "";
+    }
+    if (mode === "projects") {
+      cancelTourForProjects();
+      projectToken += 1;
+      pendingProjectId = "";
+      if (!isDismissed() && currentPanel !== "projects") {
+        ensureProjects();
+        ctx.navigate(viewForPanel("projects"), { replace: true });
+      }
+      return;
+    }
+    pendingProjectId = "";
+    if (
+      !isDismissed() &&
+      (currentPanel === "projects" || currentPanel.startsWith("project:"))
+    ) {
+      if (onboarding) {
+        showOverview(false);
+      } else {
+        ctx.navigate(homeView, { reset: true });
+      }
+    }
+  };
+
+  const onProjectEvent = (event) => {
+    const detail = event && event.detail ? event.detail : {};
+    const id = asText(detail.id);
+    if (!id) {
+      return;
+    }
+    if (pageMode !== "projects") {
+      pageMode = "projects";
+      syncedModel = "";
+      syncedScene = "";
+      cancelTourForProjects();
+    }
+    if (isDismissed()) {
+      if (typeof ctx.showAssistant === "function") {
+        ctx.showAssistant();
+      }
+    }
+    navigateToProject(id);
+  };
+
   let sceneListening = false;
   const onSceneSelect = (event) => {
     const figure = event && event.detail && event.detail.figure;
@@ -821,12 +1131,36 @@ export function createExperience(ctx, siteConfig) {
       openFigure(figure);
     }
   };
+  const onEmbedProjectEvent = (event) => {
+    const detail = event && event.detail ? event.detail : {};
+    const id = asText(detail.id);
+    if (!id || pageMode !== "projects") {
+      return;
+    }
+    const launch = () => {
+      if (pageMode !== "projects") {
+        return;
+      }
+      const project = projectsById[id];
+      if (project) {
+        openProjectEmbed(project);
+      }
+    };
+    if (projectsDataState === "ready") {
+      launch();
+      return;
+    }
+    ensureProjects().then(launch);
+  };
   const listenForScene = () => {
     if (sceneListening) {
       return;
     }
     sceneListening = true;
     window.addEventListener("lodolite:select", onSceneSelect);
+    window.addEventListener("lodolite:mode", onModeEvent);
+    window.addEventListener("lodolite:project", onProjectEvent);
+    window.addEventListener("lodolite:embed-project", onEmbedProjectEvent);
     window.addEventListener("lodolite:catalogue", () => {
       if (tour.active) {
         pauseTour();
@@ -940,7 +1274,8 @@ export function createExperience(ctx, siteConfig) {
         <p class="experience-copy">${escapeHtml(seen ? onboarding.overview.returning : onboarding.overview.text)}</p>
         <div class="chips">
           <button type="button" class="chip chip-primary experience-action" data-experience-action="story">Explore the ideas</button>
-          <button type="button" class="chip experience-action" data-experience-action="topics">Explore projects</button>
+          <button type="button" class="chip experience-action" data-experience-action="projects">Explore Lodolite projects</button>
+          <button type="button" class="chip experience-action" data-experience-action="topics">Network catalogue</button>
           <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">Play a game</button>
           <button type="button" class="chip experience-action" data-experience-action="dismiss">Explore on my own</button>
         </div>
@@ -955,8 +1290,173 @@ export function createExperience(ctx, siteConfig) {
     };
   };
 
+  const renderProjectsLoading = () => ({
+    html: `
+      <button type="button" class="back" data-action="back">← Back</button>
+      <div class="prompt">Loading projects</div>
+      <p class="experience-copy">Fetching the project cards…</p>
+    `,
+    accessory: "web-apps",
+    avatar: "web-apps",
+  });
+
+  const renderProjectsUnavailable = () => ({
+    html: `
+      <button type="button" class="back" data-action="back">← Back</button>
+      <div class="prompt">Projects are offline</div>
+      <p class="experience-copy">I couldn't load the Lodolite projects just now. You can still browse the network catalogue or return to the four figures.</p>
+      <div class="chips">
+        <button type="button" class="chip chip-primary experience-action" data-experience-action="projects-retry">Try again</button>
+        <button type="button" class="chip experience-action" data-experience-action="projects">All four projects</button>
+        <button type="button" class="chip experience-action" data-experience-action="topics">Network catalogue</button>
+        <button type="button" class="chip experience-action" data-experience-action="show-figures">The four figures</button>
+      </div>
+    `,
+    accessory: "web-apps",
+    avatar: "web-apps",
+  });
+
+  const renderProjectsOverview = () => {
+    if (
+      projectsDataState === "error" ||
+      (projectsDataState === "ready" && !projectsOrder.length)
+    ) {
+      return renderProjectsUnavailable();
+    }
+    if (projectsDataState !== "ready") {
+      ensureProjects().then(() => {
+        if (currentPanel === "projects") {
+          ctx.navigate(viewForPanel("projects"), { replace: true });
+        }
+      });
+      return renderProjectsLoading();
+    }
+    dispatchScene({ mode: "overview" });
+    const title = projectsMeta.title || "Lodolite projects";
+    const lede =
+      projectsMeta.lede ||
+      "Four working seams where the ideas meet the machine.";
+    const chips = projectsOrder
+      .map(
+        (project) => `
+          <button type="button" class="chip experience-action" data-experience-action="project:${escapeHtml(encodeURIComponent(project.id))}">${escapeHtml(project.title)}</button>
+        `,
+      )
+      .join("");
+    return {
+      html: `
+        <button type="button" class="back" data-action="back">← Back</button>
+        <div class="prompt">${escapeHtml(title)}</div>
+        <p class="experience-copy">${escapeHtml(lede)}</p>
+        <p class="experience-copy">Choose a project. INDEX will narrate; the card moves to the stage.</p>
+        <div class="chips">${chips}</div>
+        <div class="chips">
+          <button type="button" class="chip experience-action" data-experience-action="show-figures">The four figures</button>
+        </div>
+      `,
+      accessory: "web-apps",
+      avatar: "web-apps",
+    };
+  };
+
+  const nextProject = (project) => {
+    if (projectsOrder.length < 2) {
+      return null;
+    }
+    const index = projectsOrder.findIndex((item) => item.id === project.id);
+    if (index < 0) {
+      return null;
+    }
+    return projectsOrder[(index + 1) % projectsOrder.length];
+  };
+
+  const renderProjectPanel = (panel) => {
+    const id = decodeProjectId(panel);
+    if (projectsDataState === "error") {
+      return renderProjectsUnavailable();
+    }
+    if (projectsDataState !== "ready") {
+      ensureProjects().then(() => {
+        if (currentPanel === panel) {
+          ctx.navigate(viewForPanel(panel), { replace: true });
+        }
+      });
+      return renderProjectsLoading();
+    }
+    const project = id ? projectsById[id] : null;
+    if (!project) {
+      return renderProjectsOverview();
+    }
+    dispatchScene({ mode: "focus", figure: project.slot });
+    const node = { id: `project:${project.id}`, answers: project.answers };
+    const kindSeam = [project.kind, project.seam]
+      .filter(Boolean)
+      .map((value) => escapeHtml(value))
+      .join(" · ");
+    const stats = project.stats.length
+      ? `<p class="detail-tldr">${project.stats
+          .map(
+            (stat) =>
+              `${escapeHtml(stat.label)}: ${escapeHtml(stat.value)}`,
+          )
+          .join(" · ")}</p>`
+      : "";
+    const tags = project.tags.length
+      ? `<div class="tech">${project.tags
+          .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
+          .join("")}</div>`
+      : "";
+    const secondaryLinks = project.links
+      .map(
+        (link) => `
+          <a class="detail-link" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>
+        `,
+      )
+      .join("");
+    const links = `
+      <div class="detail-links">
+        <button type="button" class="detail-link primary experience-action" data-experience-action="embed:${escapeHtml(encodeURIComponent(project.id))}">In Browser</button>
+        <a class="detail-link" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+        ${secondaryLinks}
+      </div>
+    `;
+    const next = nextProject(project);
+    const nextChips = [
+      next
+        ? `<button type="button" class="chip chip-primary experience-action" data-experience-action="project:${escapeHtml(encodeURIComponent(next.id))}">Next: ${escapeHtml(next.title)} →</button>`
+        : "",
+      `<button type="button" class="chip experience-action" data-experience-action="projects">All four projects</button>`,
+      `<button type="button" class="chip experience-action" data-experience-action="show-figures">The four figures</button>`,
+    ]
+      .filter(Boolean)
+      .join("");
+    return {
+      html: `
+        <button type="button" class="back" data-action="back">← Back</button>
+        <div class="prompt">${escapeHtml(project.title)}</div>
+        ${kindSeam ? `<p class="topic-summary">${kindSeam}</p>` : ""}
+        ${project.summary ? `<p class="experience-copy">${escapeHtml(project.summary)}</p>` : ""}
+        ${levelChips(node)}
+        ${answerHtml(node)}
+        ${stats}
+        ${tags}
+        ${links}
+        ${project.note ? `<p class="detail-tldr">${escapeHtml(project.note)}</p>` : ""}
+        <div class="chips tour-next">${nextChips}</div>
+      `,
+      accessory: "web-apps",
+      avatar: "web-apps",
+    };
+  };
+
   const render = (panel) => {
     currentPanel = panel;
+    if (panel === "projects") {
+      return renderProjectsOverview();
+    }
+    if (panel.startsWith("project:")) {
+      return renderProjectPanel(panel);
+    }
     if (panel === "tour:overview") {
       return renderOverview();
     }
@@ -982,8 +1482,9 @@ export function createExperience(ctx, siteConfig) {
           <div class="prompt">What would you like to explore?</div>
           <div class="chips" style="margin-top: 10px">
             <button type="button" class="chip experience-action" data-experience-action="story">Explore the ideas</button>
+            <button type="button" class="chip experience-action" data-experience-action="projects">Explore Lodolite projects</button>
             <button type="button" class="chip experience-action" data-experience-action="play-seekdepth">Play a game</button>
-            <button type="button" class="chip experience-action" data-experience-action="topics">Explore projects</button>
+            <button type="button" class="chip experience-action" data-experience-action="topics">Network catalogue</button>
           </div>
         `,
         accessory: "web-apps",
@@ -1088,6 +1589,87 @@ export function createExperience(ctx, siteConfig) {
       ctx.openNetwork();
       return true;
     }
+    if (action === "projects" || action === "sections") {
+      if (pageMode !== "projects") {
+        requestMode({ mode: "projects" });
+        return true;
+      }
+      ensureProjects();
+      ctx.navigate(viewForPanel("projects"));
+      return true;
+    }
+    if (action === "show-figures") {
+      if (pageMode !== "figures") {
+        requestMode({ mode: "figures" });
+        return true;
+      }
+      if (onboarding) {
+        showOverview(false);
+      } else {
+        syncedModel = "";
+        ctx.navigate(homeView, { reset: true });
+      }
+      return true;
+    }
+    if (action.startsWith("project:")) {
+      let id = "";
+      try {
+        id = decodeURIComponent(action.slice(8));
+      } catch (error) {
+        return true;
+      }
+      if (!id) {
+        return true;
+      }
+      if (projectsDataState === "ready" && !projectsById[id]) {
+        return true;
+      }
+      if (pageMode !== "projects") {
+        requestMode({ mode: "projects", id });
+        return true;
+      }
+      navigateToProject(id);
+      return true;
+    }
+    if (action.startsWith("embed:")) {
+      let id = "";
+      try {
+        id = decodeURIComponent(action.slice(6));
+      } catch (error) {
+        return true;
+      }
+      if (!id) {
+        return true;
+      }
+      const launch = () => {
+        const project = projectsById[id];
+        if (project) {
+          openProjectEmbed(project);
+        }
+      };
+      if (projectsDataState === "ready") {
+        launch();
+        return true;
+      }
+      ensureProjects().then(launch);
+      return true;
+    }
+    if (action === "projects-retry") {
+      projectsPromise = null;
+      projectsDataState = "idle";
+      projectsById = Object.create(null);
+      projectsBySlot = Object.create(null);
+      projectsOrder = [];
+      projectsMeta = { title: "", lede: "" };
+      pendingProjectId = "";
+      projectToken += 1;
+      const target = currentPanel.startsWith("project:")
+        ? currentPanel
+        : "projects";
+      ensureProjects();
+      ctx.navigate(viewForPanel(target), { replace: true });
+      return true;
+    }
     if (action === "retry") {
       dataPromise = null;
       dataState = "idle";
@@ -1097,6 +1679,11 @@ export function createExperience(ctx, siteConfig) {
       return true;
     }
     if (action === "home") {
+      if (pageMode === "projects") {
+        ensureProjects();
+        ctx.navigate(viewForPanel("projects"), { reset: true });
+        return true;
+      }
       stage = "greeting";
       syncedModel = "";
       if (onboarding) {
@@ -1116,7 +1703,9 @@ export function createExperience(ctx, siteConfig) {
       if (
         currentPanel === "studio" ||
         currentPanel === "closing" ||
-        currentPanel.startsWith("node:")
+        currentPanel.startsWith("node:") ||
+        currentPanel === "projects" ||
+        currentPanel.startsWith("project:")
       ) {
         ctx.navigate(viewForPanel(currentPanel), { replace: true });
       }
@@ -1152,8 +1741,34 @@ export function createExperience(ctx, siteConfig) {
     openOnClick: true,
     open() {
       syncedModel = "";
+      syncedScene = "";
       listenForScene();
+      ensureProjects();
+      pageMode = readPageMode();
+      if (pageMode === "projects") {
+        if (tour.active) {
+          cancelTourForProjects();
+        }
+        const activeId = readPageProjectId();
+        const token = ++projectToken;
+        ensureProjects().then((list) => {
+          if (token !== projectToken || pageMode !== "projects") {
+            return;
+          }
+          if (list && activeId && projectsById[activeId]) {
+            ctx.navigate(viewForPanel(projectPanel(activeId)), {
+              reset: true,
+            });
+          } else {
+            ctx.navigate(viewForPanel("projects"), { reset: true });
+          }
+        });
+        return;
+      }
       ensureData().then(() => {
+        if (pageMode !== "figures") {
+          return;
+        }
         if (!onboarding) {
           if (dataState === "error") {
             ctx.navigate(viewForPanel("unavailable"), { reset: true });
@@ -1194,14 +1809,18 @@ export function createExperience(ctx, siteConfig) {
         tour.deadline = 0;
         clearTourTimer();
       }
-      dispatchScene({ mode: "overview" });
+      if (!launchingEmbed) {
+        dispatchScene({ mode: "overview" });
+      }
     },
     hideHome() {
       return true;
     },
     mount() {
       listenForScene();
+      pageMode = readPageMode();
       ensureData();
+      ensureProjects();
       ctx.blink();
     },
   };

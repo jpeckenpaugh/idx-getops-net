@@ -1,5 +1,9 @@
 export function createExperience(ctx, siteConfig) {
-  const { escapeHtml } = ctx;
+  const { escapeHtml, IS_INDEX_EMBED, EMBED_AUTOSTART } = ctx;
+  const embedded = Boolean(IS_INDEX_EMBED);
+  const autostart = Boolean(EMBED_AUTOSTART);
+  let embedAutostartTimer = 0;
+  let embedAutostarted = false;
   const SITE_ID = "ldlt-arm";
   const SITE_AVATAR =
     (siteConfig && siteConfig.defaultAvatar) || "web-apps";
@@ -119,9 +123,13 @@ export function createExperience(ctx, siteConfig) {
     return options.length ? options : FALLBACK_KERNELS;
   };
 
-  const panelChips = (items) => `
+  const panelChips = (items) => {
+    const visible = embedded
+      ? items.filter((item) => item.action !== "network")
+      : items;
+    return `
     <div class="chips">
-      ${items
+      ${visible
         .map(
           (item) =>
             `<button type="button" class="chip experience-action" data-experience-action="${escapeHtml(item.action)}">${escapeHtml(item.label)}</button>`,
@@ -129,10 +137,36 @@ export function createExperience(ctx, siteConfig) {
         .join("\n      ")}
     </div>
   `;
+  };
 
   const back = `<button type="button" class="back" data-action="back">← Back</button>`;
 
-  const rootHomePanel = () => `
+  const guestRootHomePanel = () => `
+    <div class="prompt">Linux on Lodolite Brix</div>
+    <p class="experience-copy"><strong>ldlt-arm</strong> is a deterministic ARMv7-A (A32) machine with a Versatile Express board model and a Linux boot layer — compiled to WebAssembly and running locally in your browser.</p>
+    <p class="experience-copy">Open the console to pick a Linux kernel and boot to a BusyBox shell.</p>
+    ${panelChips([
+      { action: "open-console", label: "Open the Linux console →" },
+      { action: "panel:about", label: "What is this?" },
+    ])}
+  `;
+
+  const guestConsoleHomePanel = () => `
+    <div class="prompt">Linux on Lodolite Brix</div>
+    <p class="experience-copy">This is a real Linux kernel running on <strong>ldlt-arm</strong> in your browser. Everything runs locally in this tab, and snapshots stay in this browser.</p>
+    <p class="experience-copy">Pick a kernel in the header, click the terminal, and type at the BusyBox prompt.</p>
+    ${panelChips([
+      { action: "start-typing", label: "Start typing" },
+      { action: "panel:controls", label: "Controls" },
+      { action: "panel:kernels", label: "Try a kernel" },
+      { action: "panel:about", label: "What is this?" },
+    ])}
+  `;
+
+  const rootHomePanel = () =>
+    embedded
+      ? guestRootHomePanel()
+      : `
     <div class="prompt">ldlt-arm · Linux on Lodolite Brix</div>
     <p class="experience-copy"><strong>ldlt-arm</strong> is a deterministic ARMv7-A (A32) CPU core, a Versatile Express board model, a 9P file share, and a Linux boot layer — compiled to WebAssembly.</p>
     <p class="experience-copy">Five Linux kernels, from 2.6.39.4 to 6.19.14, boot in your browser to a BusyBox shell. Open the console to pick one and try it.</p>
@@ -143,7 +177,10 @@ export function createExperience(ctx, siteConfig) {
     ])}
   `;
 
-  const consoleHomePanel = () => `
+  const consoleHomePanel = () =>
+    embedded
+      ? guestConsoleHomePanel()
+      : `
     <div class="prompt">Linux on Lodolite Brix</div>
     <p class="experience-copy">This is a real Linux kernel running on <strong>ldlt-arm</strong>, an emulated ARM Versatile Express machine compiled to wasm32. Everything runs locally in this tab, and snapshots stay in this browser.</p>
     <p class="experience-copy">Pick a kernel in the header, click the terminal, and type at the BusyBox prompt.</p>
@@ -161,7 +198,11 @@ export function createExperience(ctx, siteConfig) {
     <div class="prompt">What is this?</div>
     <p class="experience-copy">ldlt-arm is a deterministic A32 stack: a <code>no_std</code> ARMv7-A CPU core, a Versatile Express board model, a 9P2000.u file share, and a reusable Linux boot layer. The workspace compiles the machine to wasm32.</p>
     <p class="experience-copy">The browser console boots five bundled Linux kernels — 2.6.39.4, 3.19.8, 4.19.325, 5.15.227, and 6.19.14 — to a BusyBox 1.38.0 shell. There is no host CPU emulator hidden behind it: the A32 core runs in WebAssembly.</p>
-    <p class="experience-copy"><a class="detail-link primary" href="https://github.com/jpeckenpaugh/ldlt-arm" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p>
+    ${
+      embedded
+        ? ""
+        : `<p class="experience-copy"><a class="detail-link primary" href="https://github.com/jpeckenpaugh/ldlt-arm" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p>`
+    }
     ${panelChips([
       isConsole
         ? { action: "start-typing", label: "Start typing" }
@@ -222,9 +263,55 @@ export function createExperience(ctx, siteConfig) {
     return { html, accessory: SITE_AVATAR, avatar: SITE_AVATAR };
   };
 
+  const consoleTargetUrl = () => {
+    let target = "/linux/";
+    try {
+      const url = new URL("./linux/", window.location.href);
+      if (
+        window.location &&
+        typeof window.location.search === "string"
+      ) {
+        url.search = window.location.search;
+      }
+      target = url.href;
+    } catch (error) {}
+    return target;
+  };
+
   const openConsole = () => {
+    const target = consoleTargetUrl();
     const link = document.querySelector("a.entry");
+    if (embedded) {
+      if (
+        window.location &&
+        typeof window.location.assign === "function"
+      ) {
+        ctx.hideAssistant();
+        window.location.assign(target);
+        return true;
+      }
+      if (link && typeof link.click === "function") {
+        try {
+          if (typeof link.setAttribute === "function") {
+            link.setAttribute("href", target);
+          } else {
+            link.href = target;
+          }
+        } catch (error) {}
+        ctx.hideAssistant();
+        link.click();
+        return true;
+      }
+      return false;
+    }
     if (link && typeof link.click === "function") {
+      try {
+        if (typeof link.setAttribute === "function") {
+          link.setAttribute("href", target);
+        } else {
+          link.href = target;
+        }
+      } catch (error) {}
       ctx.hideAssistant();
       link.click();
       return true;
@@ -233,10 +320,6 @@ export function createExperience(ctx, siteConfig) {
       window.location &&
       typeof window.location.assign === "function"
     ) {
-      let target = "/linux/";
-      try {
-        target = new URL("./linux/", window.location.href).href;
-      } catch (error) {}
       ctx.hideAssistant();
       window.location.assign(target);
       return true;
@@ -301,11 +384,18 @@ export function createExperience(ctx, siteConfig) {
     if (!action) {
       return false;
     }
+    if (embedded) {
+      embedAutostarted = true;
+      cancelEmbedAutostart();
+    }
     if (action === "home") {
       ctx.navigate(homeView, { reset: true });
       return true;
     }
     if (action === "network") {
+      if (embedded) {
+        return true;
+      }
       ctx.openNetwork();
       return true;
     }
@@ -336,8 +426,29 @@ export function createExperience(ctx, siteConfig) {
     return false;
   };
 
+  const cancelEmbedAutostart = () => {
+    if (embedAutostartTimer) {
+      window.clearTimeout(embedAutostartTimer);
+      embedAutostartTimer = 0;
+    }
+  };
+
   const mount = () => {
     ctx.blink();
+    if (embedded && autostart && !embedAutostarted && !embedAutostartTimer) {
+      embedAutostartTimer = window.setTimeout(() => {
+        embedAutostartTimer = 0;
+        if (embedAutostarted) {
+          return;
+        }
+        if (typeof ctx.isDismissed === "function" && ctx.isDismissed()) {
+          return;
+        }
+        embedAutostarted = true;
+        ctx.navigate(homeView, { reset: true });
+        ctx.blink();
+      }, 450);
+    }
   };
 
   return {
@@ -346,6 +457,8 @@ export function createExperience(ctx, siteConfig) {
     homeLabel: "Start here",
     openOnClick: true,
     open() {
+      embedAutostarted = true;
+      cancelEmbedAutostart();
       ctx.navigate(homeView, { reset: true });
     },
     render,

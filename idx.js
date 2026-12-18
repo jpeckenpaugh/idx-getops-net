@@ -3572,6 +3572,7 @@
       embed = "network",
       autostart = true,
       params = {},
+      allow = "",
     }) => {
       if (!url || document.getElementById("idx-game-frame-overlay")) {
         return;
@@ -3588,6 +3589,27 @@
           frameUrl.searchParams.set(key, String(value));
         }
       });
+      const defaultFrameAllow = [
+        "autoplay",
+        "fullscreen",
+        "gamepad",
+        "clipboard-read",
+        "clipboard-write",
+      ];
+      const extraAllow =
+        typeof allow === "string" ? allow.split(";") : [];
+      const allowMap = new Map();
+      for (const rawToken of [...defaultFrameAllow, ...extraAllow]) {
+        const token = String(rawToken || "").trim();
+        if (!token || !/^[a-z0-9 -]+$/i.test(token)) {
+          continue;
+        }
+        const key = token.toLowerCase();
+        if (!allowMap.has(key)) {
+          allowMap.set(key, token);
+        }
+      }
+      const allowAttr = Array.from(allowMap.values()).join("; ");
       const label = title || "Game";
       const overlay = document.createElement("div");
       overlay.id = "idx-game-frame-overlay";
@@ -3639,29 +3661,67 @@
             pointer-events: none;
           }
         </style>
-        <button type="button" id="idx-game-frame-close" aria-label="Close game">×</button>
+        <button type="button" id="idx-game-frame-close" aria-label="Close embedded view">×</button>
         <div id="idx-game-frame-loading">Loading ${escapeHtml(label)}…</div>
         <iframe
           src="${escapeHtml(frameUrl.toString())}"
           title="${escapeHtml(label)}"
-          allow="autoplay; fullscreen; gamepad"
+          allow="${escapeHtml(allowAttr)}"
         ></iframe>
       `;
+      const opener = document.activeElement;
+      let closed = false;
+      const canFocusOpener = (node) => {
+        if (
+          !node ||
+          node.isConnected === false ||
+          typeof node.focus !== "function"
+        ) {
+          return false;
+        }
+        if (node.hidden) {
+          return false;
+        }
+        try {
+          if (
+            typeof node.getClientRects === "function" &&
+            node.getClientRects().length === 0
+          ) {
+            return false;
+          }
+          if (typeof window.getComputedStyle === "function") {
+            const style = window.getComputedStyle(node);
+            if (
+              style &&
+              (style.display === "none" || style.visibility === "hidden")
+            ) {
+              return false;
+            }
+          }
+        } catch (error) {}
+        return true;
+      };
       const close = () => {
+        if (closed) {
+          return;
+        }
+        closed = true;
+        document.body.classList.remove("idx-embed-open");
         overlay.remove();
         document.removeEventListener("keydown", onKeyDown);
         const launcher = bubble.querySelector(
           '[data-experience-action="play-seekdepth"], [data-experience-action="demo"], [data-experience-action="embed-start"]',
         );
-        if (
-          launcher &&
-          launcher.isConnected &&
-          !bubble.hidden &&
-          bubble.classList.contains("is-visible")
-        ) {
-          launcher.focus();
-        } else if (bubble.hidden || !bubble.classList.contains("is-visible")) {
+        const bubbleVisible =
+          !bubble.hidden && bubble.classList.contains("is-visible");
+        if (!bubbleVisible) {
           mascot.click();
+        } else if (canFocusOpener(opener)) {
+          try {
+            opener.focus();
+          } catch (error) {}
+        } else if (launcher && launcher.isConnected) {
+          launcher.focus();
         }
       };
       const onKeyDown = (event) => {
@@ -3684,6 +3744,7 @@
       document.addEventListener("keydown", onKeyDown);
       hide();
       document.body.appendChild(overlay);
+      document.body.classList.add("idx-embed-open");
     };
 
     function revealAssistant() {

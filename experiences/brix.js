@@ -247,6 +247,8 @@ export function createExperience(ctx, siteConfig) {
   const config =
     site.config && typeof site.config === "object" ? site.config : {};
   const experienceId = asText(config.id || site.id || "brix", 64) || "brix";
+  const embedded = Boolean(context.IS_INDEX_EMBED);
+  const autostart = Boolean(context.EMBED_AUTOSTART);
   const title = asText(config.title || "Brix", 64) || "Brix";
   const apiName = asText(config.api || "BrixHost", 64) || "BrixHost";
   const eventName = asText(config.eventName || "brix:event", 64) || "brix:event";
@@ -383,7 +385,7 @@ export function createExperience(ctx, siteConfig) {
             if (typeof context.blink === "function") context.blink();
           } catch (_) {}
         } catch (_) {}
-      }, AUTO_OPEN_DELAY);
+      }, embedded && autostart ? 450 : AUTO_OPEN_DELAY);
     } catch (_) {}
   };
 
@@ -467,22 +469,31 @@ export function createExperience(ctx, siteConfig) {
       runState.scenarioId &&
       ["starting", "playing", "paused", "ready", "complete"].includes(runState.status);
     const note = homeNote || (runState && runState.note) || "";
+    const prompt = embedded ? `${title} in the browser` : title;
+    const copy = embedded
+      ? "Brix is a deterministic machine in your browser. I can drive a scenario for you, or you can take the controls."
+      : "Brix is a deterministic in-browser machine: real Wasm guest VMs draw apps onto the canvas, and a simulated FastAPI + SQLite broker relays match moves between them. I can drive a scenario for you, or you can take the controls.";
+    const primaryLabel = embedded
+      ? "Take the wheel"
+      : "Run Checkers 2P Entangled Convergence";
     return `
-      <div class="prompt">${escape(title)}</div>
-      <p class="experience-copy">${escape(
-        "Brix is a deterministic in-browser machine: real Wasm guest VMs draw apps onto the canvas, and a simulated FastAPI + SQLite broker relays match moves between them. I can drive a scenario for you, or you can take the controls.",
-      )}</p>
+      <div class="prompt">${escape(prompt)}</div>
+      <p class="experience-copy">${escape(copy)}</p>
       ${note ? `<p class="experience-copy" data-brix-bubble-note role="status">${escape(note)}</p>` : ""}
       <div class="chips">
         <button type="button" class="chip chip-primary experience-action" data-experience-action="run:${escape(
           PILOT_SCENARIO,
-        )}">Run Checkers 2P Entangled Convergence</button>
+        )}">${escape(primaryLabel)}</button>
         <button type="button" class="chip experience-action" data-experience-action="run:multi-display-cockpit">Show me the wow</button>
         <button type="button" class="chip experience-action" data-experience-action="run:mines-gold-path">Quick proof</button>
         <button type="button" class="chip experience-action" data-experience-action="let-me-play">Let me play</button>
         <button type="button" class="chip experience-action" data-experience-action="panel:about">What am I looking at?</button>
         <button type="button" class="chip experience-action" data-experience-action="panel:scenarios">More scenarios</button>
-        <button type="button" class="chip experience-action" data-experience-action="start-over">Start over</button>
+        ${
+          embedded
+            ? ""
+            : `<button type="button" class="chip experience-action" data-experience-action="start-over">Start over</button>`
+        }
         ${
           activeRun
             ? `<button type="button" class="chip experience-action" data-experience-action="panel:running">View current run</button>`

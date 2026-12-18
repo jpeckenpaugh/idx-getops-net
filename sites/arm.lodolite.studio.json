@@ -2,5 +2,5 @@
   "id": "ldlt-arm",
   "host": "arm.lodolite.studio",
   "defaultAvatar": "web-apps",
-  "module": "experiences/ldlt-arm.js"
+  "module": "experiences/ldlt-arm.js?v=embed-1"
 }
