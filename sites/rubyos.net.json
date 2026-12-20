@@ -1,0 +1,13 @@
+{
+  "id": "rubyos",
+  "host": "rubyos.net",
+  "paths": ["/", "/index.html"],
+  "defaultAvatar": "web-apps",
+  "module": "experiences/rubyos.js?v=embed-1",
+  "config": {
+    "id": "rubyos",
+    "title": "RubyOS",
+    "api": "RubyOSHost",
+    "eventName": "rubyos:event"
+  }
+}

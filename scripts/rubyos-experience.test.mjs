@@ -10,7 +10,7 @@ import {
 
 const SITE = JSON.parse(
   readFileSync(
-    new URL("../sites/rubyos.lodolite.studio.json", import.meta.url),
+    new URL("../sites/rubyos.net.json", import.meta.url),
     "utf8",
   ),
 );
@@ -150,7 +150,7 @@ function makeBridge(overrides = {}) {
 test("rubyos site config and controller contract", () => {
   assert.deepEqual(SITE, {
     id: "rubyos",
-    host: "rubyos.lodolite.studio",
+    host: "rubyos.net",
     paths: ["/", "/index.html"],
     defaultAvatar: "web-apps",
     module: "experiences/rubyos.js?v=embed-1",
@@ -163,7 +163,7 @@ test("rubyos site config and controller contract", () => {
   });
   const env = createEnv({
     pathname: "/",
-    host: "rubyos.lodolite.studio",
+    host: "rubyos.net",
   });
   const app = makeContext(createExperience, SITE, env);
   assert.equal(app.controller.id, "rubyos");
@@ -194,7 +194,7 @@ test("rubyos site config and controller contract", () => {
 test("home lists all devices, fallback scenarios, and legacy guide links", () => {
   const env = createEnv({
     pathname: "/",
-    host: "rubyos.lodolite.studio",
+    host: "rubyos.net",
   });
   const app = makeContext(createExperience, SITE, env);
 
@@ -327,7 +327,7 @@ test("home lists all devices, fallback scenarios, and legacy guide links", () =>
 test("home uses scenario metadata from the bridge snapshot when available", () => {
   const env = createEnv({
     pathname: "/",
-    host: "rubyos.lodolite.studio",
+    host: "rubyos.net",
   });
   const { bridge } = makeBridge({
     snapshot: {
@@ -356,7 +356,7 @@ test("device launch actions call launchDevices for each choice", () => {
   for (const action of DEVICE_ACTIONS) {
     const env = createEnv({
       pathname: "/",
-      host: "rubyos.lodolite.studio",
+      host: "rubyos.net",
     });
     const { bridge, calls } = makeBridge({
       snapshot: { phase: "idle", scenarioId: null, scenarioName: null, devices: [] },
@@ -384,7 +384,7 @@ test("device launch actions call launchDevices for each choice", () => {
 test("scenario open and drive actions use the bridge control", () => {
   const env = createEnv({
     pathname: "/",
-    host: "rubyos.lodolite.studio",
+    host: "rubyos.net",
   });
   const { bridge, calls } = makeBridge();
   env.window.RubyOSHost = bridge;
@@ -420,7 +420,7 @@ test("scenario open and drive actions use the bridge control", () => {
 test("run panel shows snapshot status, devices, step progress and state-aware controls", () => {
   const env = createEnv({
     pathname: "/",
-    host: "rubyos.lodolite.studio",
+    host: "rubyos.net",
   });
   const { bridge, calls } = makeBridge();
   env.window.RubyOSHost = bridge;
@@ -623,7 +623,7 @@ test("bridge control failures are reported and never throw", async () => {
 test("focus-screen targets the focused instance canvas or legacy stage", () => {
   const env = createEnv({
     pathname: "/",
-    host: "rubyos.lodolite.studio",
+    host: "rubyos.net",
   });
   const stage = env.addToDoc("div", { id: "stage" });
   const canvas = env.add(stage, "canvas", { id: "screen" });
@@ -649,7 +649,7 @@ test("focus-screen targets the focused instance canvas or legacy stage", () => {
 test("fullscreen clicks the page button and falls back to frames", () => {
   const env = createEnv({
     pathname: "/",
-    host: "rubyos.lodolite.studio",
+    host: "rubyos.net",
   });
   const button = env.addToDoc("button", { id: "fullscreen" }, "Full screen");
   const app = makeContext(createExperience, SITE, env);
@@ -659,7 +659,7 @@ test("fullscreen clicks the page button and falls back to frames", () => {
 
   const fallbackEnv = createEnv({
     pathname: "/",
-    host: "rubyos.lodolite.studio",
+    host: "rubyos.net",
   });
   const frame = fallbackEnv.addToDoc("div", { class: "instance-frame" });
   let fullscreenCalls = 0;
@@ -697,7 +697,7 @@ test("fullscreen clicks the page button and falls back to frames", () => {
 test("missing screen and fullscreen targets are graceful no-ops", () => {
   const env = createEnv({
     pathname: "/",
-    host: "rubyos.lodolite.studio",
+    host: "rubyos.net",
   });
   const app = makeContext(createExperience, SITE, env);
   assert.equal(app.controller.onAction("focus-screen"), false);
@@ -708,7 +708,7 @@ test("missing screen and fullscreen targets are graceful no-ops", () => {
 test("open-sample uses the documented share-link fragment without running code", () => {
   const env = createEnv({
     pathname: "/",
-    host: "rubyos.lodolite.studio",
+    host: "rubyos.net",
   });
   const app = makeContext(createExperience, SITE, env);
   assert.equal(app.controller.onAction("open-sample"), true);
