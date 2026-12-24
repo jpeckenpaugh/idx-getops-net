@@ -692,11 +692,119 @@
           font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
             "Segoe UI", sans-serif;
         }
+        :host([data-idx-docked]) {
+          --idx-avatar-size: 34px !important;
+          position: relative !important;
+          right: auto !important;
+          bottom: auto !important;
+          left: auto !important;
+          top: auto !important;
+          z-index: 30 !important;
+          display: block;
+          width: 34px;
+          height: 34px;
+        }
         .wrap {
           display: flex;
           flex-direction: column;
           align-items: flex-end;
           gap: .5rem;
+        }
+        :host([data-idx-docked]) .wrap {
+          flex-direction: row;
+          align-items: center;
+          justify-content: center;
+          gap: .35rem;
+          width: 34px;
+          height: 34px;
+        }
+        :host([data-idx-docked]) .mascot {
+          width: 34px;
+          height: 34px;
+          filter: drop-shadow(0 2px 4px rgba(15, 23, 42, .28));
+        }
+        :host([data-idx-docked]) .mascot.is-entering {
+          width: 34px;
+          height: 34px;
+          animation: none;
+          filter: drop-shadow(0 2px 4px rgba(15, 23, 42, .28));
+        }
+        :host([data-idx-docked]) .mascot.is-entering .eyes {
+          filter: none;
+        }
+        :host([data-idx-docked]) .mascot.is-entering > canvas,
+        :host([data-idx-docked]) .mascot.is-entering .avatar-body-group,
+        :host([data-idx-docked]) .mascot.is-entering .accessory {
+          opacity: 1;
+        }
+        :host([data-idx-docked]) .bubble-shell {
+          position: static;
+        }
+        :host([data-idx-docked]) .bubble {
+          position: absolute;
+          top: calc(100% + .5rem);
+          right: calc(-1 * var(--idx-dock-drawer-right, 8px));
+          z-index: 40;
+          width: min(28rem, calc(100vw - 1rem));
+          max-width: calc(100vw - 1rem);
+          max-height: min(72dvh, 34rem);
+          border-color: rgba(148, 163, 184, .5);
+          box-shadow: 0 18px 42px rgba(2, 6, 23, .42);
+          transition: opacity 180ms ease;
+        }
+        :host([data-idx-docked]) .bubble-home {
+          right: 2.4rem;
+        }
+        @media (max-width: 380px) {
+          :host([data-idx-docked]) {
+            --idx-avatar-size: 30px !important;
+            width: 30px;
+            height: 30px;
+          }
+          :host([data-idx-docked]) .wrap {
+            width: 30px;
+            height: 30px;
+          }
+          :host([data-idx-docked]) .mascot,
+          :host([data-idx-docked]) .mascot.is-entering {
+            width: 30px;
+            height: 30px;
+          }
+        }
+        :host([data-idx-docked]) .game-note {
+          position: absolute;
+          top: calc(100% + .5rem);
+          right: calc(-1 * var(--idx-dock-drawer-right, 8px));
+          z-index: 41;
+        }
+        .bubble-close {
+          position: absolute;
+          top: .42rem;
+          right: .45rem;
+          z-index: 4;
+          display: inline-grid;
+          place-items: center;
+          width: 1.75rem;
+          height: 1.75rem;
+          padding: 0;
+          border: 1px solid #d1d5db;
+          border-radius: 999px;
+          background: linear-gradient(#ffffff, #f8fafc);
+          box-shadow: 0 1px 3px rgba(15, 23, 42, .12);
+          color: #334155;
+          font: inherit;
+          font-size: 1.15rem;
+          line-height: 1;
+          cursor: pointer;
+        }
+        .bubble-close:hover,
+        .bubble-close:focus-visible {
+          border-color: var(--cat-accent, #2563eb);
+          color: var(--cat-edge, #1d4ed8);
+          outline: none;
+        }
+        .bubble-close[hidden] {
+          display: none;
         }
         [data-category="games"] {
           --cat-accent: #f59e0b;
@@ -1624,6 +1732,7 @@
           <button class="game-note-action" type="button" hidden></button>
         </div>
         <div class="bubble-shell">
+          <button class="bubble-close" type="button" aria-label="Close INDEX" hidden>×</button>
           <div class="bubble" role="status" aria-live="polite" hidden>
             <div class="bubble-content"></div>
           </div>
@@ -1707,9 +1816,45 @@
 
     const bubble = shadow.querySelector(".bubble");
     const bubbleShell = shadow.querySelector(".bubble-shell");
+    const closeButton = shadow.querySelector(".bubble-close");
     const homeButton = shadow.querySelector(".bubble-home");
     const content = shadow.querySelector(".bubble-content");
     const mascot = shadow.querySelector(".mascot");
+    const isDocked = () =>
+      Boolean(
+        host.hasAttribute("data-idx-docked") ||
+          (typeof host.closest === "function" && host.closest("#idx-dock")),
+      );
+    const updateDockLayout = () => {
+      if (!isDocked() || !bubble) return;
+      try {
+        const rect =
+          typeof host.getBoundingClientRect === "function"
+            ? host.getBoundingClientRect()
+            : null;
+        const viewportWidth =
+          typeof window.innerWidth === "number" ? window.innerWidth : 0;
+        if (rect && viewportWidth > 0) {
+          const gap = Math.max(8, Math.round(viewportWidth - rect.right));
+          host.style.setProperty("--idx-dock-drawer-right", `${gap}px`);
+        }
+      } catch (error) {}
+    };
+    const syncDockUi = () => {
+      const docked = isDocked();
+      if (docked) updateDockLayout();
+      const open = !bubble.hidden && bubble.classList.contains("is-visible");
+      if (closeButton) {
+        closeButton.hidden = !(docked && open);
+      }
+      if (docked) {
+        bubble.setAttribute("role", "dialog");
+        bubble.setAttribute("aria-label", "INDEX assistant");
+      } else {
+        bubble.setAttribute("role", "status");
+        bubble.removeAttribute("aria-label");
+      }
+    };
     const eyes = shadow.querySelector(".eyes");
     const accessory = shadow.querySelector("#idx-accessory");
     const tip = shadow.querySelector(".tip");
@@ -1746,6 +1891,20 @@
       settle(host);
       window.dispatchEvent(new CustomEvent("idx:settled", { detail: { host } }));
     }
+    const onDockChange = () => {
+      syncDockUi();
+      if (isDocked()) finishEntrance();
+    };
+    if (typeof MutationObserver === "function") {
+      try {
+        const dockObserver = new MutationObserver(onDockChange);
+        dockObserver.observe(host, {
+          attributes: true,
+          attributeFilter: ["data-idx-docked"],
+        });
+      } catch (error) {}
+    }
+    if (isDocked()) finishEntrance();
 
     let gameNoteTimer = 0;
     let gameNoteHandler = null;
@@ -3220,6 +3379,7 @@
       bubble.scrollTop = 0;
       void bubble.offsetWidth;
       bubble.classList.add("is-visible");
+      syncDockUi();
       activateProjectVideos();
       beginThinking();
       stagedReveal(transitionToken, endThinkingSoon);
@@ -3549,10 +3709,48 @@
       hideTip();
       homeButton.hidden = true;
       bubble.classList.remove("is-visible");
+      syncDockUi();
       hideFadeTimer = window.setTimeout(() => {
         bubble.hidden = true;
       }, transitionMs);
     };
+
+    const closeDockDrawer = ({ restoreFocus = true } = {}) => {
+      if (!isDocked()) return false;
+      if (bubble.hidden || !bubble.classList.contains("is-visible")) return false;
+      hide();
+      if (restoreFocus) {
+        try {
+          mascot.focus();
+        } catch (error) {}
+      }
+      return true;
+    };
+
+    if (closeButton) {
+      closeButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        closeDockDrawer();
+      });
+    }
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeDockDrawer();
+      }
+    });
+    document.addEventListener(
+      "pointerdown",
+      (event) => {
+        if (!isDocked()) return;
+        if (bubble.hidden || !bubble.classList.contains("is-visible")) return;
+        const path =
+          typeof event.composedPath === "function" ? event.composedPath() : [];
+        if (path.includes(host)) return;
+        closeDockDrawer();
+      },
+      true,
+    );
+    window.addEventListener("resize", updateDockLayout, { passive: true });
 
     const openNetwork = () => {
       if (IS_INDEX_EMBED) {
@@ -3783,6 +3981,7 @@
         hideAssistant: hide,
         showAssistant: revealAssistant,
         isDismissed: () => dismissed,
+        isDocked,
         haptic: requestHaptic,
         openNetwork,
         openGameFrame,

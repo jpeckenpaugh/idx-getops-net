@@ -819,11 +819,29 @@ test("action handling covers navigation, back, start over, network, and dismiss"
   app.controller.render(`game:${sample.id}`);
   const hideBefore = app.hideCalls();
   assert.equal(app.controller.onAction("open-game"), true);
+  assert.equal(
+    app.lastNavigation().view.panel,
+    `confirm:${sample.id}`,
+    "open-game should open a confirmation panel first",
+  );
+  assert.equal(app.hideCalls(), hideBefore, "no navigation before confirmation");
+  assert.equal(env.location.assigned.length, 0);
+  const confirmHtml = app.controller.render(`confirm:${sample.id}`).html;
+  assert.match(confirmHtml, /Start /);
+  assert.ok(
+    confirmHtml.includes(`data-experience-action="launch:${sample.id}:lobby"`),
+  );
+  assert.equal(app.controller.onAction(`launch:${sample.id}:lobby`), true);
   assert.equal(app.hideCalls(), hideBefore + 1);
   assert.equal(env.location.assigned.length, 1);
   assert.ok(env.location.assigned[0].includes(`/lobby.html?game=${sample.id}`));
 
-  // Already in that game's lobby: action succeeds without navigating.
+  // Intent is passed through the URL fallback only after confirmation.
+  assert.equal(app.controller.onAction(`launch:${sample.id}:quick`), true);
+  assert.ok(env.location.assigned[1].includes("&intent=quick"));
+
+  // Already in that game's lobby: opening the confirmation still works, and
+  // the lobby choice succeeds without navigating.
   const lobbyEnv = createEnv({
     pathname: "/lobby.html",
     search: `?game=${sample.id}`,
@@ -833,6 +851,11 @@ test("action handling covers navigation, back, start over, network, and dismiss"
   const lobbyApp = makeContext(createExperience, SITE, lobbyEnv);
   assert.equal(
     lobbyApp.controller.onAction(`open-game:${sample.id}`),
+    true,
+  );
+  assert.equal(lobbyApp.lastNavigation().view.panel, `confirm:${sample.id}`);
+  assert.equal(
+    lobbyApp.controller.onAction(`launch:${sample.id}:lobby`),
     true,
   );
   assert.equal(lobbyEnv.location.assigned.length, 0);
@@ -992,4 +1015,165 @@ test("rendered output stays plain text and never touches hidden game state", () 
   assert.doesNotMatch(html, /<script/i);
   assert.doesNotMatch(html, /\son[a-z]+\s*=/i);
   assert.doesNotMatch(html, /https?:\/\//);
+});
+
+test("discovers games by family, player count, solo and availability", (t) => {
+  if (!hasGuides) {
+    t.diagnostic("placeholder guides: discovery assertions skipped");
+    return;
+  }
+  const env = createEnv({ pathname: "/", host: "lodalite.net" });
+  installStorage(env, { [WELCOME_KEY]: "1" });
+  const app = makeContext(createExperience, SITE, env);
+
+  const twoPlayerCards = app.controller.render(
+    `ask:${encodeURIComponent("2 player card game")}`,
+  );
+  assert.ok(twoPlayerCards);
+  assert.match(twoPlayerCards.html, /Game finder/);
+  assert.match(twoPlayerCards.html, /for 2 players/);
+  assert.ok(twoPlayerCards.html.includes("Gin Rummy"));
+  assert.ok(twoPlayerCards.html.includes("Cribbage"));
+  assert.ok(
+    twoPlayerCards.html.includes('data-experience-action="game:gin-rummy"'),
+  );
+  assert.ok(!twoPlayerCards.html.includes('data-experience-action="game:euchre"'));
+
+  const boardForTwo = app.controller.render(
+    `ask:${encodeURIComponent("board games for 2")}`,
+  );
+  assert.match(boardForTwo.html, /Board games · for 2 players/);
+  assert.ok(boardForTwo.html.includes("Chess"));
+  assert.ok(boardForTwo.html.includes("Checkers"));
+  assert.ok(!boardForTwo.html.includes('data-experience-action="game:euchre"'));
+  assert.ok(!boardForTwo.html.includes('data-experience-action="game:backgammon"'));
+
+  const soloPuzzle = app.controller.render(
+    `ask:${encodeURIComponent("solo puzzle")}`,
+  );
+  assert.match(soloPuzzle.html, /Puzzles games/);
+  assert.ok(soloPuzzle.html.includes("Sudoku"));
+  assert.ok(soloPuzzle.html.includes("Gem Miner"));
+  assert.ok(!soloPuzzle.html.includes('data-experience-action="game:chess"'));
+
+  // Bridge availability drives the "available games" filter.
+  env.window.lodaliteIndex = {
+    getContext: () => ({ view: "home", game: null, tableId: null, mode: null }),
+    getAvailability: () => ({
+      chess: { players: 3, openTables: 1, totalTables: 2, playingTables: 1, available: 2 },
+      checkers: { players: 1, openTables: 0, totalTables: 0, playingTables: 0, available: 0 },
+      euchre: { players: 4, openTables: 0, totalTables: 1, playingTables: 1, available: 1 },
+    }),
+  };
+  const available = app.controller.render("ask:available%20games");
+  assert.ok(available);
+  assert.match(available.html, /available now/);
+  assert.ok(available.html.includes('data-experience-action="game:chess"'));
+  assert.ok(available.html.includes('data-experience-action="game:euchre"'));
+  assert.ok(!available.html.includes('data-experience-action="game:checkers"'));
+  assert.match(available.html, /3 players, 1 open table/);
+
+  // Bridge catalog aliases and families are used when present.
+  env.window.lodaliteIndex = {
+    getContext: () => ({ view: "home", game: null, tableId: null, mode: null }),
+    getCatalog: () => [
+      {
+        id: "chess",
+        name: "Chess",
+        aliases: ["chess", "royal game"],
+        family: "board",
+        seats: 2,
+        modes: { solo: false, ai: true, online: true, watch: true },
+      },
+      {
+        id: "solitaire",
+        name: "Solitaire",
+        aliases: ["klondike"],
+        family: "cards",
+        seats: 1,
+        modes: { solo: true, ai: false, online: false, watch: true },
+      },
+    ],
+  };
+  const royal = app.controller.render(
+    `ask:${encodeURIComponent("how do I play royal game?")}`,
+  );
+  assert.ok(royal.html.includes("Chess"));
+  const oneCard = app.controller.render(
+    `ask:${encodeURIComponent("1 player card game")}`,
+  );
+  assert.ok(oneCard.html.includes("Solitaire"));
+  assert.ok(!oneCard.html.includes('data-experience-action="game:chess"'));
+});
+
+test("confirmation panel gates lobby, quick, create and solo actions", (t) => {
+  if (!hasGuides) {
+    t.diagnostic("placeholder guides: confirmation assertions skipped");
+    return;
+  }
+  const env = createEnv({
+    pathname: "/",
+    host: "lodalite.net",
+    href: "https://lodalite.net/",
+  });
+  installStorage(env, { [WELCOME_KEY]: "1" });
+  const opened = [];
+  env.window.lodaliteIndex = {
+    getContext: () => ({ view: "home", game: null, tableId: null, mode: null }),
+    openGame(id, options) {
+      opened.push({ id, options });
+      return true;
+    },
+  };
+  const app = makeContext(createExperience, SITE, env);
+
+  app.controller.render("game:chess");
+  assert.equal(app.controller.onAction("open-game:chess"), true);
+  assert.equal(app.lastNavigation().view.panel, "confirm:chess");
+  assert.equal(opened.length, 0, "confirmation must not call openGame yet");
+  const chessConfirm = app.controller.render("confirm:chess").html;
+  for (const action of ["lobby", "quick", "create"]) {
+    assert.ok(
+      chessConfirm.includes(`data-experience-action="launch:chess:${action}"`),
+      action,
+    );
+  }
+  assert.ok(!chessConfirm.includes('data-experience-action="launch:chess:solo"'));
+  assert.match(chessConfirm, /INDEX only leaves this guide after you choose/);
+
+  assert.equal(app.controller.onAction("launch:chess:quick"), true);
+  assert.deepEqual(opened, [{ id: "chess", options: { intent: "quick" } }]);
+  assert.equal(app.controller.onAction("launch:chess:create"), true);
+  assert.deepEqual(opened[1], { id: "chess", options: { intent: "create" } });
+  assert.equal(app.controller.onAction("launch:chess:lobby"), true);
+  assert.deepEqual(opened[2], { id: "chess", options: {} });
+
+  const soloConfirm = app.controller.render("confirm:solitaire").html;
+  assert.ok(soloConfirm.includes('data-experience-action="launch:solitaire:lobby"'));
+  assert.ok(soloConfirm.includes('data-experience-action="launch:solitaire:solo"'));
+  assert.ok(!soloConfirm.includes('launch:solitaire:quick'));
+  assert.ok(!soloConfirm.includes('launch:solitaire:create'));
+
+  const gemConfirm = app.controller.render("confirm:gem-miner").html;
+  assert.ok(gemConfirm.includes('data-experience-action="launch:gem-miner:solo"'));
+  assert.ok(gemConfirm.includes('data-experience-action="launch:gem-miner:quick"'));
+
+  assert.equal(app.controller.onAction("launch:chess:bogus"), false);
+  assert.equal(app.controller.onAction("launch:nope:quick"), false);
+  assert.equal(app.controller.render("confirm:nope"), null);
+  app.controller.render("confirm:gem-miner");
+  assert.equal(app.controller.onAction("back"), true);
+  assert.equal(app.lastNavigation().view.panel, "game:gem-miner");
+});
+
+test("docked INDEX suppresses the automatic welcome intro", () => {
+  const env = createEnv({ pathname: "/", host: "lodalite.net" });
+  installStorage(env);
+  const app = makeContext(createExperience, SITE, env);
+  app.ctx.isDocked = () => true;
+  app.controller.mount();
+  assert.equal(env.timers.size, 0);
+  assert.equal(app.navigations.length, 0);
+  app.controller.open();
+  assert.equal(app.lastNavigation().view.panel, "welcome");
 });

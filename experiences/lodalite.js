@@ -125,6 +125,149 @@ const MODE_PANEL_CHIPS = {
   ],
 };
 
+const DICE_GAME_IDS = new Set(["backgammon", "liars-dice", "dominoes", "yacht"]);
+const PUZZLE_GAME_IDS = new Set([
+  "gem-miner",
+  "mastermind",
+  "mahjong-solitaire",
+  "peg-solitaire",
+  "sudoku",
+]);
+const WORD_GAME_IDS = new Set(["word-hunt", "word-duel"]);
+
+const FAMILY_QUERIES = [
+  { family: "board", pattern: /\b(board|boards|classic|strategy)\b/ },
+  { family: "cards", pattern: /\b(card|cards|deck|decks)\b/ },
+  { family: "puzzles", pattern: /\b(puzzle|puzzles|logic|brain)\b/ },
+  { family: "dice", pattern: /\b(dice|die)\b/ },
+  { family: "words", pattern: /\b(word|words|spelling|letters)\b/ },
+];
+
+const FAMILY_LABELS = {
+  board: "Board",
+  cards: "Cards",
+  puzzles: "Puzzles",
+  dice: "Dice",
+  words: "Words",
+};
+
+const NUMBER_WORDS = {
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  1: 1,
+  2: 2,
+  3: 3,
+  4: 4,
+};
+
+function catalogFamilyForGuide(guide) {
+  if (PUZZLE_GAME_IDS.has(guide.id)) return "puzzles";
+  if (DICE_GAME_IDS.has(guide.id)) return "dice";
+  if (WORD_GAME_IDS.has(guide.id)) return "words";
+  if (guide.family === "Cards & Dice") return "cards";
+  if (guide.family === "Word & Hidden") return "words";
+  return "board";
+}
+
+function guideFallbackEntry(guide) {
+  const seats =
+    guide.mode === "solo" ? 1 : guide.mode === "two-seat" ? 2 : 4;
+  const solo = guide.mode === "solo" || Boolean(guide.alsoSolo);
+  return {
+    id: guide.id,
+    name: guide.name,
+    tagline: guide.summary,
+    aliases: [guide.id, guide.name, ...(guide.aliases || [])],
+    family: catalogFamilyForGuide(guide),
+    seats,
+    singlePlayer: guide.mode === "solo" || guide.mode === "local-four",
+    localAi: guide.mode === "local-four",
+    modes: {
+      solo,
+      ai: guide.mode !== "solo",
+      online: guide.mode === "two-seat" || guide.mode === "euchre",
+      watch: true,
+    },
+  };
+}
+
+function normalizeCatalogEntry(raw) {
+  if (!raw || typeof raw !== "object" || typeof raw.id !== "string") {
+    return null;
+  }
+  const modes = raw.modes && typeof raw.modes === "object" ? raw.modes : {};
+  return {
+    id: raw.id,
+    name: safeString(raw.name, 120) || raw.id,
+    tagline: safeString(raw.tagline, 240),
+    aliases: Array.isArray(raw.aliases)
+      ? raw.aliases.map((alias) => safeString(alias, 120)).filter(Boolean)
+      : [],
+    family: safeString(raw.family, 32) || "board",
+    seats: Number.isFinite(raw.seats) ? raw.seats : 0,
+    singlePlayer: raw.singlePlayer === true,
+    localAi: raw.localAi === true,
+    modes: {
+      solo: modes.solo === true,
+      ai: modes.ai === true,
+      online: modes.online === true,
+      watch: modes.watch === true,
+    },
+  };
+}
+
+function normalizeCatalog(raw) {
+  let list = [];
+  if (Array.isArray(raw)) list = raw;
+  else if (raw && typeof raw === "object") list = Object.values(raw);
+  return list.map(normalizeCatalogEntry).filter(Boolean);
+}
+
+function normalizeAvailability(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object") return out;
+  const entries = Array.isArray(raw)
+    ? raw.map((item) => [item?.game || item?.id, item])
+    : Object.entries(raw);
+  for (const [id, value] of entries) {
+    if (!id || !value || typeof value !== "object") continue;
+    const count = (number) =>
+      Number.isFinite(number) ? Math.max(0, Math.trunc(number)) : 0;
+    out[id] = {
+      players: count(value.players),
+      openTables: count(value.openTables),
+      totalTables: count(value.totalTables),
+      playingTables: count(value.playingTables),
+      available: count(value.available),
+    };
+  }
+  return out;
+}
+
+function parsePlayerCount(normalized) {
+  let match = normalized.match(
+    /\b(one|two|three|four|1|2|3|4)\s*(?:player|players|people|person)\b/,
+  );
+  if (!match) {
+    match = normalized.match(
+      /\bfor\s+(one|two|three|four|1|2|3|4)\b/,
+    );
+  }
+  if (!match) {
+    match = normalized.match(/\b(one|two|three|four|1|2|3|4)\s*p\b/);
+  }
+  return match ? NUMBER_WORDS[match[1]] || null : null;
+}
+
+function availabilityIsOpen(value) {
+  if (!value || typeof value !== "object") return false;
+  if (typeof value.available === "boolean") return value.available;
+  if (Number.isFinite(value.available) && value.available > 0) return true;
+  return Number.isFinite(value.openTables) && value.openTables > 0;
+}
+
 function escapeFallback(value) {
   return String(value == null ? "" : value)
     .replace(/&/g, "&amp;")
@@ -274,6 +417,73 @@ export function createExperience(ctx = {}, siteConfig = {}) {
     return contextFromUrl();
   };
 
+  const readBridgeCatalog = () => {
+    const win = getWindow();
+    try {
+      const bridge = win && win.lodaliteIndex;
+      if (bridge && typeof bridge.getCatalog === "function") {
+        const entries = normalizeCatalog(bridge.getCatalog());
+        if (entries.length) return entries;
+      }
+    } catch (error) {}
+    return [];
+  };
+
+  const readBridgeAvailability = () => {
+    const win = getWindow();
+    try {
+      const bridge = win && win.lodaliteIndex;
+      if (bridge && typeof bridge.getAvailability === "function") {
+        return normalizeAvailability(bridge.getAvailability());
+      }
+    } catch (error) {}
+    return {};
+  };
+
+  let cachedCatalog = null;
+  const getCatalogEntries = () => {
+    const bridgeCatalog = readBridgeCatalog();
+    if (bridgeCatalog.length) {
+      cachedCatalog = bridgeCatalog;
+      return bridgeCatalog;
+    }
+    if (!cachedCatalog) {
+      cachedCatalog = GUIDE_LIST.map(guideFallbackEntry);
+    }
+    return cachedCatalog;
+  };
+
+  const getAvailabilityMap = () => readBridgeAvailability();
+
+  const entryFor = (id) => {
+    if (!id) return null;
+    const found = getCatalogEntries().find((entry) => entry.id === id);
+    if (found) return found;
+    const guide = getGuide(id);
+    return guide ? guideFallbackEntry(guide) : null;
+  };
+
+  const availabilityText = (id) => {
+    const availability = getAvailabilityMap();
+    const value = availability[id];
+    if (!value) return "";
+    const players = value.players;
+    const open = value.openTables;
+    return `${players} ${players === 1 ? "player" : "players"} · ${open} open ${open === 1 ? "table" : "tables"}`;
+  };
+
+  const bridgeOpenGame = (id, intent) => {
+    const win = getWindow();
+    try {
+      const bridge = win && win.lodaliteIndex;
+      if (bridge && typeof bridge.openGame === "function") {
+        const result = bridge.openGame(id, intent ? { intent } : {});
+        if (result !== false) return true;
+      }
+    } catch (error) {}
+    return false;
+  };
+
   let routeContext = readRouteContext();
   let currentPanel = "home";
   let mounted = false;
@@ -301,6 +511,15 @@ export function createExperience(ctx = {}, siteConfig = {}) {
     try {
       return typeof context.isDismissed === "function"
         ? Boolean(context.isDismissed())
+        : false;
+    } catch (error) {
+      return false;
+    }
+  };
+  const isDocked = () => {
+    try {
+      return typeof context.isDocked === "function"
+        ? Boolean(context.isDocked())
         : false;
     } catch (error) {
       return false;
@@ -554,6 +773,7 @@ export function createExperience(ctx = {}, siteConfig = {}) {
       ? "Gem Miner also has a Solo button in the lobby for a one-seat round alongside two-seat Quick Play and tables; spectators can watch from the lobby or a share link."
       : "";
     const canOpen = !inGameContext(id);
+    const live = availabilityText(id);
     const gameActions = [];
     if (canOpen) {
       gameActions.push({ action: `open-game:${id}`, label: "Open game" });
@@ -568,6 +788,7 @@ export function createExperience(ctx = {}, siteConfig = {}) {
     <div class="prompt">${escape(guide.name)}</div>
     <p class="experience-copy"><strong>${escape(guide.name)}</strong> · ${escape(guide.family)} · ${escape(MODE_LABELS[guide.mode] || guide.mode)}</p>
     <p class="experience-copy">${escape(guide.summary)}</p>
+    ${live ? `<p class="experience-copy">Live: ${escape(live)}.</p>` : ""}
     ${guideTabs(id, section)}
     ${modeBlock(guide.mode, extraNote)}
     <div class="section-label">Rules</div>
@@ -589,6 +810,163 @@ export function createExperience(ctx = {}, siteConfig = {}) {
     }
     ${panelChips(gameActions)}
   `;
+  };
+
+  const parseConfirmPanel = (panel) => {
+    if (typeof panel !== "string" || !panel.startsWith("confirm:")) {
+      return null;
+    }
+    const id = panel.slice(8).trim();
+    if (!/^[a-z0-9][a-z0-9-]{0,63}$/i.test(id)) return null;
+    const guide = getGuide(id);
+    const entry = entryFor(id);
+    if (!guide && !entry) return null;
+    return { id, guide, entry };
+  };
+
+  const confirmPanel = (id) => {
+    const guide = getGuide(id);
+    const entry = entryFor(id);
+    if (!guide && !entry) return null;
+    const name = guide?.name || entry.name;
+    const modes = entry?.modes || {};
+    const supportsQuick = modes.ai === true;
+    const supportsCreate = modes.online === true;
+    const supportsSolo = modes.solo === true;
+    const live = availabilityText(id);
+    const actions = [
+      { action: `launch:${id}:lobby`, label: "Open lobby" },
+    ];
+    if (supportsQuick) {
+      actions.push({ action: `launch:${id}:quick`, label: "Quick Play" });
+    }
+    if (supportsCreate) {
+      actions.push({ action: `launch:${id}:create`, label: "Create Table" });
+    }
+    if (supportsSolo) {
+      actions.push({ action: `launch:${id}:solo`, label: "Solo" });
+    }
+    const family = entry?.family
+      ? FAMILY_LABELS[entry.family] || entry.family
+      : guide?.family || "";
+    const seats = entry?.seats ? `${entry.seats} seats` : "";
+    return `
+    ${backButton}
+    <div class="prompt">Start ${escape(name)}?</div>
+    <p class="experience-copy">Confirm how you want to open <strong>${escape(name)}</strong>${family ? ` · ${escape(family)}` : ""}${seats ? ` · ${escape(seats)}` : ""}${live ? ` · ${escape(live)}` : ""}. INDEX only leaves this guide after you choose.</p>
+    ${panelChips(actions)}
+    ${panelChips([
+      { action: `game:${id}`, label: "Back to guide" },
+      { action: "library", label: "Browse library" },
+      { action: "home", label: "Lodalite home" },
+    ])}
+    `;
+  };
+
+  const detectDiscoveryFilters = (normalized) => {
+    const familyMatch = FAMILY_QUERIES.find((item) =>
+      item.pattern.test(normalized),
+    );
+    const family = familyMatch ? familyMatch.family : null;
+    const playerCount = parsePlayerCount(normalized);
+    const solo = /\b(solo|single player|one player|1 player)\b/.test(
+      normalized,
+    );
+    const wantAvailable =
+      /\b(available|availability|open tables?|open seats?|joinable|live now|live tables?)\b/.test(
+        normalized,
+      );
+    const wantsGamesWord = /\bgames?\b/.test(normalized);
+    if (
+      !family &&
+      playerCount == null &&
+      !wantAvailable &&
+      !(solo && wantsGamesWord)
+    ) {
+      return null;
+    }
+    return {
+      family,
+      playerCount,
+      solo: solo && playerCount == null,
+      available: wantAvailable,
+    };
+  };
+
+  const filterCatalog = (filters, availability) =>
+    getCatalogEntries().filter((entry) => {
+      if (filters.family && entry.family !== filters.family) return false;
+      if (filters.playerCount != null) {
+        const seats = Number(entry.seats) || 0;
+        if (filters.playerCount === 1) {
+          if (!(seats === 1 || entry.modes.solo)) return false;
+        } else if (seats !== filters.playerCount) {
+          return false;
+        }
+      }
+      if (filters.solo && !entry.modes.solo) return false;
+      if (filters.available && !availabilityIsOpen(availability[entry.id])) {
+        return false;
+      }
+      return true;
+    });
+
+  const discoveryPanel = (query, filters) => {
+    const availability = getAvailabilityMap();
+    const results = filterCatalog(filters, availability);
+    const description = [];
+    if (filters.family) {
+      description.push(`${FAMILY_LABELS[filters.family] || filters.family} games`);
+    }
+    if (filters.playerCount != null) {
+      description.push(
+        filters.playerCount === 1
+          ? "for 1 player"
+          : `for ${filters.playerCount} players`,
+      );
+    }
+    if (filters.solo) description.push("solo");
+    if (filters.available) description.push("available now");
+    const label = description.join(" · ") || "Matching games";
+    const rows = results
+      .map((entry) => {
+        const guide = getGuide(entry.id);
+        const name = guide?.name || entry.name;
+        const live = availability[entry.id];
+        const liveText = live
+          ? ` · ${live.players} ${live.players === 1 ? "player" : "players"}, ${live.openTables} open ${live.openTables === 1 ? "table" : "tables"}`
+          : "";
+        return `<li><strong>${escape(name)}</strong> · ${escape(FAMILY_LABELS[entry.family] || entry.family)} · ${escape(String(entry.seats || "?"))} seats${escape(liveText)}</li>`;
+      })
+      .join("\n      ");
+    const chipItems = results.map((entry) => {
+      const guide = getGuide(entry.id);
+      return {
+        action: `game:${entry.id}`,
+        label: guide?.name || entry.name,
+      };
+    });
+    return `
+    ${backButton}
+    <div class="prompt">Game finder</div>
+    <p class="experience-copy">${escape(label)}${query ? ` for “${escape(query)}”` : ""} · ${results.length} ${results.length === 1 ? "game" : "games"}.</p>
+    ${
+      results.length
+        ? `<div class="section-label">${escape(label)}</div>
+    ${panelChips(chipItems)}
+    <div class="section-label">Matches</div>
+    <ul class="experience-list">
+      ${rows}
+    </ul>`
+        : `<p class="experience-copy">${filters.available ? "No games report open tables or available players right now. " : ""}Try a different family, player count, or ask about a game's rules.</p>`
+    }
+    ${askForm(query)}
+    ${panelChips([
+      { action: "library", label: "Browse library" },
+      { action: "ask", label: "Ask INDEX" },
+      { action: "home", label: "Lodalite home" },
+    ])}
+    `;
   };
 
   const suggestionGuides = () => {
@@ -748,6 +1126,9 @@ export function createExperience(ctx = {}, siteConfig = {}) {
 
   const buildGameMatcher = () => {
     const entries = [];
+    const catalogById = new Map(
+      getCatalogEntries().map((entry) => [entry.id, entry]),
+    );
     for (const guide of GUIDE_LIST) {
       const keys = new Set();
       const add = (value) => {
@@ -758,6 +1139,8 @@ export function createExperience(ctx = {}, siteConfig = {}) {
       add(guide.id.replace(/-/g, " "));
       add(guide.name);
       for (const alias of guide.aliases || []) add(alias);
+      const entry = catalogById.get(guide.id);
+      for (const alias of entry?.aliases || []) add(alias);
       for (const key of keys) {
         entries.push({ key, guide });
       }
@@ -830,6 +1213,10 @@ export function createExperience(ctx = {}, siteConfig = {}) {
     const guide = findAskGame(normalized);
     const intent = detectIntent(normalized);
     if (guide) return { kind: "game", query, guide, intent };
+    const discovery = detectDiscoveryFilters(normalized);
+    if (discovery) {
+      return { kind: "discover", query, filters: discovery };
+    }
     if (
       intent === "ai" ||
       intent === "friends" ||
@@ -852,6 +1239,9 @@ export function createExperience(ctx = {}, siteConfig = {}) {
     if (answer.kind === "game") {
       const panel = guideAnswerPanel(answer.guide, answer.intent);
       return `${backButton}\n${panel.html}`;
+    }
+    if (answer.kind === "discover") {
+      return discoveryPanel(answer.query, answer.filters);
     }
     if (answer.kind === "mode") {
       return `${backButton}\n${modePanel(answer.mode).replace(backButton, "")}`;
@@ -917,6 +1307,11 @@ export function createExperience(ctx = {}, siteConfig = {}) {
     if (panel.startsWith("ask:")) {
       return answerPanel(decodePart(panel.slice(4)));
     }
+    if (panel.startsWith("confirm:")) {
+      const info = parseConfirmPanel(panel);
+      if (!info) return null;
+      return confirmPanel(info.id);
+    }
     if (panel.startsWith("game:")) {
       const info = parseGuidePanel(panel);
       if (!info) return null;
@@ -949,6 +1344,10 @@ export function createExperience(ctx = {}, siteConfig = {}) {
 
   const parentPanel = (panel) => {
     if (typeof panel !== "string") return null;
+    if (panel.startsWith("confirm:")) {
+      const info = parseConfirmPanel(panel);
+      return info ? `game:${info.id}` : null;
+    }
     if (panel.startsWith("game:")) {
       const info = parseGuidePanel(panel);
       return info && info.section ? `game:${info.id}` : "library";
@@ -960,13 +1359,20 @@ export function createExperience(ctx = {}, siteConfig = {}) {
     return null;
   };
 
-  const openGame = (id) => {
+  const openGame = (id, intent = null) => {
     const guide = getGuide(id);
-    if (!guide) return false;
+    const entry = entryFor(id);
+    if (!guide && !entry) return false;
     hideAssistant();
-    if (inGameContext(id)) return true;
+    if (inGameContext(id) && !intent) return true;
+    const safeIntent = ["quick", "create", "solo"].includes(intent)
+      ? intent
+      : null;
+    if (bridgeOpenGame(id, safeIntent)) return true;
     const win = getWindow();
-    const url = `/lobby.html?game=${encodePart(id)}`;
+    const url = `/lobby.html?game=${encodePart(id)}${
+      safeIntent ? `&intent=${encodePart(safeIntent)}` : ""
+    }`;
     try {
       if (win && win.location) {
         if (typeof win.location.assign === "function") {
@@ -1074,6 +1480,7 @@ export function createExperience(ctx = {}, siteConfig = {}) {
   const scheduleWelcome = () => {
     if (
       embedded ||
+      isDocked() ||
       readSeen() ||
       isDismissed() ||
       unmounted ||
@@ -1114,6 +1521,7 @@ export function createExperience(ctx = {}, siteConfig = {}) {
         if (
           autoIntroCancelled ||
           embedded ||
+          isDocked() ||
           unmounted ||
           isDismissed() ||
           readSeen() ||
@@ -1236,11 +1644,25 @@ export function createExperience(ctx = {}, siteConfig = {}) {
       if (action === "open-game") {
         const info = parseGuidePanel(currentPanel);
         if (!info) return false;
-        return openGame(info.id);
+        navigatePanel(`confirm:${info.id}`);
+        return true;
       }
       if (action.startsWith("open-game:")) {
         const id = action.slice(10).trim();
-        return openGame(id);
+        if (!getGuide(id) && !entryFor(id)) return false;
+        navigatePanel(`confirm:${id}`);
+        return true;
+      }
+      if (action.startsWith("launch:")) {
+        const rest = action.slice(7);
+        const separator = rest.lastIndexOf(":");
+        if (separator <= 0) return false;
+        const id = rest.slice(0, separator).trim();
+        const intent = rest.slice(separator + 1).trim();
+        if (!["lobby", "quick", "create", "solo"].includes(intent)) {
+          return false;
+        }
+        return openGame(id, intent === "lobby" ? null : intent);
       }
       if (action.startsWith("game:")) {
         const info = parseGuidePanel(action);
