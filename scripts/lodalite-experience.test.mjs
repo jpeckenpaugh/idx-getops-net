@@ -133,7 +133,7 @@ test("guide aggregator validates entries and tolerates placeholder groups", (t) 
   assert.ok(Array.isArray(FAMILIES));
   assert.ok(Array.isArray(MODES));
   assert.ok(Array.isArray(EXPECTED_GAME_IDS));
-  assert.equal(EXPECTED_GAME_IDS.length, 38);
+  assert.equal(EXPECTED_GAME_IDS.length, 50);
   assert.equal(EXPECTED_GAME_IDS.length, Object.keys(REQUIRED_MODES).length);
   assert.ok(GUIDES && typeof GUIDES === "object");
   assert.ok(Array.isArray(GUIDE_LIST));
@@ -157,7 +157,7 @@ test("guide aggregator validates entries and tolerates placeholder groups", (t) 
   assert.equal(synthetic.list.length, 1);
   assert.equal(synthetic.guides["tic-tac-toe"].name, "Tic-Tac-Toe");
   assert.equal(synthetic.errors.length, 0);
-  assert.equal(synthetic.missing.length, 37);
+  assert.equal(synthetic.missing.length, 49);
 
   const invalidFamily = validateGuideEntry("tic-tac-toe", {
     ...valid,
@@ -186,7 +186,7 @@ test("guide aggregator validates entries and tolerates placeholder groups", (t) 
   const empty = buildGuides({ classic: {}, strategy: {}, cards: {}, "word-solo": {} });
   assert.equal(empty.list.length, 0);
   assert.equal(empty.errors.length, 0);
-  assert.equal(empty.missing.length, 38);
+  assert.equal(empty.missing.length, 50);
 
   if (!hasGuides) {
     t.diagnostic("guide groups are placeholders; fixture-specific assertions skipped");
@@ -286,7 +286,7 @@ test("welcome, home hub, and mode explainer panels", () => {
   assert.equal(welcome.avatar, "games");
   assert.equal(welcome.accessory, "games");
   assert.match(welcome.html, /Welcome to Lodalite/);
-  assert.match(welcome.html, /38 games/);
+  assert.match(welcome.html, /50 games/);
   assert.match(welcome.html, /Quick Play/);
   assert.match(welcome.html, /Create Table/);
   assert.match(welcome.html, /invite/i);
@@ -314,7 +314,7 @@ test("welcome, home hub, and mode explainer panels", () => {
   const home = app.controller.render("home");
   assert.ok(home);
   assert.match(home.html, /class="prompt">Lodalite</);
-  assert.match(home.html, /38 browser games/);
+  assert.match(home.html, /50 browser games/);
   assert.match(home.html, /data-experience-form="ask"/);
   assert.match(home.html, /class="experience-input"/);
   for (const action of [

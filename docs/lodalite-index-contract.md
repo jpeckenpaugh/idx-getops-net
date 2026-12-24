@@ -184,3 +184,8 @@ Required behavior:
 - PM will deploy `idx-getops-net` first (so `sites/lodalite.net.json` and
   `experiences/lodalite.js` are live on `idx.getops.net`), then update/deploy
   `lodalite-net`, then production-smoke INDEX on `https://lodalite.net`.
+
+
+## Expansion to 50 games (Sprint 4)
+
+Added guide ids: `hex`, `onitama`, `abalone`, `blokus`, `tsuro`, `love-letter`, `skull`, `farkle`, `freecell`, `2048`, `kenken`, `spelling-bee`.

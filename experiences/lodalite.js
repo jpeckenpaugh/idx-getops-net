@@ -1,6 +1,6 @@
 // Lodalite INDEX experience controller.
 //
-// A deterministic guide to the 38-game browser library at lodalite.net.
+// A deterministic guide to the 50-game browser library at lodalite.net.
 // It reads only public route context (view/game/tableId/mode) from the
 // window.lodaliteIndex bridge or the URL, and never inspects game state,
 // hands, decks or other hidden information.
@@ -16,7 +16,7 @@ const SITE_ID = "lodalite";
 const DEFAULT_AVATAR = "games";
 const WELCOME_KEY = "idx-lodalite-welcome-v1";
 const WELCOME_DELAY_MS = 1100;
-const TOTAL_GAMES = 38;
+const TOTAL_GAMES = 50;
 const QUERY_MAX = 200;
 const GUIDE_SECTIONS = new Set(["rules", "controls", "advice"]);
 const MODE_PANELS = new Set(["ai", "friends", "solo", "spectate"]);

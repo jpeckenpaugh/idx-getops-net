@@ -1,6 +1,6 @@
 // Independent content/bridge audit for the Lodalite INDEX sprint.
 //
-// Cross-checks the 38 guide entries against the contract schema and, when the
+// Cross-checks the 50 guide entries against the contract schema and, when the
 // sibling lodalite-net checkout is present, against shared/protocol.js and the
 // page/route integration bridge. Keeps all assertions deterministic and skips
 // sibling-repository checks gracefully when that checkout is unavailable.
@@ -36,6 +36,8 @@ const CONTRACT_IDS = [
   "cribbage", "dominoes", "yacht",
   "battleship", "liars-dice", "word-hunt", "mastermind",
   "mahjong-solitaire", "peg-solitaire", "sudoku", "word-duel", "coup",
+  "hex", "onitama", "abalone", "blokus", "tsuro", "love-letter",
+  "skull", "farkle", "freecell", "2048", "kenken", "spelling-bee",
 ];
 
 const TWO_SEAT = [
@@ -44,10 +46,11 @@ const TWO_SEAT = [
   "battleship", "word-hunt", "cribbage", "dominoes", "yacht", "gomoku",
   "quarto", "mancala", "chinese-checkers", "go", "pentago", "quoridor",
   "set", "hive", "word-duel",
+  "hex", "onitama", "abalone", "blokus", "tsuro", "farkle",
 ];
 const EUCHRE = ["euchre"];
-const LOCAL_FOUR = ["hearts", "crazy-eights", "liars-dice", "spades", "ludo", "coup"];
-const SOLO = ["solitaire", "mastermind", "mahjong-solitaire", "peg-solitaire", "sudoku"];
+const LOCAL_FOUR = ["hearts", "crazy-eights", "liars-dice", "spades", "ludo", "coup", "love-letter", "skull"];
+const SOLO = ["solitaire", "mastermind", "mahjong-solitaire", "peg-solitaire", "sudoku", "freecell", "2048", "kenken", "spelling-bee"];
 const EXPECTED_MODE = Object.fromEntries([
   ...TWO_SEAT.map((id) => [id, "two-seat"]),
   ...EUCHRE.map((id) => [id, "euchre"]),
@@ -112,15 +115,15 @@ const SHELLS_PRESENT = HAS_SIBLING && SHELLS.every((name) => existsSync(path.joi
 const hasProtocolSkip = !HAS_PROTOCOL ? "sibling lodalite-net/shared/protocol.js unavailable" : false;
 const hasBridgeSkip = !SHELLS_PRESENT || !HAS_BRIDGE ? "sibling lodalite-net shell/bridge files unavailable" : false;
 
-test("guide coverage matches the contract's exact 38 game ids", () => {
-  assert.equal(EXPECTED_GAME_IDS.length, 38);
+test("guide coverage matches the contract's exact 50 game ids", () => {
+  assert.equal(EXPECTED_GAME_IDS.length, 50);
   assert.deepEqual([...EXPECTED_GAME_IDS].sort(), [...CONTRACT_IDS].sort());
   assert.deepEqual([...GUIDE_LIST.map((guide) => guide.id)].sort(), [...CONTRACT_IDS].sort());
-  assert.equal(new Set(GUIDE_LIST.map((guide) => guide.id)).size, 38);
+  assert.equal(new Set(GUIDE_LIST.map((guide) => guide.id)).size, 50);
   assert.equal(GUIDE_ERRORS.length, 0, JSON.stringify(GUIDE_ERRORS));
   assert.deepEqual(MISSING_GAME_IDS, []);
   assert.equal(IS_COMPLETE, true);
-  assert.equal(GUIDE_LIST.length, 38);
+  assert.equal(GUIDE_LIST.length, 50);
   assert.deepEqual(Object.keys(GUIDES).sort(), [...CONTRACT_IDS].sort());
 });
 
@@ -271,7 +274,7 @@ test(
     const games = protocol.GAMES;
     assert.ok(games && typeof games === "object", "protocol GAMES export");
     const protocolIds = Object.keys(games);
-    assert.equal(protocolIds.length, 38);
+    assert.equal(protocolIds.length, 50);
     assert.deepEqual([...protocolIds].sort(), [...CONTRACT_IDS].sort());
     assert.deepEqual([...GUIDE_LIST.map((g) => g.id)].sort(), [...protocolIds].sort());
 
@@ -316,7 +319,7 @@ test(
       const tag = match[0];
       assert.match(tag, /\bdefer\b/, `${shell} INDEX script should be deferred`);
       assert.match(tag, /\bdata-idx-site="lodalite\.net"/, `${shell} should set data-idx-site`);
-      assert.match(html, /<script\s+type="module"\s+src="js\/app\.js"><\/script>/, `${shell} app module`);
+      assert.match(html, /<script\s+type="module"\s+src="js\/app\.js(?:\?[^"]*)?"><\/script>/, `${shell} app module`);
     }
   },
 );
