@@ -52,6 +52,7 @@
     "wwyd.livive.net",
     "livive.org",
     "lodolite.net",
+    "lodalite.net",
     "lodolite.studio",
     "seek-depth.net",
     "seekdepth.net",

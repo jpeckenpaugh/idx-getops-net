@@ -1,0 +1,6 @@
+{
+  "id": "lodalite",
+  "host": "lodalite.net",
+  "defaultAvatar": "games",
+  "module": "experiences/lodalite.js?v=1"
+}
