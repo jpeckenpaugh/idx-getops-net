@@ -213,7 +213,7 @@ test('content reflects the actual Lodalite variants and features', () => {
   const wordHunt = guides['word-hunt'];
   assert.equal(wordHunt.mode, 'two-seat');
   assert.match(wordHunt.summary, /4x4/);
-  assert.match(wordHunt.rules.join(' '), /3 to 8 letters/);
+  assert.match(wordHunt.rules.join(' '), /3(?: to |[–-])8 letters/);
   assert.match(wordHunt.rules.join(' '), /alternate turns/i);
   assert.match(wordHunt.rules.join(' '), /24 words/);
   assert.match(wordHunt.rules.join(' '), /6 is 5.*7 or 8 letters is 7/);
@@ -263,7 +263,7 @@ test('content reflects the actual Lodalite variants and features', () => {
   assert.match(wordDuel.rules.join(' '), /98 tiles/);
   assert.match(wordDuel.rules.join(' '), /no blank tiles/);
   assert.match(wordDuel.rules.join(' '), /first play must cover the center/i);
-  assert.match(wordDuel.rules.join(' '), /3 to 8 letters/);
+  assert.match(wordDuel.rules.join(' '), /3(?: to |[–-])8 letters?/);
   assert.match(wordDuel.rules.join(' '), /50-point bingo/);
   assert.match(wordDuel.rules.join(' '), /double-word square/);
   assert.match(wordDuel.controls.join(' '), /Undo/);
